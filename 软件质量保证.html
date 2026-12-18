@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>软件质量保证与测试 · 04955 复习题库（整合扩充版）</title>
+<style>
+  :root{
+    --bg:#f2f5f9; --paper:#fff; --ink:#101828; --ink2:#556072; --ink3:#8b95a6;
+    --line:#e3e8f0; --accent:#123a6b; --accent2:#2563eb;
+    --ok:#0f7b3f; --ok-bg:#e9f8ef; --ok-line:#a9dcbc;
+    --bad:#b42318; --bad-bg:#fdecea; --bad-line:#f0b3ae;
+    --shadow:0 10px 30px rgba(17,24,39,.07);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);
+    background-image:radial-gradient(900px 420px at 50% -160px,#e3ecfa 0%,rgba(227,236,250,0) 70%);
+    color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto;}
+  .logo{width:44px;height:44px;border-radius:12px;flex:0 0 auto;background:linear-gradient(140deg,#1d4ed8,#0b2e59);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(18,58,107,.28);letter-spacing:.5px;}
+  .brand h1{font-size:16px;margin:0;letter-spacing:.3px;}
+  .brand p{margin:0;font-size:12px;color:var(--ink3);}
+  .stats{display:flex;gap:8px;}
+  .stat{min-width:66px;text-align:center;padding:4px 10px;border-radius:10px;background:#f6f8fc;border:1px solid var(--line);}
+  .stat b{display:block;font-size:16px;line-height:1.3;color:var(--accent);}
+  .stat span{font-size:11px;color:var(--ink3);}
+  .progressbar{height:3px;background:#e6ebf3;overflow:hidden;}
+  .progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#12a06a);transition:width .3s;}
+
+  .layout{max-width:1180px;margin:0 auto;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:20px;align-items:start;}
+  .filters{display:flex;flex-direction:column;gap:9px;margin-bottom:12px;}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;}
+  .chips[hidden]{display:none !important;}
+  .chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;}
+  .chip em{font-style:normal;font-size:11px;color:var(--ink3);}
+  .chip:hover{border-color:#c6d2e4;color:var(--ink);}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .chip.active em{color:rgba(255,255,255,.7);}
+  .srcnote{margin:2px 0 14px;font-size:12px;color:var(--ink3);background:#f7f9fd;border:1px dashed #d6e0ee;border-radius:9px;padding:8px 12px;line-height:1.65;}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px 18px;box-shadow:var(--shadow);min-height:460px;display:flex;flex-direction:column;}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .head-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .badge{font-size:12px;padding:3px 10px;border-radius:999px;background:#eef3fb;color:#1e4c8a;border:1px solid #d9e3f3;white-space:nowrap;}
+  .badge.t-judge{background:#f1f0ff;color:#4b3fa8;border-color:#e0dcfb;}
+  .badge.t-multi{background:#e8f7fb;color:#0b6480;border-color:#c8e7f0;}
+  .badge.t-term{background:#fff5e8;color:#9a5b09;border-color:#f7e3c6;}
+  .badge.t-short{background:#eaf8f2;color:#0d6b4a;border-color:#cfeade;}
+  .badge.t-essay{background:#fdeef3;color:#9b2c53;border-color:#f4d3e0;}
+  .sectitle{font-size:13px;color:var(--ink2);}
+  .qidx{font-size:13px;color:var(--ink2);}
+  .qidx em{font-style:normal;color:var(--ink3);}
+  .star{appearance:none;border:none;background:transparent;cursor:pointer;font-size:21px;line-height:1;color:#c8d0dc;padding:4px 6px;border-radius:8px;transition:.15s;}
+  .star:hover{background:#f4f6fa;color:#f0a500;}
+  .star.on{color:#f0a500;}
+
+  .know{border:1px solid #dce7f6;border-radius:12px;background:#f7faff;margin-bottom:16px;overflow:hidden;}
+  .know-head{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;background:#eef4fd;border-bottom:1px solid #dce7f6;}
+  .know-head b{font-size:13px;color:var(--accent);}
+  .know-toggle{appearance:none;border:none;background:transparent;color:var(--accent2);font-size:12px;cursor:pointer;}
+  .know ul{margin:0;padding:10px 14px 10px 30px;font-size:13px;color:#3d4a5d;line-height:1.75;}
+  .know li{margin:2px 0;}
+  .know.collapsed ul{display:none;}
+
+  .stem{font-size:16.5px;line-height:1.8;margin:4px 0 16px;overflow-wrap:anywhere;}
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer;transition:.15s;line-height:1.65;}
+  .opt:hover:not(:disabled){border-color:#b9c9e2;background:#f8faff;}
+  .opt .letter{flex:0 0 25px;height:25px;border-radius:50%;background:#eef2f8;color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12.5px;margin-top:1px;}
+  .opt-body{flex:1;overflow-wrap:anywhere;}
+  .opt:disabled{cursor:default;}
+  .opt.correct{border-color:var(--ok-line);background:var(--ok-bg);}
+  .opt.correct .letter{background:var(--ok);color:#fff;}
+  .opt.wrong{border-color:var(--bad-line);background:var(--bad-bg);}
+  .opt.wrong .letter{background:var(--bad);color:#fff;}
+  .opt.selected{border-color:var(--accent2);background:#eef4ff;}
+  .opt.selected .letter{background:var(--accent2);color:#fff;}
+  .multi-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;}
+  .multi-foot .check-btn{margin-top:0;align-self:center;}
+  .multi-tip{font-size:12.5px;color:var(--ink3);}
+
+  .judge-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;}
+  .judge-btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px;cursor:pointer;transition:.15s;}
+  .judge-btn .sym{font-size:21px;font-weight:700;color:var(--ink2);}
+  .judge-btn:hover:not(:disabled){border-color:#b9c9e2;background:#f8faff;}
+  .judge-btn:disabled{cursor:default;}
+  .judge-btn.correct{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok);}
+  .judge-btn.correct .sym{color:var(--ok);}
+  .judge-btn.wrong{border-color:var(--bad-line);background:var(--bad-bg);color:var(--bad);}
+  .judge-btn.wrong .sym{color:var(--bad);}
+
+  .feedback{margin-top:16px;padding:12px 15px;border-radius:11px;font-size:14px;border:1px solid transparent;line-height:1.75;}
+  .feedback b{font-size:14px;margin-right:8px;}
+  .feedback.ok{background:var(--ok-bg);border-color:var(--ok-line);color:#0d5c33;}
+  .feedback.bad{background:var(--bad-bg);border-color:var(--bad-line);color:#8f2118;}
+  .feedback.info{background:#f5f8fd;border-color:#dbe5f4;color:#294a73;}
+  .ansline{margin-top:2px;overflow-wrap:anywhere;}
+  .qpoint{margin:-6px 0 14px;font-size:12.5px;color:var(--ink3);line-height:1.6;}
+  .qpoint b{color:var(--accent2);font-weight:600;}
+  .expl{margin-top:10px;padding:10px 12px;border-radius:9px;background:#f7f9fd;border:1px solid rgba(16,24,40,.08);font-size:13.5px;line-height:1.75;color:var(--ink2);overflow-wrap:anywhere;}
+  .expl b{color:var(--ink);font-size:13.5px;}
+
+  .answerbox{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .answerbox .head{padding:8px 14px;font-size:13px;font-weight:700;color:#0d6b4a;background:#eef9f3;border-bottom:1px solid #d9eee3;}
+  .answerbox .body{padding:12px 16px;font-size:14px;color:#28303c;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;}
+  .grade{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--ink2);}
+
+  .btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 16px;font-size:13.5px;cursor:pointer;transition:.15s;}
+  .btn:hover{border-color:#c6d2e4;background:#fafbfd;}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn.primary:hover{background:#1a4a86;}
+  .btn.ghost{color:var(--ink2);}
+  .btn.ok-btn{color:var(--ok);border-color:var(--ok-line);}
+  .btn.ok-btn:hover{background:var(--ok-bg);}
+  .btn.bad-btn{color:var(--bad);border-color:var(--bad-line);}
+  .btn.bad-btn:hover{background:var(--bad-bg);}
+  .btn.selected{background:#eef2f8;border-color:#b9c9e2;}
+  .ok-btn.selected{background:var(--ok-bg);border-color:var(--ok);}
+  .bad-btn.selected{background:var(--bad-bg);border-color:var(--bad);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .check-btn{margin-top:12px;align-self:flex-start;}
+
+  .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:22px;}
+  .bar-hint{font-size:12px;color:var(--ink3);}
+
+  .choverview{padding:2px 0 4px;}
+  .chsummary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 16px;background:#f3f7fd;border:1px solid #dbe5f4;border-radius:11px;font-size:13.5px;color:#294a73;}
+  .chsummary b{color:var(--accent);font-size:15px;}
+  .chgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .chcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;transition:.15s;}
+  .chcard:hover{border-color:#b9c9e2;box-shadow:0 4px 14px rgba(17,24,39,.06);}
+  .chcard h3{font-size:14.5px;margin:0 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .chcard h3 span{font-size:11.5px;color:var(--ink3);font-weight:400;}
+  .chmeta{font-size:12px;color:var(--ink3);display:flex;gap:12px;flex-wrap:wrap;}
+  .chbar{height:6px;background:#eef2f8;border-radius:999px;overflow:hidden;margin:9px 0;}
+  .chbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#12a06a);}
+  .chfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .chfoot em{font-style:normal;font-size:12px;color:var(--ink3);}
+  .chbtn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;cursor:pointer;}
+  .chbtn:hover{background:#1a4a86;}
+  .back-ch{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:7px;padding:3px 9px;font-size:11.5px;cursor:pointer;margin-right:6px;}
+  .back-ch:hover{background:#f8faff;border-color:#b9c9e2;}
+
+  .side{position:sticky;top:84px;}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);}
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;}
+  .panel-head h2{font-size:14px;margin:0;letter-spacing:.5px;}
+  .panel-head span{font-size:12px;color:var(--ink3);}
+  .sheet{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:300px;overflow:auto;padding-right:2px;}
+  .cell{height:29px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11px;color:var(--ink2);cursor:pointer;transition:.12s;padding:0;}
+  .cell:hover{border-color:#a9bcd9;}
+  .cell.c{background:var(--ok);border-color:var(--ok);color:#fff;}
+  .cell.w{background:var(--bad);border-color:var(--bad);color:#fff;}
+  .cell.cur{box-shadow:0 0 0 2px #8db4f7;border-color:var(--accent2);}
+  .sheet-empty{grid-column:1/-1;text-align:center;color:var(--ink3);font-size:13px;padding:16px 0;}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink3);margin-top:12px;}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:1px;}
+  .legend .l-c{background:var(--ok);}
+  .legend .l-w{background:var(--bad);}
+  .legend .l-n{background:#fff;border:1px solid #c9d3e2;}
+  .side-progress{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3);display:flex;justify-content:space-between;}
+  .side-progress b{color:var(--accent);font-weight:600;}
+  .side-actions{margin-top:12px;}
+  .side-actions .btn{width:100%;color:var(--ink2);font-size:12.5px;padding:7px;}
+  .kbd-tip{margin:12px 0 0;font-size:11.5px;line-height:1.7;color:var(--ink3);}
+  .empty{margin:auto;text-align:center;padding:50px 10px;color:var(--ink2);}
+  .empty-icon{width:52px;height:52px;border-radius:50%;background:#eef3fb;color:var(--accent2);display:grid;place-items:center;font-size:24px;margin:0 auto 14px;border:1px solid #d9e3f3;}
+  .empty h3{margin:0 0 6px;font-size:16px;color:var(--ink);}
+  .empty p{margin:0;font-size:13px;color:var(--ink3);}
+
+  .viewtabs{max-width:1180px;margin:10px auto 0;padding:0 22px;display:flex;gap:8px;}
+  .viewtab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:10px;padding:8px 20px;font-size:14px;cursor:pointer;transition:.15s;}
+  .viewtab:hover{border-color:#c6d2e4;color:var(--ink);}
+  .viewtab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+
+  .knowview{max-width:1180px;margin:0 auto;padding:16px 22px 50px;}
+  .knowview[hidden]{display:none;}
+  .knowbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+  .knowbar h2{font-size:17px;margin:0;}
+  .knowbar p{margin:0;font-size:12.5px;color:var(--ink3);}
+  .knowsearch{padding:8px 14px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:13.5px;min-width:240px;background:#fff;}
+  .knowsearch:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .knowgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .knowcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);}
+  .knowcard h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .knowcard h3 span{font-size:12px;color:var(--ink3);font-weight:400;}
+  .knowcard ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.85;color:#334155;}
+  .knowcard li{margin:4px 0;}
+  .knowcard .gobtn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--accent2);border-radius:7px;padding:3px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap;}
+  .knowcard .gobtn:hover{background:#f3f7ff;border-color:#b9c9e2;}
+  .knowcard.match{border-color:#9dbcf0;box-shadow:0 0 0 2px #e0ebfc;}
+  .know-empty{grid-column:1/-1;text-align:center;color:var(--ink3);padding:50px 0;font-size:13.5px;}
+
+  .know-link{appearance:none;border:none;background:transparent;color:var(--accent2);font-size:12px;cursor:pointer;padding:2px 4px;}
+  .know-link:hover{text-decoration:underline;}
+  .short-input{width:100%;min-height:130px;resize:vertical;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;line-height:1.75;color:var(--ink);transition:.15s;}
+  .short-input:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .short-input:disabled{background:#f8fafc;color:#475569;}
+  .short-meta{display:flex;justify-content:space-between;gap:10px;margin:7px 2px 0;font-size:12px;color:var(--ink3);}
+  .scorebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #dbe5f4;background:#f3f7fd;color:#294a73;border-radius:10px;padding:9px 14px;margin-top:14px;font-size:13.5px;}
+  .scorebar b{font-size:14px;}
+  .scorebar span{font-size:12.5px;color:var(--ink3);}
+  .scorebar.ok{background:var(--ok-bg);border-color:var(--ok-line);color:#0d5c33;}
+  .scorebar.bad{background:var(--bad-bg);border-color:var(--bad-line);color:#8f2118;}
+  .point-list{margin-top:10px;border:1px solid var(--line);border-radius:11px;overflow:hidden;}
+  .point{display:flex;gap:9px;padding:9px 13px;font-size:13.5px;line-height:1.7;border-top:1px solid var(--line);background:#fff;}
+  .point:first-child{border-top:none;}
+  .point .mark{flex:0 0 18px;font-weight:700;}
+  .point.hit{background:#f3fbf6;color:#14532d;}
+  .point.hit .mark{color:var(--ok);}
+  .point.miss{background:#fff7f6;color:#7f1d1d;}
+  .point.miss .mark{color:var(--bad);}
+  .judge-tip{margin:8px 0 0;font-size:12px;color:var(--ink3);}
+  .judge-tip button{appearance:none;border:none;background:transparent;color:var(--accent2);cursor:pointer;font-size:12px;padding:0;text-decoration:underline;}
+
+  .bookview{max-width:1180px;margin:0 auto;padding:16px 22px 50px;}
+  .bookview[hidden]{display:none;}
+  .bookbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px;}
+  .bookbar h2{font-size:17px;margin:0;}
+  .bookbar p{margin:0;font-size:12.5px;color:var(--ink3);}
+  .booktools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .booknav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
+  .booktab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;}
+  .booktab:hover{border-color:#c6d2e4;color:var(--ink);}
+  .booktab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .bookcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px;}
+  .bookcard h3{font-size:15.5px;margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .bookcard h3 span{font-size:12px;color:var(--ink3);font-weight:400;}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .fact{background:#f7faff;border:1px solid #e0e9f6;border-radius:9px;padding:8px 12px;font-size:13px;line-height:1.7;color:#26364d;}
+  .fact b{color:var(--accent);margin-right:5px;}
+  .term-row{display:flex;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;}
+  .term-row:first-child{border-top:none;padding-top:0;}
+  .term-row .term{flex:0 0 150px;font-weight:700;color:var(--accent);}
+  .term-row .def{flex:1;color:#334155;}
+  .term-row .ch{flex:0 0 48px;font-size:11px;color:var(--ink3);text-align:right;}
+  .compare-row{display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75;}
+  .compare-row:first-child{border-top:none;padding-top:0;}
+  .compare-key{flex:0 0 190px;font-weight:700;color:var(--accent);}
+  .compare-val{flex:1;color:#334155;}
+  .qa{border-top:1px dashed var(--line);padding:10px 0;}
+  .qa:first-child{border-top:none;padding-top:0;}
+  .qa summary{cursor:pointer;font-size:14px;font-weight:600;color:#1f2f45;line-height:1.65;list-style:none;}
+  .qa summary::-webkit-details-marker{display:none;}
+  .qa summary:before{content:'▸';color:var(--accent2);margin-right:6px;display:inline-block;transition:.15s;}
+  .qa[open] summary:before{transform:rotate(90deg);}
+  .qa ol{margin:8px 0 0;padding-left:22px;font-size:13.5px;line-height:1.8;color:#3d4a5d;}
+  .qa li{margin:3px 0;}
+  .qa .chtag{font-size:11px;color:var(--ink3);font-weight:400;margin-left:6px;}
+  .judge-item{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.7;}
+  .judge-item:first-child{border-top:none;}
+  .judge-item .mark{flex:0 0 18px;color:var(--bad);font-weight:700;}
+  .judge-item .fix{color:var(--ok);font-size:12.5px;}
+  .mcq-item{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.7;}
+  .mcq-item:first-child{border-top:none;}
+  .mcq-item .num{flex:0 0 26px;color:var(--ink3);font-size:11.5px;}
+  .mcq-item .ans{color:var(--ok);font-weight:600;}
+  .book-empty{text-align:center;color:var(--ink3);padding:50px 0;font-size:13.5px;}
+
+  .appshell{max-width:1420px;margin:0 auto;padding:20px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:22px;align-items:start;}
+  .appnav{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px;min-height:calc(100vh - 40px);}
+  .appbrand{display:flex;gap:10px;align-items:center;}
+  .appbrand .logo{width:42px;height:42px;font-size:12px;}
+  .appbrand h1{font-size:14px;margin:0;line-height:1.45;}
+  .appbrand p{font-size:11.5px;color:var(--ink3);margin:1px 0 0;}
+  .modnav{display:flex;flex-direction:column;gap:5px;}
+  .modnav .viewtab{display:flex;align-items:center;gap:9px;justify-content:flex-start;border:none;background:transparent;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--ink2);text-align:left;}
+  .modnav .viewtab:hover{background:#f3f7fd;color:var(--ink);}
+  .modnav .viewtab.active{background:var(--accent);color:#fff;font-weight:600;}
+  .navicon{width:18px;text-align:center;font-size:13px;opacity:.9;}
+  .navstats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line);padding-top:14px;}
+  .nstat{text-align:center;background:#f7f9fd;border:1px solid var(--line);border-radius:9px;padding:6px 2px;}
+  .nstat b{display:block;font-size:15px;color:var(--accent);line-height:1.4;}
+  .nstat span{font-size:10.5px;color:var(--ink3);}
+  .navprogress{height:5px;background:#eef2f8;border-radius:99px;overflow:hidden;}
+  .navprogress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#12a06a);transition:width .3s;}
+  .navfoot{margin:0;font-size:11.5px;color:var(--ink3);}
+  .appmain{min-width:0;}
+  .pagehead{margin:2px 0 16px;}
+  .pagehead h1{font-size:22px;margin:0;letter-spacing:.3px;}
+  .pagehead p{margin:3px 0 0;font-size:13px;color:var(--ink3);}
+  .practice-grid{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:20px;align-items:start;}
+  .practice-grid .side{position:sticky;top:20px;}
+  .courseview{max-width:none;padding:0;}
+  .courseview[hidden]{display:none;}
+  .knowview,.bookview{max-width:none;padding:0;}
+  .coursemeta{font-size:12px;color:var(--ink3);margin:-4px 0 8px;}
+
+  @media print{
+    .topbar,.viewtabs,.filters,.side,.bookbar,.booknav,.knowview,.progressbar,.appnav,.pagehead{display:none !important;}
+    .appshell{display:block;padding:0;}
+    .appmain{min-width:0;}
+    .layout{display:none !important;}
+    .bookview{display:block !important;padding:0;max-width:none;}
+    .bookview[hidden]{display:none !important;}
+    .bookcard{box-shadow:none;break-inside:avoid;}
+    .qa{break-inside:avoid;}
+  }
+
+  @media (max-width:900px){
+    .appshell{display:block;padding:12px;}
+    .appnav{position:static;min-height:0;padding:12px;border-radius:14px;margin-bottom:12px;gap:10px;}
+    .appbrand .logo{width:36px;height:36px;font-size:11px;}
+    .modnav{flex-direction:row;flex-wrap:wrap;}
+    .modnav .viewtab{flex:1;justify-content:center;padding:8px 10px;font-size:13px;background:#f7f9fd;}
+    .modnav .viewtab.active{background:var(--accent);}
+    .navfoot{display:none;}
+    .pagehead h1{font-size:19px;}
+    .practice-grid{grid-template-columns:1fr;}
+    .practice-grid .side{position:static;}
+    .layout{grid-template-columns:1fr;padding:14px;}
+    .side{position:static;order:2;}
+    .card{padding:18px 15px 14px;min-height:0;}
+    .sheet{grid-template-columns:repeat(10,1fr);max-height:190px;}
+    .stem{font-size:15.5px;}
+    .topbar-inner{padding:10px 14px;gap:10px;}
+    .stats{width:100%;justify-content:space-between;}
+    .stat{flex:1;min-width:0;}
+    .actions .btn{padding:8px 11px;font-size:12.5px;}
+    .knowgrid{grid-template-columns:1fr;}
+    .knowview{padding:12px 14px 40px;}
+    .viewtabs{padding:0 14px;}
+    .knowsearch{width:100%;min-width:0;}
+    .bookview{padding:12px 14px 40px;}
+    .facts{grid-template-columns:1fr;}
+    .term-row{flex-wrap:wrap;gap:4px;}
+    .term-row .term{flex-basis:100%;}
+    .term-row .ch{display:none;}
+    .compare-row{flex-wrap:wrap;gap:3px;}
+    .compare-key{flex-basis:100%;}
+    .chgrid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="appshell">
+  <aside class="appnav">
+    <div class="appbrand">
+      <span class="logo">04955</span>
+      <div>
+        <h1>软件质量保证与测试</h1>
+        <p>复习 · 背诵 · 课件</p>
+      </div>
+    </div>
+    <nav class="modnav">
+      <button type="button" class="viewtab active" data-view="practice"><span class="navicon">▦</span>刷题</button>
+      <button type="button" class="viewtab" data-view="know"><span class="navicon">▤</span>知识点</button>
+      <button type="button" class="viewtab" data-view="book"><span class="navicon">▥</span>背诵手册</button>
+      <button type="button" class="viewtab" data-view="course"><span class="navicon">▶</span>课件</button>
+    </nav>
+    <div class="navstats">
+      <div class="nstat"><b id="statDone">0</b><span>已做</span></div>
+      <div class="nstat"><b id="statRate">0%</b><span>正确率</span></div>
+      <div class="nstat"><b id="statMaster">0</b><span>主观掌握</span></div>
+    </div>
+    <div class="navprogress"><i id="progressBar"></i></div>
+    <p class="navfoot">15 章 + 延伸专题 · 397 题 · 621 页课件</p>
+  </aside>
+
+  <div class="appmain">
+    <header class="pagehead">
+      <div>
+        <h1 id="pageTitle">刷题</h1>
+        <p id="pageDesc">按章节练习：单选、多选、判断自动判分并显示答案解析，主观题按答题点判分。</p>
+      </div>
+    </header>
+    <section class="stage" id="practiceView">
+    <div class="filters">
+      <div class="chips" id="chChips"></div>
+      <div class="chips" id="typeChips"></div>
+      <div class="chips" id="modeChips"></div>
+    </div>
+    <p class="srcnote" id="srcNote">题库依据《软件质量保证与测试（第二版）》与课程代码 04955 的复习题整理，并在原 15 章 354 题基础上完成校订与扩充：删除 20 道重复题，保留并修订 334 题，新增 30 道多选、31 道 HTML × 网站 × 软件质量保证延伸题及 2 道样章思考题，共 397 题；每题补充考点说明与答案解析，可作考前复习使用。</p>
+    <div class="practice-grid">
+      <article class="card" id="card"></article>
+      <aside class="side" id="sidePanel">
+    <div class="panel">
+      <div class="panel-head"><h2>答题卡</h2><span id="sheetMeta"></span></div>
+      <div class="sheet" id="sheet"></div>
+      <div class="legend">
+        <span><i class="l-c"></i>答对/掌握</span>
+        <span><i class="l-w"></i>答错/未掌握</span>
+        <span><i class="l-n"></i>未做</span>
+      </div>
+      <div class="side-progress"><span>总进度</span><b id="sideDone">0 / 0</b></div>
+      <div class="side-actions">
+        <button class="btn" data-act="reset">清空练习记录</button>
+      </div>
+      <p class="kbd-tip">快捷键：A–D 选择（多选可多选，回车提交），← → 切题，R 看答案，Enter 下一题。</p>
+    </div>
+      </aside>
+    </div>
+    </section>
+
+    <section class="knowview" id="knowView" hidden>
+  <div class="knowbar">
+    <div>
+      <h2>章节知识点</h2>
+      <p>按教材 15 章 + 延伸专题（HTML × 网站 × 软件质量保证）整理，可搜索关键词，也可直接进入本章练习。</p>
+    </div>
+    <input type="search" class="knowsearch" id="knowSearch" placeholder="搜索知识点，如：等价类、圈复杂度、缺陷">
+  </div>
+  <div class="knowgrid" id="knowList"></div>
+</section>
+
+<section class="bookview" id="bookView" hidden>
+  <div class="bookbar">
+    <div>
+      <h2>背诵手册</h2>
+      <p>按题型整理：数字与分类速记、名词解释、简答题、论述题、判断题易错点、选择题（含多选）考点。</p>
+    </div>
+    <div class="booktools">
+      <input type="search" class="knowsearch" id="bookSearch" placeholder="搜索关键词，如：基线、圈复杂度、缺陷">
+      <button type="button" class="btn" data-act="print-book">打印手册</button>
+    </div>
+  </div>
+  <div class="booknav" id="bookNav"></div>
+  <div id="bookList"></div>
+</section>
+
+<section class="courseview" id="courseView" hidden>
+  <div class="knowbar">
+    <div>
+      <h2>课件知识点</h2>
+      <p>依据 15 个 PPT 课件整理（共 621 页），可与教材知识点对照复习。</p>
+    </div>
+    <input type="search" class="knowsearch" id="courseSearch" placeholder="搜索课件知识点，如：V 模型、CMMI、判定表">
+  </div>
+  <div class="knowgrid" id="courseList"></div>
+</section>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var DATA = {"chapters":[{"no":1,"title":"概述","points":["软件是程序、规程、相关文档和运行所需数据的集合","软件特征：开发产生、无磨损、不能靠构件组装","软件分类：系统、应用、Web、工程科学、嵌入式、产品线、人工智能","软件质量：满足规定需求及顾客期望的程度","SQA 是有计划、系统化的质量保证活动","测试分类：静态/动态、白盒/黑盒、按开发阶段划分"],"questions":[{"id":"c1-m1","q":"下列关于软件的说法中，正确的是（　　）。","point":"软件的基本特征","exp":"软件是逻辑产品而非物理实体，不存在老化和物理磨损；它只能被开发出来，并依赖计算机系统运行。A、B、C 均与软件特征相悖，D 正确。","type":"mcq","opts":[["A","软件是物理实体"],["B","软件是用传统方法制造的"],["C","软件也存在老化和磨损的问题"],["D","软件的运行与计算机系统存在依赖性"]],"ans":"D"},{"id":"c1-m6","q":"下列不属于创新研发方法的是（　　）。","point":"创新研发方法（教材 1.4.1）","exp":"教材把“想着做事情、经过科学手段和大量数据深入研究、研究理解借用别人的结果、亲自设计工程原型、承认失败从头开始”列为创新研发方法；“坐着想事情”属于非创新研发方法。故选 A。","type":"mcq","opts":[["A","坐着想事情"],["B","承认失败，从头开始"],["C","研究、理解、借用别人的结果"],["D","想着做事情"]],"ans":"A"},{"id":"c1-m31","q":"下列属于正确的瀑布生命周期模型（软件生命周期）的是（　　）。","point":"瀑布生命周期模型","exp":"瀑布模型按“需求分析→概要（高层）设计→详细（低层）设计→编码及单元测试→集成测试→系统测试→维护”顺序推进，A 项顺序正确。","type":"mcq","opts":[["A","需求-高层设计-低层设计-编码及单元测试-集成测试"],["B","需求-编码-单元测试-集成测试"],["C","编码-高层设计-低层设计-单元测试-集成测试"],["D","编码-单元测试-设计-集成测试"]],"ans":"A"},{"id":"c1-x1","q":"软件生命周期中，需求分析之后通常进入（　　）。","point":"软件生命周期阶段","exp":"软件生命周期依次为需求分析、概要设计、详细设计、编码、测试、维护；需求分析之后进入概要设计。故选 A。","type":"mcq","opts":[["A","概要设计"],["B","编码"],["C","系统测试"],["D","维护"]],"ans":"A"},{"id":"c1-x2","q":"下列属于系统软件的是（　　）。","point":"系统软件与应用软件的区分","exp":"Windows 是操作系统，属于系统软件；Word、微信属于应用软件，淘宝网属于 Web 应用软件。故选 B。","type":"mcq","opts":[["A","Word"],["B","Windows"],["C","淘宝网"],["D","微信"]],"ans":"B"},{"id":"c1-x3","q":"软件测试员应具备的素质不包括（　　）。","point":"软件测试员应具备的素质","exp":"优秀测试员应具备探索精神、追求完美、判断准确、善于沟通与说服等素质；隐瞒缺陷违背职业操守，不属于应有素质。故选 C。","type":"mcq","opts":[["A","探索精神"],["B","追求完美"],["C","隐瞒缺陷"],["D","判断准确"]],"ans":"C"},{"id":"c1-ms1","q":"下列属于软件特征的有（　　）。","point":"软件的基本特征","exp":"软件是由开发产生的逻辑产品，不会磨损（但会因修改而退化），也不能通过已有构件组装；开发人力成本高、复制几乎零成本。B 是把硬件特征误套到软件上。","type":"multi","opts":[["A","软件是逻辑产品，没有物理形态"],["B","软件像硬件一样存在物理损耗与磨损"],["C","软件不能通过已有构件组装，只能自己定义和开发"],["D","软件的开发成本高、复制成本低"]],"ans":"ACD"},{"id":"c1-ms2","q":"按教材的功能分类，下列属于计算机软件独立类别（与系统软件、应用软件并列）的有（　　）。","point":"计算机软件的功能分类","exp":"教材把软件分为系统软件、应用软件、Web 应用软件、工程和科学软件、嵌入式软件、产品线软件、人工智能软件七类。数据库管理系统属于系统软件，不是独立类别。","type":"multi","opts":[["A","Web 应用软件"],["B","嵌入式软件"],["C","产品线软件"],["D","数据库管理系统"]],"ans":"ABC"},{"id":"c1-j1","q":"软件是物理产品。","point":"软件的本质（逻辑产品）","exp":"软件由程序、数据和文档组成，没有物理形态，不能被“制造”出来，只能被开发出来；它的存在形式是信息，不占据物理空间，也不会像实物那样被消耗。","type":"judge","ans":false,"fix":"软件是逻辑产品（逻辑实体）。"},{"id":"c1-j2","q":"软件像硬件那样有磨损。","point":"软件不会磨损但会退化","exp":"硬件会因使用和老化产生磨损；软件不会磨损，但在长期维护中不断被修改，结构逐渐变坏、缺陷累积，形成退化。","type":"judge","ans":false,"fix":"软件不存在物理磨损，只存在“软件退化”。"},{"id":"c1-j3","q":"人工神经网络属于人工智能软件。","point":"软件分类：人工智能软件","exp":"按功能划分，人工智能软件属于应用软件的一个分支，人工神经网络是其典型实现形式。","type":"judge","ans":true,"fix":""},{"id":"c1-j4","q":"Windows7 是应用软件。","point":"系统软件与应用软件","exp":"操作系统负责管理计算机的硬件与软件资源，并为应用软件提供运行环境，属于系统软件而非应用软件。","type":"judge","ans":false,"fix":"Windows 7 是系统软件（操作系统）。"},{"id":"c1-j5","q":"淘宝网是 Web 应用软件。","point":"Web 应用软件（淘宝网）","exp":"淘宝网以浏览器为客户端、通过 Web 方式提供服务，属于典型的 Web 应用软件。","type":"judge","ans":true,"fix":""},{"id":"c1-j6","q":"按照是否需要执行测试的角度可以将测试分为黑盒测试和白盒测试。","point":"测试分类：静态测试与动态测试","exp":"黑盒测试与白盒测试的划分依据是“是否考虑程序的内部结构和实现”，不是“是否执行程序”，两个维度不能混用。","type":"judge","ans":false,"fix":"按是否执行被测程序，应分为静态测试和动态测试。"},{"id":"c1-j7","q":"按照是否针对内部结构和具体算法实现可以将测试分为静态测试和动态测试。","point":"测试分类：黑盒测试与白盒测试","exp":"考虑内部结构与算法实现的是白盒测试，不考虑的是黑盒测试；静态、动态之分在于是否运行程序。原题把“是否针对内部结构和具体算法”错写成“静态测试和动态测试”，属于分类维度混淆。","type":"judge","ans":false,"fix":"应分为黑盒测试和白盒测试。"},{"id":"c1-j8","q":"单元测试可以降低测试成本。","point":"单元测试与测试成本","exp":"缺陷发现得越早，修复代价越低。单元测试在编码阶段就能定位到具体函数，且可自动化、可重复执行，能显著减少后期集成与系统测试的返工成本。","type":"judge","ans":true,"fix":""},{"id":"c1-j9","q":"创新精神是传统软件人才的特点。","point":"传统软件人才与创新软件人才","exp":"教材把软件人才分为传统型与现代型：传统型强调规范化、标准化、可管理；现代型在规范基础上还要求创新、快速响应变化和跨界学习能力。","type":"judge","ans":false,"fix":"传统软件人才的特点是规范、守纪律、按工程化流程办事；创新是现代软件人才的特点。"},{"id":"c1-j10","q":"软件就是计算机程序。","point":"软件的定义（程序+数据+文档）","exp":"只把软件等同于程序，会忽略数据和文档，也会忽略维护阶段。完整定义是“程序＋数据＋文档”，三者缺一不可。","type":"judge","ans":false,"fix":"软件是程序、数据及相关文档的完整集合。"},{"id":"c1-j11","q":"实践证明，越早发现缺陷，修复缺陷的成本越低。","point":"缺陷发现时机与修复成本","exp":"缺陷在需求阶段发现，修改的只是一段文字；到维护阶段才发现，可能要改动设计、代码、测试用例乃至已交付版本，成本呈数量级上升。","type":"judge","ans":true,"fix":""},{"id":"c1-j12","q":"软件测试员的特点可以用“逢山开道，遇水搭桥”来形容。","point":"软件测试员的职业特点（教材 1.4.2）","exp":"教材 1.4.2 节在描述软件测试员的特点时指出：优秀的测试员是探索者、故障排除者，不放过蛛丝马迹，具有创造性，追求完美，判断准确，注重策略和外交，善于说服，“可以用逢山开道，遇水搭桥来形容软件测试员的特点”。故原题表述正确。（有资料从“开发建设、测试证伪”角度作相反解读，本卷按教材原文判 √。）","type":"judge","ans":true,"fix":""},{"id":"c1-j13","q":"现代软件研发对软件人才提出的要求是创新，不需要基础。","point":"现代软件人才的要求","exp":"创新不能替代基础。没有数据结构、操作系统、网络、数据库等基础，所谓创新往往只是堆砌工具；教材强调“基础＋规范＋创新”三者并重。","type":"judge","ans":false,"fix":"既需要创新，也需要扎实的理论基础与工程基础。"},{"id":"c1-t1","q":"开源软件","point":"名词解释：开源软件","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"源代码公开、可以自由获取的软件。使用者可以在遵循相应开源许可证（如 GPL、MIT、Apache）的前提下，自由使用、复制、修改和再分发其源代码。开源软件不等于免费软件，也不等于无版权，其权利边界由许可证约定。"},{"id":"c1-t2","q":"软件质量","point":"名词解释：软件质量","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件质量是系统、部件或过程满足规定需求的程度，也是系统、部件或过程满足顾客或用户需要或期望的程度。\n展开：软件质量不是单一指标，而是功能性、可靠性、易用性、效率、可维护性、可移植性等多方面特性的综合，可从产品运行、产品修正、产品转移三个角度（McCall 模型）度量。"},{"id":"c1-t3","q":"SQA（软件质量保证）","point":"名词解释：SQA（软件质量保证）","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"为使软件产品和软件过程满足规定的质量要求，而有计划地开展的一组活动。其内容包括制定质量方针与计划、过程检查、评审、审计、度量和缺陷跟踪，核心思想是“预防”而不是事后“检验”，强调让过程对管理人员可见、可控。"},{"id":"c1-t4","q":"软件测试","point":"名词解释：软件测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件测试是为了发现错误而执行程序的过程：使用人工或自动手段来运行或测定某个软件系统，其目的在于检验它是否满足规定的需求，或弄清预期结果与实际结果之间的差别。\n要点：①测试的目的是发现缺陷而不是证明程序正确；②测试只能证明缺陷存在，不能证明缺陷不存在；③测试应尽早介入并贯穿整个软件生命周期。"},{"id":"c1-t5","q":"软件","point":"名词解释：软件","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"计算机程序、数据以及相关文档的完整集合。程序是处理对象和规则的描述，数据是程序处理的对象，文档是开发、使用和维护所需的图文资料。"},{"id":"c1-s1","q":"软件特征是什么？","point":"软件的基本特征","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：软件是由开发产生的；软件不会像硬件那样有磨损；软件不能通过已有构件组装。","type":"short","a":"（1）软件是由开发产生的，不是用传统方法制造的（软件是逻辑产品，没有物理形态）；（2）软件不会像硬件那样有磨损，但会因反复修改而退化；（3）软件不能通过已有构件组装，只能自己定义和开发。\n补充：软件是程序、数据及相关文档的完整集合；开发成本高、复制成本低；依赖硬件和支撑环境；规模大、逻辑复杂，难以完全测试。"},{"id":"c1-s2","q":"当前计算机软件分类是什么？","point":"计算机软件的分类","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"按功能可将计算机软件分为七类：系统软件、应用软件、Web 应用软件、工程和科学软件、嵌入式软件、产品线软件、人工智能软件。\n（也可按常见三分法理解：系统软件，如操作系统、编译程序、数据库管理系统；支撑软件，如开发工具、测试工具、中间件；应用软件，如办公软件、图形图像软件、人工智能软件、Web 应用软件等。）"},{"id":"c1-s3","q":"从哪几个方面来看软件质量？","point":"考察软件质量的三个方面（结构/功能与性能/标准与文档）","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：软件结构方面；功能与性能方面；开发标准与文档方面。","type":"short","a":"（1）软件结构方面：关注软件的体系结构、模块划分与接口设计是否合理、清晰；（2）功能与性能方面：关注软件是否实现了规定功能，性能指标（响应时间、吞吐量、资源占用等）是否达标；（3）开发标准与文档方面：关注开发过程是否符合标准规范，各类文档是否齐全、规范、与实现一致。\n补充（McCall 模型视角）：也可从产品运行（正确性、可靠性、效率、完整性、可使用性）、产品修正（可维护性、可测试性、灵活性）、产品转移（可移植性、可复用性、互操作性）三方面 11 个质量特性来考察。"},{"id":"c1-e1","q":"试述软件测试员应具备的素质。","point":"软件测试员应具备的素质","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：软件测试员是探索者；软件测试员是故障排除者；软件测试员不放过蛛丝马迹；软件测试员具有创造性；软件测试员是追求完美者；软件测试员判断准确；软件测试员注重策略和外交；软件测试员善于说服。","type":"essay","a":"（1）软件测试员是探索者，勇于尝试，善于从不同角度寻找问题；（2）软件测试员是故障排除者，能够追根溯源定位缺陷；（3）软件测试员不放过蛛丝马迹，细心、耐心、有责任心；（4）软件测试员具有创造性，能设计出发现新缺陷的测试用例和场景；（5）软件测试员是追求完美者，对质量保持高标准；（6）软件测试员判断准确，能以事实和数据为依据区分现象与缺陷；（7）软件测试员注重策略和外交，与开发人员就事论事、有效沟通；（8）软件测试员善于说服，能用清晰、可复现的缺陷报告让各方认同问题。\n补充：还应具备怀疑与批判性思维、扎实的技术基础（编程、数据结构、操作系统、数据库、网络）、一定的开发经验、持续学习能力与业务领域知识，以及实事求是、不隐瞒不夸大的职业操守。"},{"id":"c1-e2","q":"试述软件测试的方法。","point":"软件测试方法的分类（静态/动态、黑盒/白盒、按阶段）","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"essay","a":"（1）按是否需要执行被测程序（是否运行程序）分为静态测试和动态测试；（2）按是否针对系统内部结构和具体实现算法分为白盒测试和黑盒测试（介于二者之间的还有灰盒测试）；（3）按开发阶段分为需求测试、单元测试、集成测试、系统测试、验收测试，以及性能测试、压力测试、容量测试、配置测试、回归测试、安装测试、安全性测试等。"},{"id":"c1-x5","q":"软件测试的目的是什么？","point":"软件测试的目的","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"发现软件中的缺陷；验证软件是否满足规定的需求；弄清预期结果与实际结果之间的差别；提高软件可靠性，保证软件质量。"}],"pptSlides":48,"pptPoints":["软件是程序、规程、文档和运行所需数据的集合；软件是逻辑产品，不会像硬件那样磨损。","软件分类七类：系统软件、应用软件、Web 应用软件、工程和科学软件、嵌入式软件、产品线软件、人工智能软件。","1968 年 NATO 加尔米施会议提出“软件工程”；软件工程由过程、方法和工具构成，根基是对质量的关注。","软件质量可从软件结构、功能与性能、开发标准与文档三方面评价。","SQA 面向开发过程，测试面向软件产品；两者互补，共同保证质量。","缺陷发现越晚修复费用越高；优秀测试员应具备探索、排错、追求完美、判断准确和沟通能力。"]},{"no":2,"title":"软件质量工程体系","points":["软件质量工程体系由质量保证与质量控制构成","PDCA：Plan 计划、Do 实施、Check 检查、Action 改进","目标问题度量法：确定质量目标并连续监视","风险管理法：识别、评估、排序、控制、监视风险","风险等级：危险、高、中、低、小","SQA 是 CMM 2 级的关键过程区域"],"questions":[{"id":"c2-m7","q":"下列不属于 SEI 风险管理步骤的是（　　）。","point":"SEI 风险管理模型","exp":"SEI 风险管理包括风险识别、风险分析、风险计划、风险控制和风险跟踪（监控）；“风险避免”是风险控制的应对策略之一，不是 SEI 模型的一个步骤。故选 D。","type":"mcq","opts":[["A","风险识别"],["B","风险分析"],["C","风险计划"],["D","风险避免"]],"ans":"D"},{"id":"c2-m8","q":"在风险控制阶段，下列不属于风险控制方法的是（　　）。","point":"风险控制方法","exp":"风险控制阶段常用方法包括风险避免（规避）、风险弱化（减轻）、风险承担（接受）和风险转移；“风险平衡”不是通用的风险控制方法。故选 D。","type":"mcq","opts":[["A","风险弱化"],["B","风险承担"],["C","风险转移"],["D","风险平衡"]],"ans":"D"},{"id":"c2-m9","q":"下列不属于影响软件质量的参数的是（　　）。","point":"软件质量控制模型参数","exp":"软件质量控制模型的参数是产品、过程、资源三类；利润属于财务指标，不是质量控制的参数。故选 B。","type":"mcq","opts":[["A","产品"],["B","利润"],["C","过程"],["D","资源"]],"ans":"B"},{"id":"c2-m10","q":"软件质量控制的实施过程不包括（　　）。","point":"软件质量控制的实施过程","exp":"软件质量控制贯穿预开发阶段、开发阶段和维护阶段；不存在独立的“修复阶段”。故选 C。","type":"mcq","opts":[["A","预开发阶段"],["B","开发阶段"],["C","修复阶段"],["D","维护阶段"]],"ans":"C"},{"id":"c2-m11","q":"下列不属于软件质量保证主要任务的是（　　）。","point":"SQA 的主要任务","exp":"SQA 的主要任务包括 SQA 审计与评审、SQA 报告、处理不符合问题等；选定开发方法属于开发与技术管理职责，不是 SQA 的任务。故选 D。","type":"mcq","opts":[["A","SQA 审计与评审"],["B","SQA 报告"],["C","处理不符合问题"],["D","选定开发方法被采用"]],"ans":"D"},{"id":"c2-m12","q":"下列不属于 SQA 在需求分析阶段目标的是（　　）。","point":"SQA 在需求分析阶段的目标","exp":"需求分析阶段 SQA 的目标是确保客户了解需求含义、开发人员与客户之间没有误解、按需求实现的系统能满足客户要求；“确保满足客户提出的所有要求”过于绝对，也不是该阶段的目标。故选 A。","type":"mcq","opts":[["A","确保满足客户提出的所有要求"],["B","确保客户了解自己提出的需求的含义"],["C","确保开发人员和客户对于需求没有误解和误会"],["D","确保按照需求实现的软件系统能够满足客户提出的要求"]],"ans":"A"},{"id":"c2-m13","q":"下列不属于 SQA 活动的是（　　）。","point":"SQA 活动","exp":"SQA 活动包括制定 SQA 计划、评审工作产品、实施审核等；SQA 小组只负责监督、审计和报告，不直接修复缺陷（修复由开发人员负责）。故选 D。","type":"mcq","opts":[["A","制定 SQA 计划"],["B","SQA 小组评审工作产品"],["C","SQA 小组实施审核工作"],["D","SQA 小组修复缺陷"]],"ans":"D"},{"id":"c2-x1","q":"PDCA 中的 C 表示（　　）。","point":"PDCA 循环","exp":"PDCA 中 P=Plan（计划）、D=Do（实施）、C=Check（检查）、A=Action（改进）。故选 C。","type":"mcq","opts":[["A","计划"],["B","实施"],["C","检查"],["D","改进"]],"ans":"C"},{"id":"c2-x2","q":"风险管理法的第一步是（　　）。","point":"风险管理法的实施步骤","exp":"风险管理法的第一步是根据经验识别项目要素的相关风险，之后才进行评估、排序、制定控制计划、执行监视和持续评估。故选 A。","type":"mcq","opts":[["A","识别风险"],["B","评估风险"],["C","转移风险"],["D","接受风险"]],"ans":"A"},{"id":"c2-x3","q":"SQA 是 CMM（　　）级中的一个关键过程区域。","point":"SQA 与 CMM 关键过程域","exp":"SQA 是 CMM 2 级（可重复级）的关键过程域之一，该级还包括需求管理、项目计划、项目跟踪与监督、分包管理、配置管理等。故选 B。","type":"mcq","opts":[["A","1 级"],["B","2 级"],["C","3 级"],["D","5 级"]],"ans":"B"},{"id":"c2-ms1","q":"关于软件质量保证（SQA），下列说法正确的有（　　）。","point":"SQA 的任务、目标与 CMM 关键过程域","exp":"SQA 是 CMM 2 级（可重复级）的关键过程域；其目的是使软件过程对管理人员可见；TSQC 是基于 PDCA 的全面统计质量控制模型。SQA 小组负责监督、审计、报告，缺陷由开发人员修复，D 错。","type":"multi","opts":[["A","SQA 是 CMM 2 级的关键过程域之一"],["B","SQA 的目的是使软件过程对管理人员可见"],["C","TSQC 是基于 PDCA 的全面统计质量控制模型"],["D","SQA 小组直接负责修复发现的缺陷"]],"ans":"ABC"},{"id":"c2-ms2","q":"风险管理法的实施步骤包括（　　）。","point":"风险管理法的实施步骤","exp":"风险管理法包括风险识别、风险评估与排序、在项目限定条件下制定并执行风险控制计划、监视风险状态并持续评估；D 违背了“持续评估”的要求。","type":"multi","opts":[["A","根据经验识别项目要素的相关风险"],["B","评估风险发生的概率和发生的代价"],["C","按发生概率和代价划分风险等级并排序"],["D","风险一经识别就固定不变，无需跟踪和再评估"]],"ans":"ABC"},{"id":"c2-j1","q":"风险严重程度是“危险”的代表严重影响项目，可能导致项目取消或直接失败。","point":"风险等级：危险","exp":"教材风险等级表中，“危险”对应最高影响程度（10—9 级），后果是项目取消或直接失败。","type":"judge","ans":true,"fix":""},{"id":"c2-j2","q":"风险严重程度是“高”的代表影响进度，导致延期，客户抱怨严重。","point":"风险等级：高","exp":"“高”对应 8—7 级，主要后果是进度拖延、客户强烈不满，但项目仍可继续。","type":"judge","ans":true,"fix":""},{"id":"c2-j3","q":"风险严重程度是“中”的代表影响预算或软件性能差，客户不满意。","point":"风险等级：中","exp":"“中”对应 6—5 级，表现为成本超支或质量指标下降，属于可纠正但不致命的影响。","type":"judge","ans":true,"fix":""},{"id":"c2-j4","q":"风险严重程度是“低”的代表进程但很快解决，客户有些不满意。","point":"风险等级：低","exp":"“低”对应 4—3 级，影响是局部的、短期的，通过常规协调即可消除。","type":"judge","ans":true,"fix":""},{"id":"c2-j5","q":"风险严重程度是“小”的代表影响较小，客户未察觉或认可。","point":"风险等级：小","exp":"“小”对应 2—1 级，几乎不产生外部影响，通常只需记录和观察。","type":"judge","ans":true,"fix":""},{"id":"c2-j6","q":"TSQC 翻译成中文是全面统计质量控制。","point":"TSQC 的含义（基于 PDCA 的全面统计质量控制模型）","exp":"TSQC 是 Total Statistical Quality Control 的缩写，中文译为“全面统计质量控制”，是基于 PDCA 的全面统计质量控制模型，也是我国实际采用的软件质量控制模型之一。故原题表述正确。（注意与 SQC“统计质量控制”区分：TSQC 强调全面、全员、全过程，是基于 PDCA 的动态循环。）","type":"judge","ans":true,"fix":""},{"id":"c2-j7","q":"SQA 是软件质量保证。","point":"SQA 的定义","exp":"SQA 即 Software Quality Assurance，指为满足质量要求而开展的有计划、有组织的活动，与软件质量控制（SQC）相互配合。","type":"judge","ans":true,"fix":""},{"id":"c2-j8","q":"SQA 是 CMM 3 级中的一个重要的关键过程区域。","point":"SQA 是 CMM 2 级关键过程域","exp":"CMM 2 级（可重复级）的六个关键过程域包括需求管理、软件项目计划、软件项目跟踪与监督、软件分包管理、软件质量保证和软件配置管理。","type":"judge","ans":false,"fix":"SQA 是 CMM 2 级中的一个关键过程区域（KPA）。"},{"id":"c2-j9","q":"软件质量保证的目的是使软件过程对于管理人员来说是不可见的。","point":"SQA 的目的（使软件过程对管理人员可见）","exp":"质量保证的前提是过程可观察、可度量。如果过程对管理者不可见，就无法发现问题、无法评价、也无法改进，管理将完全依赖结果，为时已晚。","type":"judge","ans":false,"fix":"目的是使软件过程对于管理人员来说是“可见的”。"},{"id":"c2-j10","q":"软件项目在计划阶段可能面临目标不清的风险。","point":"计划阶段的典型风险","exp":"计划阶段的典型风险包括目标不清、范围不清、业务不清、缺少沟通、缺乏可行性分析等，目标不清会向后传递到设计、实现和验收各个环节。","type":"judge","ans":true,"fix":""},{"id":"c2-t1","q":"风险管理法","point":"名词解释：风险管理法","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"一种以风险为对象的质量控制方法。它通过识别项目要素中的风险、评估风险发生的概率与代价、按等级排序、制定并执行控制计划、跟踪风险状态，把有限的管理资源投向影响最大的风险，从而降低风险对质量、进度和成本的不利影响。"},{"id":"c2-t2","q":"目标问题度量法","point":"名词解释：目标问题度量法（GQM）","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"即 GQM（Goal-Question-Metric）方法。先为项目规定明确、可检验的目标，再由目标导出一系列必须回答的问题，再把问题映射为可采集的度量指标并收集数据，最后依据度量结果判断目标是否达成、哪些方面仍需改进。它把“目标”逐层分解到“可测量的数据”。"},{"id":"c2-t3","q":"软件质量控制","point":"名词解释：软件质量控制","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"为保证软件产品达到规定的质量要求而采取的一系列技术与管理活动，包括评审、测试、度量、缺陷跟踪与纠正措施等。它关注“结果是否符合要求”，与关注“过程是否被遵守”的质量保证互为补充。"},{"id":"c2-s1","q":"请解释 PDCA 的含义。","point":"PDCA 循环的含义","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"P（Plan，计划）：确定质量目标，分析现状，找出问题及原因，制定改进措施和计划；\nD（Do，执行）：按计划实施，落实具体措施；\nC（Check，检查）：把执行结果与目标对比，检查计划是否有效、问题是否解决；\nA（Act，处理）：把成功的做法标准化、制度化，未解决的问题转入下一轮循环。四个阶段循环往复、螺旋上升，是持续改进的基本工作方式。"},{"id":"c2-s2","q":"风险管理质量控制法与目标问题度量法的区别。","point":"风险管理法与目标问题度量法的区别","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：切入点不同；控制目的与针对性不同；逻辑路径不同；适用场合不同。","type":"short","a":"（1）切入点不同：风险管理法从“可能出问题的地方”入手，先识别风险；目标问题度量法从“要达到什么目标”入手，先明确质量目标。（2）控制目的与针对性不同：风险管理法的质量控制技术更有针对性，直接针对最危险的、严重影响质量的关键因素；目标问题度量法更关注质量目标及监视其改善进程。（3）逻辑路径不同：风险管理法是“识别—评估—排序—控制—跟踪”；目标问题度量法是“目标—问题—度量—评价”。（4）适用场合不同：风险管理法适合不确定性强的项目，目标问题度量法适合需要量化评价过程能力与改进效果的场合；二者可以结合使用。"},{"id":"c2-e1","q":"试述风险管理法的实施步骤。","point":"风险管理法的实施步骤","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：风险识别；风险评估；风险排序；制定控制计划；执行与监视；持续评估与调整。","type":"essay","a":"（1）风险识别。根据经验并借助检查表、头脑风暴、专家访谈、历史项目数据，找出本项目在产品、过程、资源、人员、技术等方面可能存在的风险，形成风险清单。\n（2）风险评估。对每一项风险估计其发生的概率和一旦发生所付出的代价，二者结合得到风险的影响程度。\n（3）风险排序。按发生概率与代价划分风险等级（危险、高、中、低、小），排序确定处理优先级，把资源集中在少数关键风险上。\n（4）制定控制计划。在项目约束条件下，为高优先级风险选择应对策略（规避、转移、减轻、接受），明确责任人、时间点和检查方式。\n（5）执行与监视。按计划落实措施，并在项目推进中持续监视风险是否发生、对策是否有效。\n（6）持续评估与调整。风险状态会随项目进展变化，需定期重新评估，及时升级、降级或新增风险，形成闭环。"}],"pptSlides":31,"pptPoints":["软件质量控制的基本方法：目标问题度量法（GQM）与风险管理法。","SEI 风险管理模型五步：风险识别、风险分析、风险计划、风险控制、风险跟踪。","风险严重程度分为危险、高、中、低、小五级。","风险控制方法包括风险弱化、风险承担、风险转移、风险规避/平衡。","软件质量控制模型参数：产品、过程、资源；实施过程分预开发、开发、维护三阶段。","CMM 是能力成熟度模型；SQA 是 CMM 2 级的关键过程区域，贯穿需求、设计、编码、测试、维护各阶段。"]},{"no":3,"title":"软件质量度量和配置管理","points":["软件质量 Q = {M 人, P 过程, T 技术}","软件过程度量是对度量定义、方法、活动、结果的集合","常见度量问题：太多/太频繁、太少/太迟、定义不精确","配置管理是标识、组织、控制修改的技术","基线：经正式评审批准、只能通过变更控制修改","配置管理角色：项目经理、CCB、配置管理员、集成员、开发人员"],"questions":[{"id":"c3-m14","q":"软件度量对软件公司而言的主要效用是（　　）。","point":"软件度量的作用（按角色）","exp":"教材表 3-1 指出：软件公司的度量效用包括改善产品质量、改善产品交付、提高生产能力、降低生产成本、建立估算基线等；分析错误与缺陷、评估现状、建立估算基础是项目经理角度的效用。故选 A。","type":"mcq","opts":[["A","改善产品质量"],["B","分析产品的错误、缺陷"],["C","评估现状"],["D","建立估算的基础"]],"ans":"A"},{"id":"c3-m15","q":"软件度量对软件开发人员而言的效用是（　　）。","point":"软件度量的作用（开发人员）","exp":"对软件开发人员而言，度量可建立更加明确的作业目标，作为作业判断标准，把握自身开发项目并实施渐进改进；确定复杂度、建立基线等属于项目经理视角。故选 A。","type":"mcq","opts":[["A","可建立更加明确的作业目标"],["B","确定产品的复杂度"],["C","建立基线"],["D","实际上确定最佳实践"]],"ans":"A"},{"id":"c3-m16","q":"下列不属于软件项目配置（配置项）的是（　　）。","point":"配置项 / 工作产品的范围","exp":"测试用例、项目计划、QA 过程文档都可纳入配置管理；采购计划属于采购管理文件，不属于软件项目配置项。故选 C。","type":"mcq","opts":[["A","测试用例"],["B","项目计划"],["C","采购计划"],["D","QA 过程文档"]],"ans":"C"},{"id":"c3-m17","q":"下列不属于配置管理工作产品的是（　　）。","point":"配置管理的工作产品","exp":"需求文档、设计文档、测试文档都是配置管理中的工作产品；合同文档是商业法律文件，不属于配置管理的工作产品。故选 B。","type":"mcq","opts":[["A","需求文档"],["B","合同文档"],["C","设计文档"],["D","测试文档"]],"ans":"B"},{"id":"c3-m18","q":"下列不属于软件过程度量常见问题的是（　　）。","point":"软件过程度量的常见问题","exp":"软件过程度量的常见问题是：度量得太多、太频繁；度量得太少、太迟；度量定义不精确。“度量了正确的事物或属性”是应提倡的做法，不是问题。故选 C。","type":"mcq","opts":[["A","度量得太多、太频繁"],["B","度量得太少、太迟"],["C","度量了正确的事物或属性"],["D","度量的定义不精确"]],"ans":"C"},{"id":"c3-m19","q":"下列不属于软件测试和运行的时间度量的是（　　）。","point":"软件时间度量","exp":"软件测试与运行的时间度量包括日历时间、时钟时间和执行时间等；不存在“罗马时间”这一度量。故选 B。","type":"mcq","opts":[["A","日历时间"],["B","罗马时间"],["C","时钟时间"],["D","执行时间"]],"ans":"B"},{"id":"c3-x1","q":"Q={M,P,T} 中的 M 表示（　　）。","point":"软件质量要素 Q={M,P,T}","exp":"软件质量 Q 是人员（Man）、过程（Process）、技术（Technology）的函数，其中 M 表示人。故选 A。","type":"mcq","opts":[["A","人"],["B","过程"],["C","技术"],["D","质量"]],"ans":"A"},{"id":"c3-x2","q":"软件配置管理的核心功能是（　　）。","point":"软件配置管理的功能","exp":"软件配置管理包括配置项标识、版本控制、变更控制、配置审计与状态报告，其中版本控制是核心与基础功能。故选 B。","type":"mcq","opts":[["A","需求分析"],["B","版本控制"],["C","性能测试"],["D","项目估算"]],"ans":"B"},{"id":"c3-x3","q":"基线只能通过（　　）修改。","point":"基线的修改","exp":"基线是经正式评审和批准的规约或产品，只能通过正式的变化控制（变更控制）过程修改，不能由个人随意改动。故选 B。","type":"mcq","opts":[["A","开发人员直接修改"],["B","正式的变化控制过程"],["C","项目经理口头同意"],["D","测试人员决定"]],"ans":"B"},{"id":"c3-ms1","q":"关于软件配置管理，下列说法正确的有（　　）。","point":"软件配置管理（SCM）的概念、功能与角色","exp":"四项均正确：SCM 的定义即标识、组织、控制修改；版本控制是其基础与核心；基线受变更控制保护；教材给出的五类角色为项目经理、配置控制委员会、配置管理员、系统集成员、开发人员。","type":"multi","opts":[["A","SCM 是一种标识、组织、控制修改的技术"],["B","版本控制是 SCM 的核心功能"],["C","基线只能通过正式的变化控制过程修改"],["D","SCM 过程涉及 PM、CCB、CMO、SIO、DEV 等角色"]],"ans":"ABCD"},{"id":"c3-ms2","q":"影响软件质量的三大因素 Q={M,P,T} 包括（　　）。","point":"影响软件质量的因素 Q={M,P,T}","exp":"软件质量是人、过程和技术的函数，Q={M,P,T}；利润属于财务指标，不是质量要素。","type":"multi","opts":[["A","人（Man）"],["B","过程（Process）"],["C","技术（Technology）"],["D","利润（Profit）"]],"ans":"ABC"},{"id":"c3-j1","q":"Q={M,P,T}中的 Q 表示人。","point":"质量要素 Q={M,P,T} 中 Q 的含义","exp":"软件质量是人、过程和技术的函数，Q 是函数的结果，不是其中的人员要素。","type":"judge","ans":false,"fix":"Q 表示软件质量。"},{"id":"c3-j2","q":"Q={M,P,T}中的 P 表示人。","point":"质量要素 Q={M,P,T} 中 P 的含义","exp":"M 表示人（Man），P 表示过程（Process），T 表示技术（Technology）。","type":"judge","ans":false,"fix":"P 表示过程（Process）。"},{"id":"c3-j3","q":"Q={M,P,T}中的 T 表示人。","point":"质量要素 Q={M,P,T} 中 T 的含义","exp":"三个要素首字母分别对应 Man、Process、Technology，与人员对应的是 M。","type":"judge","ans":false,"fix":"T 表示技术（Technology）。"},{"id":"c3-j4","q":"Q={M,P,T}中的 M 表示人。","point":"质量要素 Q={M,P,T} 中 M 的含义","exp":"M 即 Man，指参与软件开发与质量活动的人员，包括其技能、经验、责任心和协作方式。","type":"judge","ans":true,"fix":""},{"id":"c3-j5","q":"SCM 解释成中文是软件配置管理。","point":"SCM 的定义","exp":"SCM 即 Software Configuration Management，是一组管理软件修改、标识配置项、控制变更、记录状态并审计的活动。","type":"judge","ans":true,"fix":""},{"id":"c3-j6","q":"版本控制是软件配置管理的核心功能。","point":"版本控制是配置管理的核心功能","exp":"配置管理包括配置项标识、版本控制、变更控制、配置审计和状态报告，其中版本控制是基础与核心，其他活动都建立在版本可追溯之上。","type":"judge","ans":true,"fix":""},{"id":"c3-x4","q":"基线一旦建立就永远不能修改。","point":"基线的概念与变更控制","exp":"基线是经正式评审和批准的规约或产品，是进一步开发的基础；它并非冻结不变，任何修改都必须走正式的变更控制流程并经批准，形成新的基线版本。","type":"judge","ans":false,"fix":"基线并不是永远不能修改，它只能通过正式的变化控制（变更控制）过程修改。"},{"id":"c3-t1","q":"软件过程度量","point":"名词解释：软件过程度量","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"对软件过程进行度量的定义、方法、活动和结果的集合。它通过选择和定义度量、制定度量计划、收集数据、执行度量分析、评估过程性能，并依据评估结果采取措施，实现对软件过程的量化管理和持续改进。"},{"id":"c3-t2","q":"软件配置管理","point":"名词解释：软件配置管理（SCM）","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"一套用于管理软件修改的技术与规范。它以配置项为对象，通过标识、版本控制、变更控制、配置审计和状态报告，保证软件产品在整个生命周期中的完整性、一致性和可追溯性，避免多人协作中的版本混乱与丢失。"},{"id":"c3-t3","q":"基线","point":"名词解释：基线","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"已经正式通过复审和批准的规约或产品，可以作为进一步开发的基础，并且只能通过正式的变更控制过程加以改变。基线是配置管理的“锚点”，一旦建立，任何修改都必须走变更流程并留下记录。"},{"id":"c3-s1","q":"简述影响软件质量的因素。","point":"影响软件质量的因素 Q={M,P,T}","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"软件质量是人、过程和技术的函数，即 Q={M,P,T}。\n人的因素：人员的技术水平、经验、责任心、沟通协作和稳定性；\n过程的因素：需求、设计、编码、测试、评审、配置管理等过程的规范程度与执行力度；\n技术的因素：开发方法与工具、测试手段、平台与环境、复用程度。\n此外，需求变更频率、进度与成本压力、组织质量文化等也会间接影响质量。"},{"id":"c3-s2","q":"简要描述几种常见的质量保证模型。","point":"常见质量保证模型（McCall/Boehm/FURPS/ISO 9126）","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：McCall；Boehm；FURPS；ISO。","type":"short","a":"（1）McCall 模型：把软件质量分解为 11 个特性，分别面向产品运行（正确性、可靠性、效率、完整性、可使用性）、产品修正（可维护性、可测试性、灵活性）和产品转移（可移植性、可复用性、互操作性）。\n（2）Boehm 模型：以层次结构组织质量特性，强调质量特性的可度量性，把高层质量目标逐层分解为可评价的指标。\n（3）FURPS 模型：从功能性（Functionality）、易用性（Usability）、可靠性（Reliability）、性能（Performance）、可支持性（Supportability）五个方面评价质量。\n（4）ISO 9126 模型：定义功能性、可靠性、易用性、效率、可维护性、可移植性六个质量特性，每个特性再细分为若干子特性，是国际通用的质量评价框架。"},{"id":"c3-s3","q":"软件配置管理过程中主要涉及哪些角色？","point":"软件配置管理中的角色分工","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"PM（项目经理）：批准配置管理计划，为配置管理提供资源与授权；\nCCB（配置控制委员会）：确定里程碑与开发策略，审核变更请求，划定新的基线；\nCMO（配置管理员）：制定并执行配置管理计划，建立配置库，管理权限与基线；\nSIO（系统集成人员）：按进度集成开发成果并构建系统，推进版本演进；\nDEV（开发人员）：按统一的配置管理策略，在授权范围内开展研发并提交工作成果。"},{"id":"c3-s4","q":"软件研发项目分为哪些阶段？","point":"软件研发项目的三个阶段","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"教材把软件研发项目划分为三个阶段：计划阶段、开发阶段、维护阶段。\n计划阶段：制订项目研发计划与配置管理计划，确定里程碑和开发策略，经 CCB 审核、项目经理批准后发布实施；\n开发阶段：CMO 建立配置库与工作空间，DEV 按统一的配置管理策略在授权范围内开发，SIO 集成构建并推进版本演进，CCB 审核变更请求并适时划定新基线；\n维护阶段：在已建立基线上处理缺陷修复与需求变更，变更同样须经 CCB 审批，并保持配置记录与产品状态一致。"},{"id":"c3-e1","q":"配置管理工具可以分为哪些级别？","point":"配置管理工具的三个级别","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：第一级；第二级；第三级。","type":"essay","a":"（1）第一级：版本控制工具，属入门级。主要解决文件的版本保存、检出与归还、历史比较，适合个人或小型团队。典型工具为 CVS、VSS。\n（2）第二级：项目级配置管理工具，适合管理中小型项目。在版本管理基础上增加了变更控制、状态统计、构建管理等功能，能够支撑一个项目组的分支与并行开发。典型工具为 PVCS、MKS。\n（3）第三级：企业级配置管理工具，具有强大的过程管理功能。它把配置管理与组织的开发流程、权限体系、审计要求结合起来，支持多项目、多站点协同和复杂的生命周期管理。典型工具为 CCC/Harvest、ClearCase。\n选择工具时应量体裁衣：只做版本备份却上企业级工具，会带来高昂的配置与培训成本；需要组织级过程管理却只用 CVS，则无法满足审计与流程控制要求。"},{"id":"c3-n1","q":"简述软件过程度量的目标、对象、方法和结果。","point":"软件过程度量的目标、对象、方法和结果","exp":"按“目标—对象—方法—结果”四要素作答。与 3.3 节“软件过程度量框架”一一对应：目标决定对象，对象决定采集方法，方法产生数据，数据经分析得到结果并反馈改进。","type":"short","a":"（1）目标：为软件过程管理和项目开发管理服务，通过定量数据控制、评价和改善软件过程。（2）对象：工作产品、软件项目、软件过程（包括组织标准过程 OSCP 和项目定义过程 SDP）。（3）方法：常用的采集方法（在不同项目阶段针对不同类型的数据内容进行采集）和常用的数据分析方法。（4）结果：形成度量结果，根据结果判断过程是否有能力，并采取纠正过程、改变过程或持续改进过程等措施。"},{"id":"c3-n2","q":"简要描述软件配置管理过程。","point":"软件配置管理过程（三阶段五角色）","exp":"记忆口诀：“计划—开发—维护”三阶段，“PM—CCB—CMO—SIO—DEV”五角色。每个阶段回答清楚“谁做什么”，计划阶段重点在计划，开发阶段重点在基线库与工作空间，维护阶段重点在变更与发布。","type":"short","a":"软件配置管理过程分为三个阶段，涉及 PM（项目经理）、CCB（配置控制委员会）、CMO（配置管理员）、SIO（系统集成人员）、DEV（开发人员）五类角色。（1）计划阶段：PM 制订项目计划，CCB 制订访问控制和开发计划，CMO 制订配置管理计划；计划经批准后发布实施。（2）开发阶段：CCB 划定变更基线，CMO 建立配置管理库并分配开发工作空间，DEV 建立私有工作空间、修改文件并提交工作成果，CMO/SIO 归并集成、构建系统并更新工作空间，SIO 建立基准。（3）维护阶段：处理基线变更请求（须经 CCB 审批），CMO 发布版本，保持配置记录与产品状态一致。"}],"pptSlides":44,"pptPoints":["软件质量是人、过程和技术的函数：Q={M 人, P 过程, T 技术}。","常见质量保证模型：McCall、Boehm、FURPS、ISO 9126。","软件过程度量活动：选择定义度量、制定计划、收集数据、分析、评估过程性能、采取措施。","过程度量常见问题：太多太频繁、太少太迟、度量对象错误、定义不精确、收集不利用、解释错误。","GQM 模型分三层：目标（Goal）→ 问题（Question）→ 度量（Metric）。","配置管理关键活动：配置项识别、工作空间管理、版本控制、变更控制、配置审计、状态报告。"]},{"no":4,"title":"软件可靠性度量和测试","points":["软件可靠性：规定条件、规定时间内不引起系统失效的概率","异常、缺陷、失效、故障的区别","可靠性模型：基本模型、对数模型、Goel-Okumoto 模型","可靠性测试过程：模型、目的、准备与执行、结果分析","软件重用：开发过程重用、构件重用、知识重用"],"questions":[{"id":"c4-m20","q":"Goel-Okumoto 模型适用的阶段是（　　）。","point":"Goel-Okumoto 可靠性模型","exp":"Goel-Okumoto 模型是典型的非齐次泊松过程（NHPP）模型，常利用集成测试阶段收集的失效数据来估计软件可靠度，适用阶段为集成测试后。故选 B。","type":"mcq","opts":[["A","单元测试后"],["B","集成测试后"],["C","系统测试后"],["D","验收测试后"]],"ans":"B"},{"id":"c4-m21","q":"下列不属于软件可靠性评测内容的是（　　）。","point":"软件可靠性评测内容","exp":"软件可靠性评测模型时主要考察模型的拟合性、预计有效性和偏差等；“模型平均值”不是评价内容。故选 C。","type":"mcq","opts":[["A","模型的拟合性"],["B","模型的预计有效性"],["C","模型平均值"],["D","模型偏差"]],"ans":"C"},{"id":"c4-m22","q":"软件可靠性评测过程不包括（　　）。","point":"软件可靠性评测内容","exp":"软件可靠性评测包括运行剖面开发、测试计划与执行、测试结果的分析与反馈等；确定“性能目标”属于性能测试内容，不是可靠性评测内容（可靠性目标才是）。故选 A。","type":"mcq","opts":[["A","性能目标的确定"],["B","运行剖面的开发"],["C","测试的计划与执行"],["D","测试结果的分析也反馈"]],"ans":"A"},{"id":"c4-m23","q":"动态质量是通过考察系统运行状况来确认的质量，下列不属于动态质量度量的是（　　）。","point":"动态质量度量","exp":"动态质量通过考察系统运行状况来确认，包括平均故障间隔时间、故障修复时间、可用资源的利用率等；“总运行时长”只是运行统计量，不是质量指标。故选 D。","type":"mcq","opts":[["A","平均故障间隔时间"],["B","软件故障修复时间"],["C","可用资源的利用率"],["D","总运行时长"]],"ans":"D"},{"id":"c4-m24","q":"提高软件可靠性可采用避免故障的技术，即开发过程中尽可能不让差错和缺陷嵌入软件，下列不属于这类常用技术的是（　　）。","point":"避免故障的可靠性技术","exp":"为避免把差错和缺陷嵌入软件，常用算法模型化、模拟模型化、可靠性模型等技术；不存在“虚拟性模型”这一常用技术。故选 D。","type":"mcq","opts":[["A","算法模型化"],["B","模拟模型化"],["C","可靠性模型"],["D","虚拟性模型"]],"ans":"D"},{"id":"c4-m25","q":"下列不属于常用软件容错技术的是（　　）。","point":"软件容错技术","exp":"常用容错技术有 N-版本技术、恢复块技术、多备份（冗余）技术等；“撤销技术”不属于常用容错技术。故选 D。","type":"mcq","opts":[["A","N-版本技术"],["B","恢复块技术"],["C","多备份技术"],["D","撤销技术"]],"ans":"D"},{"id":"c4-x1","q":"软件可靠性定义中不包括（　　）。","point":"软件可靠性的定义","exp":"软件可靠性定义为在规定条件下、规定时间内软件不引起系统失效的概率，包括规定条件、规定时间、规定功能（不失效概率）三要素，不包括销售价格。故选 D。","type":"mcq","opts":[["A","规定条件"],["B","规定时间"],["C","不引起系统失效的概率"],["D","软件销售价格"]],"ans":"D"},{"id":"c4-x2","q":"失效是面向（　　）的。","point":"失效与故障的面向对象","exp":"失效是用户可直接感知的外部结果，面向用户；故障是程序内部的缺陷或错误状态，面向开发者。故选 A。","type":"mcq","opts":[["A","用户"],["B","开发者"],["C","测试人员"],["D","维护人员"]],"ans":"A"},{"id":"c4-x3","q":"基本模型假设软件中存在的差错对故障率的贡献（　　）。","point":"基本可靠性模型假设","exp":"基本模型（Musa 基本执行时间模型）假设软件中各差错对故障率的贡献相同，排除一个差错即线性降低故障率；对数模型才假设各差错贡献不同。故选 A。","type":"mcq","opts":[["A","相同"],["B","不同"],["C","为零"],["D","递增"]],"ans":"A"},{"id":"c4-ms1","q":"关于软件可靠性，下列说法正确的有（　　）。","point":"软件可靠性定义、失效与故障、基本模型","exp":"可靠性是概率；失效是用户可感知的外部结果，故障是面向开发者的内部状态；基本模型假设各差错贡献相同。规模越大、越复杂，失效模式越多，可靠性越难保证，D 错。","type":"multi","opts":[["A","软件可靠性是规定条件下、规定时间内软件不引起系统失效的概率"],["B","失效面向用户，故障面向开发者"],["C","基本模型假设各差错对故障率的贡献相同"],["D","软件系统规模越大、越复杂，其可靠性越容易保证"]],"ans":"ABC"},{"id":"c4-ms2","q":"下列属于常用软件容错技术的有（　　）。","point":"软件容错技术","exp":"常用容错技术包括 N-版本技术、恢复块技术、多备份（冗余）技术等；“撤销技术”不属于常用容错技术。","type":"multi","opts":[["A","N-版本技术"],["B","恢复块技术"],["C","多备份技术"],["D","撤销技术"]],"ans":"ABC"},{"id":"c4-j1","q":"软件系统规模越做越大、越复杂，其可靠性越来越好保证。","point":"规模、复杂度与可靠性","exp":"规模增长带来模块数量与交互路径的指数级增加，失效模式更隐蔽，测试覆盖更难充分，可靠性的分析与验证难度显著上升。","type":"judge","ans":false,"fix":"系统越大越复杂，可靠性越难保证。"},{"id":"c4-j2","q":"失效是面向用户的，故障是面向开发者的。","point":"失效与故障的面向对象","exp":"失效（failure）是用户可感知的外部表现——系统不能完成规定功能；故障（fault）是开发者关心的内部原因——程序中的缺陷或错误状态。","type":"judge","ans":true,"fix":""},{"id":"c4-j3","q":"失效是软件运行偏离用户需求，故障是程序执行输出错误结果。","point":"失效与故障的含义辨析","exp":"教材以“面向谁”区分：失效面向用户，是软件运行的外部结果偏离用户需求（用户可感知）；故障面向开发者，是程序内部错误状态被触发后执行输出错误结果。按教材表述本题判 √。严谨说法：故障是内部原因，失效是外部结果。","type":"judge","ans":true,"fix":""},{"id":"c4-j4","q":"基本模型假设软件中存在的差错对故障率有同等的贡献。","point":"基本模型的假设","exp":"Musa 基本执行时间模型假设每个差错被触发后即被排除，且各差错对故障率的贡献相同，因此故障率随已排除差错数线性下降。","type":"judge","ans":true,"fix":""},{"id":"c4-j5","q":"对数模型与基本模型的差别在于对数模型假设差错对故障率的贡献是不同的。","point":"对数模型的假设","exp":"对数泊松模型认为早期排除的差错对故障率下降贡献大，越往后贡献越小，故障率呈指数下降，因而用对数形式描述更贴切。","type":"judge","ans":true,"fix":""},{"id":"c4-x4","q":"故障是面向用户的，失效是面向开发者的。","point":"失效与故障的面向对象（镜像辨析）","exp":"失效（failure）是用户可直接感知的外部结果，面向用户；故障（fault）是程序内部的缺陷或错误状态，面向开发者。原题把二者说反了。","type":"judge","ans":false,"fix":"失效是面向用户的，故障是面向开发者的。"},{"id":"c4-t1","q":"软件可靠性","point":"名词解释：软件可靠性","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件在规定条件下、规定时间内完成规定功能的能力。通常用概率度量，即在给定运行剖面下不发生失效的概率；它既取决于软件内部缺陷的数量与分布，也取决于使用方式和运行环境。"},{"id":"c4-t2","q":"异常","point":"名词解释：异常","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"异常是偏离期望的状态（或期望值）的任何情形，是软件运行过程中出现的不正常状态或事件，属于程序偏离预期行为的内部表现；异常若未被正确处理，可能进一步导致故障甚至失效。"},{"id":"c4-t3","q":"缺陷","point":"名词解释：缺陷","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"缺陷是不符合使用要求，或与技术规格说明不一致的任何状态，可能存在于需求、设计、编码或文档中。缺陷是故障的根源，在特定条件下被触发后表现为故障，进而可能导致失效。"},{"id":"c4-t4","q":"失效","point":"名词解释：失效","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件在运行中不能完成规定功能、输出偏离需求的结果，是用户可以直接感知的外部表现。失效是可靠性度量的直接对象，可靠性数据通常由失效发生的时间间隔统计得到。"},{"id":"c4-s1","q":"软件工程发展大体上分为哪些阶段？","point":"软件工程发展的四个阶段","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：1959—1967；1968—1978；1978。","type":"short","a":"（1）20 世纪 50 年代（1950—1958）：程序设计阶段，以个体手工编程为主；（2）1959—1967：程序系统阶段，作坊式开发，规模扩大，出现软件危机；（3）1968—1978：软件工程阶段，提出用工程化方法开发软件，强调结构化分析、设计与评审；（4）1978 年至今：面向对象与软件工业化阶段，强调构件复用、过程改进、质量保证与度量。"},{"id":"c4-s2","q":"软件差错包括哪些？","point":"软件差错（错误）的类型","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"按产生环节，软件差错主要包括：需求差错（需求遗漏、理解偏差、描述歧义）；设计差错（结构不合理、接口定义错误、算法设计错误）；编码差错（语法、逻辑、边界处理、数据初始化错误）；文档差错（文档与实现不一致、说明缺失）；数据差错（初始数据、配置数据、接口数据错误）。"},{"id":"c4-s3","q":"简述软件可靠性测试的具体实施过程。","point":"软件可靠性测试的实施过程","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：建立软件可靠性测试过程模型；明确测试目的；测试准备与执行；失效数据分析与可靠性评估；反馈与改进。","type":"short","a":"（1）建立软件可靠性测试过程模型：明确可靠性目标与运行剖面；（2）明确测试目的：验证可靠性指标是否达到要求；（3）测试准备与执行：按运行剖面对操作及其概率抽样生成测试用例，执行测试并记录失效时间、失效现象等数据；（4）失效数据分析与可靠性评估：选用可靠性模型（基本模型、对数模型、Goel-Okumoto 模型等）拟合失效数据，评估当前可靠性并预测达到目标所需时间；（5）反馈与改进：定位并修复缺陷后重新评估，必要时调整设计或测试策略。"},{"id":"c4-e1","q":"试述软件重用的内容。","point":"软件重用的内容","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：开发过程重用；软件构件重用；知识重用。","type":"essay","a":"（1）开发过程重用：开发规范、开发方法、工具、标准、过程与经验的复用；（2）软件构件重用：文档、程序、数据、设计模式、类库、测试用例等的复用；（3）知识重用：相关领域专业知识、领域模型等的复用。\n补充：重用层次越高（如体系结构、领域模型）收益越大但难度越高；构件应接口清晰、文档完整、独立可配置，并需经过质量认证与配置管理，不能“拿来就用”。"}],"pptSlides":39,"pptPoints":["软件可靠性：规定条件下、规定时间内，软件不引起系统失效的概率。","软件差错、故障、失效：差错是人为错误，故障是内部错误状态，失效是外部行为结果；失效面向用户，故障面向开发者。","常见可靠性模型：Musa 模型、对数模型、Goel-Okumoto 模型；不同模型适用阶段不同。","模型评价准则：模型拟合性、预计有效性、模型偏差、偏差趋势、模型噪声。","软件可靠性测试过程：建立过程模型、确定测试目的、测试准备与执行、结果分析。","提高可靠性：质量度量、选择开发方法、软件重用、开发管理工具、加强测试、容错设计。"]},{"no":5,"title":"软件质量标准","points":["标准层次：国际、国家、行业、企业规范、项目规范","ISO 9000 系列与 ISO 9000-3","CMM 五个等级：初始、可重复、已定义、已管理、优化","CMMI 是 CMM 的集成与发展，有阶段式和连续式表示","PSP 个体软件过程、TSP 团队软件过程"],"questions":[{"id":"c5-m26","q":"下列关于标准代号的解释，不正确的是（　　）。","point":"常见标准代号","exp":"GB 为中国国家标准，ANSI 为美国国家标准协会，BS 为英国标准，DIN 为德国工业标准（德国标准化学会），日本的工业标准是 JIS。故 D 解释不正确。","type":"mcq","opts":[["A","GB:中华人民共和国国家技术监督局"],["B","ANSI:美国国家标准协会"],["C","BS:英国国家标准"],["D","DIN:日本工业标准"]],"ans":"D"},{"id":"c5-m27","q":"CMM 分为 5 个等级，从当今软件公司的整体现状来看，下列说法不正确的是（　　）。","point":"CMM 等级分布现状","exp":"现实中多数软件企业处于 1～2 级，少数达到 3 级，4 级很少，5 级（优化级）更是极少数，“最多的成熟度为 5 级”不符合实际。故选 D。","type":"mcq","opts":[["A","多数成熟度为 2 级"],["B","少数成熟度为 3 级"],["C","极少数成熟度是 4 级"],["D","最多的成熟度为 5 级"]],"ans":"D"},{"id":"c5-m28","q":"（　　）是为了在软件过程的使用中帮助解释 ISO 9001 而专门研发的 ISO 指南的子集。","point":"ISO 9000-3","exp":"ISO 9000-3《质量管理和质量保证标准 第 3 部分：在软件开发、供应和维护中的使用指南》是为帮助软件组织在软件过程中实施 ISO 9001 而制定的指南。故选 A。","type":"mcq","opts":[["A","ISO 9000-3"],["B","ISO 9000-4"],["C","ISO 9000-5"],["D","ISO 9000-6"]],"ans":"A"},{"id":"c5-m29","q":"CMM 是由（　　）受美国国防部委托，率先在软件行业提出的。","point":"CMM 的起源","exp":"CMM 由美国卡内基梅隆大学软件工程研究所（SEI）受美国国防部委托率先在软件行业提出。故选 B。","type":"mcq","opts":[["A","冯诺依曼"],["B","美国卡内基梅隆大学软件研究所"],["C","乔布斯"],["D","巴菲特"]],"ans":"B"},{"id":"c5-x1","q":"CMM 的最高等级是（　　）。","point":"CMM 的五个等级","exp":"CMM 由低到高依次为初始级、可重复级、已定义级、已管理级、优化级，最高等级为优化级。故选 D。","type":"mcq","opts":[["A","初始级"],["B","已定义级"],["C","已管理级"],["D","优化级"]],"ans":"D"},{"id":"c5-x2","q":"CMMI 的两种表示方法是（　　）。","point":"CMMI 的两种表示方法","exp":"CMMI 有阶段式表示法（按成熟度 1～5 级组织过程域）和连续式表示法（按过程域能力 0～3 级组织）。故选 A。","type":"mcq","opts":[["A","阶段式与连续式"],["B","瀑布式与迭代式"],["C","黑盒式与白盒式"],["D","静态式与动态式"]],"ans":"A"},{"id":"c5-x3","q":"ISO 9000-3 主要是为软件过程提供的（　　）。","point":"ISO 9000-3 的定位","exp":"ISO 9000-3 是 ISO 9001 在软件过程的实施指南（子集），不是编程规范、测试工具或硬件标准。故选 B。","type":"mcq","opts":[["A","编程规范"],["B","实施指南"],["C","测试工具"],["D","硬件标准"]],"ans":"B"},{"id":"c5-ms1","q":"关于 CMM 与 CMMI，下列说法正确的有（　　）。","point":"CMM 与 CMMI 的起源、等级与表示方法","exp":"四项均正确。注意方向：CMMI 建立在 CMM 之上，而不是相反。","type":"multi","opts":[["A","CMM 由美国卡内基梅隆大学软件工程研究所（SEI）提出"],["B","CMM 分为初始级、可重复级、已定义级、已管理级、优化级五个等级"],["C","CMMI 有阶段式和连续式两种表示方法"],["D","CMMI 是在 CMM 的基础上发展起来的"]],"ans":"ABCD"},{"id":"c5-ms2","q":"按教材关于标准层次的描述，下列属于标准层次的有（　　）。","point":"标准的五个层次","exp":"标准按适用范围由大到小分为：国际标准、国家标准、行业标准、企业规范、项目规范五个层次。","type":"multi","opts":[["A","国际标准"],["B","国家标准"],["C","行业标准"],["D","企业规范与项目规范"]],"ans":"ABCD"},{"id":"c5-j1","q":"CMMI 即软件能力成熟度集成模型。","point":"CMMI 的名称","exp":"CMMI 全称 Capability Maturity Model Integration，即能力成熟度模型集成，中文教材常译为“软件能力成熟度集成模型”。","type":"judge","ans":true,"fix":""},{"id":"c5-j2","q":"CMM 就是 CMMI,二者并无区别。","point":"CMM 与 CMMI 的区别","exp":"CMM 最初针对软件过程，后来衍生出系统工程、采购、人力资源等多个模型；CMMI 把这些模型整合为统一框架，并引入连续式表示，适用范围更广。","type":"judge","ans":false,"fix":"CMM 与 CMMI 不同，CMMI 是在 CMM 等多个模型基础上集成发展而来的。"},{"id":"c5-j3","q":"CMM 是在 CMMI 的基础上发展起来的。","point":"CMM 与 CMMI 的发展顺序","exp":"因果不能倒置。CMM 于 20 世纪 80 年代末提出，CMMI 于 2000 年前后发布，是对 CMM 系列的集成与升级。","type":"judge","ans":false,"fix":"CMMI 是在 CMM 的基础上发展起来的。"},{"id":"c5-j4","q":"CMMI 有阶段式表现方法和连续式的表现方法。","point":"CMMI 的阶段式与连续式表示法","exp":"阶段式以成熟度等级（1—5 级）组织过程域，便于组织整体评级；连续式以过程域的能力等级（0—3 级）组织，便于针对单个过程改进。两种表示法的内容一致，只是视角不同。","type":"judge","ans":true,"fix":""},{"id":"c5-j5","q":"TQM 的中文是全面质量管理。","point":"TQM 的定义","exp":"TQM 即 Total Quality Management，全面质量管理，强调全员参与、全过程控制、全面方法和持续改进。","type":"judge","ans":true,"fix":""},{"id":"c5-x4","q":"CMMI 是在 CMM 的基础上发展起来的。","point":"CMM 与 CMMI 的演进关系","exp":"CMM 于 20 世纪 80 年代末提出，CMMI（能力成熟度模型集成）是在 CMM 等多个模型基础上集成发展而来，故“CMMI 是在 CMM 的基础上发展起来的”表述正确。注意：不能反过来说 CMM 建立在 CMMI 基础上（见 c5-j3）。","type":"judge","ans":true,"fix":""},{"id":"c5-t1","q":"CMM","point":"名词解释：CMM","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件能力成熟度模型（Capability Maturity Model），由 SEI 提出的用于评价和改进软件组织过程能力的框架。它把过程能力分为初始级、可重复级、已定义级、已管理级、优化级五个等级，每一级包含若干关键过程域，组织通过逐级达标实现过程的规范化与持续改进。"},{"id":"c5-t2","q":"个体软件过程","point":"名词解释：个体软件过程 PSP","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"PSP（Personal Software Process），由 Watts Humphrey 提出的面向软件工程师个人的过程框架。它要求个人在开发中记录规模、时间、缺陷数据，制定计划并进行度量，通过数据的反馈不断改进个人的估算精度与产品质量，是团队软件过程 TSP 的基础。"},{"id":"c5-s1","q":"简述标准的层次。","point":"标准的五个层次","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：国际标准；国家标准；行业标准；企业规范；项目规范。","type":"short","a":"按适用范围由大到小，教材把标准分为五个层次：\n（1）国际标准：由国际标准化组织制定，如 ISO、IEC、IEEE 发布的标准，如 ISO 9126、IEEE 730；\n（2）国家标准：由国家标准化机构制定，如我国的 GB、GB/T 系列；\n（3）行业标准：由行业主管部门或行业协会制定，在本行业范围内适用；\n（4）企业规范：由企业自行制定，通常严于国家或行业标准，用于内部统一研发与质量管控；\n（5）项目规范：针对具体项目制定，是企业规范在项目层面的细化和补充，约束力最直接。"},{"id":"c5-s2","q":"简述 CMM 的 5 个等级。","point":"CMM 的五个等级","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：初始级；可重复级；已定义级；已管理级；优化级。","type":"short","a":"（1）初始级：过程无序，成功依赖个人英雄主义，缺乏稳定规则；\n（2）可重复级：建立基本的项目管理过程，能重复以往项目的成功经验，重点是需求管理、项目计划与跟踪、质量保证、配置管理；\n（3）已定义级：把管理和工程过程标准化、文档化，形成组织级标准过程，项目按剪裁后的过程执行；\n（4）已管理级：对过程和产品质量设定量化目标，收集度量数据并用于控制，过程能力可预测；\n（5）优化级：基于度量数据持续改进过程，主动引入新技术、识别并消除缺陷根源。"},{"id":"c5-e1","q":"试述实施团队软件过程 TSP 的先决条件。","point":"实施团队软件过程 TSP 的先决条件","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：高层主管和各级经理的支持；项目组开发人员需要经过；整个开发单位总体上应处于；开发小组规模以；有必要的历史数据与工具支撑。","type":"essay","a":"（1）高层主管和各级经理的支持，以取得必要的资源；（2）项目组开发人员需要经过 PSP 培训，并有按 TSP 工作的愿望和热情；（3）整个开发单位总体上应处于 CMM 2 级以上；（4）开发小组规模以 3～20 人为宜，成员相对稳定、角色分工明确；（5）有必要的历史数据与工具支撑，并明确可度量的质量与进度目标。"},{"id":"c5-x5","q":"CMMI","point":"名词解释：CMMI","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件能力成熟度模型（Capability Maturity Model），由 SEI 提出的用于评价和改进软件组织过程能力的框架。它把过程能力分为初始级、可重复级、已定义级、已管理级、优化级五个等级，每一级包含若干关键过程域，组织通过逐级达标实现过程的规范化与持续改进。"}],"pptSlides":40,"pptPoints":["标准层次：国际标准、国家标准、行业标准、企业规范、项目规范。","ISO 9001 规定质量管理体系要求；ISO 9000-3 是其在软件过程中的实施指南。","CMM 五级：初始级、可重复级、已定义级、已管理级、优化级；含 18 个过程域、52 个目标、300 多个关键实践。","CMMI 是 CMM 的集成与发展，有阶段式和连续式两种表示；PSP 面向个人，TSP 面向团队。","IEEE 标准：730 质量保证计划、12207 软件生命周期过程（17 个过程）、1012 验证与确认、1028 评审。","质量保证实施：定义项目类型与生命周期、建立 SQA 计划、生成与审计 SQA 报告、独立汇报。"]},{"no":6,"title":"软件评审","points":["评审能在早期发现文档缺陷，与测试相辅相成","评审角色：组长、宣读员、记录员、作者、评审员","评审内容：管理、技术、文档、过程评审","评审流程：准备、召开会议、跟踪与分析","评审方法：特别检查、轮查、走查、团队评审、检视","评审原则：对事不对人、按日程、做记录、人数适度"],"questions":[{"id":"c6-m32","q":"下列关于软件评审的说法中，错误的是（　　）。","point":"软件评审的对象与作用","exp":"评审既可直接改善产品质量，也能间接改善过程质量；开发文档、管理文档、用户文档乃至市场宣传材料（包装文字、图形等）都属于文档评审范畴，故 C 的说法错误。","type":"mcq","opts":[["A","评审可以直接对测试对象进行质量改善，也可以间接的改善过程质量"],["B","文档和源代码都属于评审的范畴"],["C","市场宣传材料如包装文字和图形等不属于文档评审范畴"],["D","评审的文档包括开发文档，管理文档和用户文档"]],"ans":"C"},{"id":"c6-m33","q":"下列关于评审结果解释的说法中，有误的是（　　）。","point":"评审结论的类型","exp":"评审结论一般分为接受、有条件接受、不能接受、评审未完成。“接受”是指评审内容不存在大的缺陷、可以通过；A 说“存在大的缺陷仍可通过”错误。故选 A。","type":"mcq","opts":[["A","接受：评审内容存在大的缺陷，可以通过"],["B","有条件接受：评审内容不存在大的缺陷，修订其中的一些小缺陷后可以通过"],["C","不能接受：评审内容中存在较多的缺陷，作者需要对这些缺陷进行修改，并在修改之后重新进行评审"],["D","评审未完成：由于某种原因评审未完成，还需要后续开会商议"]],"ans":"A"},{"id":"c6-m34","q":"下列评审原则中有误的是（　　）。","point":"软件评审的原则","exp":"评审应针对工作产品而非作者、遵守日程、做好书面记录；意见不统一时不应无休止辩驳，应由主持人裁定或会后确认，故 C 错误。故选 C。","type":"mcq","opts":[["A","评审的是工作产品，而不是作者"],["B","指定日程，并且遵守日程"],["C","意见不统一时要辩驳商议到一致"],["D","做书面笔记"]],"ans":"C"},{"id":"c6-m35","q":"软件评审员一般选取（　　）。","point":"评审员的组成","exp":"评审员一般从同行专家、相关领域代表中选取，用户代表是常见人选；老板、销售、财务不一定是合适的技术评审员。故选 D。","type":"mcq","opts":[["A","老板"],["B","销售"],["C","财务"],["D","用户代表"]],"ans":"D"},{"id":"c6-m36","q":"在软件评审过程中，做法有误的是（　　）。","point":"评审的组织原则","exp":"评审人数并非越多越好，人数过多会导致组织困难、发言分散、责任稀释；应为工作产品建立检查表、分配资源时间并开展培训。故选 A。","type":"mcq","opts":[["A","评审的人数越多越好，人多力量大"],["B","为每个可能要评审的工作产品建立一个检查表"],["C","为评审分配资源和时间"],["D","为所有的评审员进行有意义的培训"]],"ans":"A"},{"id":"c6-m37","q":"评审组长需要对评审结果进行分析，下列不属于分析对象的是（　　）。","point":"评审结果的分析","exp":"评审组长分析评审结果时关注有效性、效率和成本；持久性不是评审结果分析的对象。故选 B。","type":"mcq","opts":[["A","有效性"],["B","持久性"],["C","效率"],["D","成本"]],"ans":"B"},{"id":"c6-x1","q":"评审会议的时间一般不超过（　　）。","point":"评审会议的时间控制","exp":"人的注意力有限，评审会议时间一般不宜超过 2 小时，过长会降低缺陷发现效率。故选 C。","type":"mcq","opts":[["A","半小时"],["B","1 小时"],["C","2 小时"],["D","半天"]],"ans":"C"},{"id":"c6-x2","q":"下列不属于软件评审角色的是（　　）。","point":"软件评审的角色","exp":"评审角色包括评审组长、宣读员、记录员、作者、评审员等；销售人员不属于评审角色。故选 D。","type":"mcq","opts":[["A","评审组长"],["B","记录员"],["C","作者"],["D","销售人员"]],"ans":"D"},{"id":"c6-x3","q":"评审结果“有条件接受”是指（　　）。","point":"评审结论：有条件接受","exp":"“有条件接受”指评审内容不存在大的缺陷，修订其中一些小缺陷后即可通过；“不能接受”才需修改后重新评审。故选 B。","type":"mcq","opts":[["A","存在重大缺陷仍可通过"],["B","修订一些小缺陷后可以通过"],["C","必须重新评审"],["D","评审未完成"]],"ans":"B"},{"id":"c6-ms1","q":"软件评审中的角色通常包括（　　）。","point":"软件评审的角色","exp":"教材给出的评审角色有评审组长、宣读员、记录员、作者、评审员；销售人员不属于评审角色。","type":"multi","opts":[["A","评审组长"],["B","宣读员"],["C","记录员"],["D","作者与评审员"]],"ans":"ABCD"},{"id":"c6-ms2","q":"关于软件评审的原则，下列说法正确的有（　　）。","point":"软件评审的原则","exp":"评审针对工作产品、对事不对人；人数过多会组织困难、责任稀释，B 错；评审时间过长效率下降，一般不超过 2 小时；会议后还需返工与跟踪验证。","type":"multi","opts":[["A","评审的是工作产品，而不是作者"],["B","评审小组的评审员越多越有效"],["C","评审会议时间一般不宜超过 2 小时"],["D","评审会议结束并不意味着评审已经结束"]],"ans":"ACD"},{"id":"c6-j1","q":"评审与测试是以不同效益和效率发现不同类型缺陷的不同技术，相辅相成。","point":"评审与测试的关系","exp":"评审在需求、设计阶段就能发现逻辑与文档缺陷，成本低但难以发现运行期问题；测试在代码完成后发现实现与性能缺陷。二者互补，缺一不可。","type":"judge","ans":true,"fix":""},{"id":"c6-j2","q":"评审是无任何意义的。","point":"软件评审的意义","exp":"评审能在早期发现需求和设计缺陷，此时修改只需改文档；统计表明大量缺陷可在评审阶段被发现，其投入产出比高于后期测试。","type":"judge","ans":false,"fix":"评审是发现缺陷、控制质量的重要手段，具有明确意义。"},{"id":"c6-j3","q":"评审小组的评审员越多越有效。","point":"评审员的规模","exp":"人数过多会导致组织困难、发言分散、责任稀释，评审效率下降；通常正式评审以 3—7 人为宜，并明确角色分工。","type":"judge","ans":false,"fix":"评审员数量应适度，并非越多越有效。"},{"id":"c6-j4","q":"评审的时间越长越好。","point":"评审会议的时间控制","exp":"人的注意力有限，连续评审超过约两小时，发现缺陷的效率明显下降；应控制单次评审的材料量与时长，必要时分次进行。","type":"judge","ans":false,"fix":"评审时间应控制在合理范围内，并非越长越好。"},{"id":"c6-j5","q":"评审会议结束意味着评审已经结束。","point":"评审的完整流程（返工与跟踪）","exp":"完整流程为计划、准备、评审会议、返工、跟踪。作者修改后还需验证修改是否到位、问题是否关闭，评审才算真正结束。","type":"judge","ans":false,"fix":"评审会议结束只是其中一环，之后还有返工与跟踪。"},{"id":"c6-t1","q":"软件评审","point":"名词解释：软件评审","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"对软件工作产品（需求规格、设计文档、源代码、测试文档、计划等）进行系统检查的一类活动，目的是发现缺陷、评估质量、确认是否符合标准与规范。评审通常在评审会议中进行，由作者之外的同行或专家实施，是早期发现缺陷、降低开发成本的重要手段。"},{"id":"c6-s1","q":"软件评审有哪些角色？","point":"软件评审的角色","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：评审组长；宣读员；记录员；评审员。","type":"short","a":"（1）评审组长（主持人）：组织评审、控制节奏与气氛、裁定争议、确认评审结论；（2）宣读员：逐段宣读或讲解被评审的工作产品，引导评审员逐项检查；（3）记录员：如实记录会议提出的问题、结论与待办事项，形成评审记录；（4）作者：提供被评审的工作产品、讲解背景、回答疑问，会后负责修改；（5）评审员：提前阅读材料、按检查表逐项检查并提出问题与缺陷。"},{"id":"c6-s2","q":"软件评审主要包括哪些内容？","point":"软件评审的内容分类","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：管理评审；技术评审；文档评审；过程评审。","type":"short","a":"教材按评审对象把评审内容分为四类：\n（1）管理评审：由管理层对项目计划、进度、资源、风险和质量状况进行评审，重点是决策与资源保障；\n（2）技术评审：对需求规格、概要设计、详细设计、数据库设计等技术文档进行评审，检查技术方案的完整性与可行性；\n（3）文档评审：检查各类文档的规范性、完整性、一致性和可读性，包括用户文档与开发文档；\n（4）过程评审：检查项目实际执行的过程是否符合组织规定的流程与规范，关注过程合规性。"},{"id":"c6-s3","q":"评审会议流程包括哪些环节？","point":"评审会议流程","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：评审会议的准备；评审会议的召开；评审结果的跟踪与分析。","type":"short","a":"评审会议流程一般包括三个阶段：（1）评审会议的准备：确定评审对象与目标、分发材料，评审员预审并列出问题清单；（2）评审会议的召开：作者介绍、评审员逐项检查提问、讨论并记录问题与结论；（3）评审结果的跟踪与分析：作者返工修改，跟踪验证问题是否关闭，并统计分析评审的有效性、效率与成本。\n（更细的流程可拆为：计划→准备→评审会议→返工→跟踪。）"},{"id":"c6-e1","q":"试述评审的方法。","point":"评审的五种方法","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：特别检查；团队评审。","type":"essay","a":"（1）特别检查：针对特定风险或高风险区域进行的专门检查；（2）轮查：把工作产品分发给多位评审员分别检查，再汇总问题；（3）走查：由作者主导，向评审人员逐步讲解工作产品，评审人员随时提问；（4）团队评审：多人组成评审小组按既定流程集体评审；（5）检视（正式审查 Inspection）：按计划、准备、会议、返工、跟踪的固定流程，依据检查表逐项核对，是发现缺陷效率最高的评审方法。"},{"id":"c6-e2","q":"试述评审的技术。","point":"评审的五种技术","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：缺陷检查表；规则集；评审工具的使用；从不同角度理解产品；场景分析技术。","type":"essay","a":"（1）缺陷检查表：把历史项目的高频缺陷整理成条目，评审时逐条核对；（2）规则集：对照编码规范、设计规范、行业标准逐项检查；（3）评审工具的使用：借助静态分析工具、审查工具等辅助发现缺陷；（4）从不同角度理解产品：站在用户、维护人员、测试人员等不同视角审视同一工作产品；（5）场景分析技术：用具体使用场景和异常场景推演被评审对象。（还可结合需求追踪矩阵检查覆盖完整性。）"}],"pptSlides":33,"pptPoints":["评审与测试是发现不同类型缺陷的不同技术，相辅相成；评审可在早期检查文档缺陷。","评审角色：评审组长、宣读员、记录员、作者、评审员。","评审内容：管理评审、技术评审、文档评审、过程评审；管理评审关注适宜性、有效性、充分性。","评审方法：特别检查、轮查、走查、团队评审、检视；不同方法正式程度与效率不同。","评审技术：缺陷检查表、规则集、评审工具（Gerrit、Jupiter、SourceMonitor）、多角度理解、场景分析。","评审会议流程：准备、召开、跟踪分析；会议一般不超过 2 小时，结果分接受、有条件接受、不接受、未完成。"]},{"no":7,"title":"软件全面质量管理","points":["全面质量管理是以质量为中心、全员参与的管理方法","TQM 含义：关注顾客、精确度量、持续改进、员工授权、改进各项工作质量","TQM 好处：优化资源、降低成本、长期竞争优势","六西格玛：关注顾客、数据事实、项目驱动、积极管理","质量控制发展：检验、统计过程控制、全面质量管理"],"questions":[{"id":"c7-m30","q":"下列不属于全面质量管理内容的是（　　）。","point":"全面质量管理的内涵","exp":"全面质量管理强调顾客满意、全员参与、持续改进、有效沟通和全面方法；“领导决策”不是 TQM 的核心内容表述。故选 D。","type":"mcq","opts":[["A","顾客满意"],["B","持续改进"],["C","有效沟通"],["D","领导决策"]],"ans":"D"},{"id":"c7-m38","q":"下列关于全面质量管理特点的说法中，有误的是（　　）。","point":"全面质量管理的特点","exp":"TQM 强调扁平化组织与跨职能团队协作、防检结合以预防为主、向下授权以快速响应顾客；A 项“拓宽管理宽度、增进组织横向交流”表述有误。故选 A。","type":"mcq","opts":[["A","拓宽管理宽度，增进组织横向交流"],["B","减少劳动分工，促进跨职能团队合作"],["C","实行“防检结合，以预防为主”的方针，强调企业活动的可测度、可审核性"],["D","最大限度地向下委派权利和职责，确保对顾客需求的变化做出迅速、持续的反应"]],"ans":"A"},{"id":"c7-m39","q":"下列不属于全面质量管理好处的是（　　）。","point":"全面质量管理的好处","exp":"TQM 的好处是优化资源利用、降低各环节成本、获取长期竞争优势；其焦点是组织管理与质量文化，而不是“从组织管理转向技术手段”。故选 D。","type":"mcq","opts":[["A","优化资源利用"],["B","降低各个环节的生产成本"],["C","获取长期竞争优势"],["D","焦点从组织管理转向技术手段，强调职责的重要性"]],"ans":"D"},{"id":"c7-m40","q":"ISO 9000 与全面质量管理的相同之处是（　　）。","point":"ISO 9000 与 TQM 的比较","exp":"ISO 9000 与全面质量管理的管理理论和统计理论基础一致（都源于质量管理和统计质量控制理论），但在目标期间、工作中心、执行标准上并不相同。故选 A。","type":"mcq","opts":[["A","两者的管理理论和统计理论基础一致"],["B","两者的期间目标一致"],["C","两者的工作中心相同"],["D","两者的执行标准相同"]],"ans":"A"},{"id":"c7-m41","q":"下列关于质量控制理论发展阶段描述不正确的是（　　）。","point":"质量控制理论的发展阶段","exp":"质量控制理论经历了质量检验阶段（20 世纪 30 年代前）→统计过程控制阶段（1924 年休哈特控制图）→全面质量管理阶段（20 世纪 60 年代）→现代质量工程；“20 世纪 70 年代发展到测试阶段”说法错误。故选 D。","type":"mcq","opts":[["A","20 世纪 30 年代以前为质量检验阶段"],["B","1924 年从检验阶段发展到统计过程控制阶段"],["C","1961 年从控制阶段到产品寿命循环的全过程"],["D","20 世纪 70 年代发展到测试阶段"]],"ans":"D"},{"id":"c7-m42","q":"下列关于六西格玛管理特征的说法中，有误的是（　　）。","point":"六西格玛管理的特征","exp":"六西格玛管理以顾客为关注焦点、注重数据和事实、以项目为驱动、有预见性地积极管理、追求完美但容忍失败；“以销售额为关注焦点”错误。故选 A。","type":"mcq","opts":[["A","以销售额为关注焦点"],["B","注重数据和事实，使管理成为基于数字的科学"],["C","以项目为驱动"],["D","有预见性地积极管理"]],"ans":"A"},{"id":"c7-m43","q":"下列关于六西格玛管理优点的说法中，有误的是（　　）。","point":"六西格玛管理的优点","exp":"六西格玛能提升企业管理能力、节约运营成本、改进服务水平，但并不能因此省去测试，“无需测试”说法错误。故选 C。","type":"mcq","opts":[["A","提升企业管理能力"],["B","节约企业运营成本"],["C","无需测试"],["D","改进服务水平"]],"ans":"C"},{"id":"c7-m44","q":"实施六西格玛管理的最高领导机构是（　　）。","point":"六西格玛管理的组织","exp":"六西格玛管理的最高领导机构是六西格玛管理委员会，下设执行负责人、黑带大师、黑带、绿带等。故选 A。","type":"mcq","opts":[["A","六西格玛管理委员会"],["B","六西格玛执行负责人"],["C","六西格玛黑带"],["D","六西格玛黑带大师"]],"ans":"A"},{"id":"c7-x1","q":"全面质量管理的核心是（　　）。","point":"全面质量管理的核心","exp":"全面质量管理以质量为中心，强调全员参与和顾客满意。故选 A。","type":"mcq","opts":[["A","全员参与、顾客满意"],["B","降低工资"],["C","增加产量"],["D","减少测试"]],"ans":"A"},{"id":"c7-x3","q":"质量控制理论最早进入的阶段是（　　）。","point":"质量控制理论发展阶段","exp":"质量控制理论最早进入的是质量检验阶段（事后检验），之后才发展出统计过程控制、全面质量管理等。故选 A。","type":"mcq","opts":[["A","质量检验阶段"],["B","统计过程控制阶段"],["C","全面质量管理阶段"],["D","六西格玛阶段"]],"ans":"A"},{"id":"c7-ms1","q":"全面质量管理（TQM）的含义包括（　　）。","point":"全面质量管理（TQM）的含义","exp":"TQM 的含义包括：强烈关注顾客、精确度量、坚持持续改进、向员工授权、改进组织中每项工作的质量。","type":"multi","opts":[["A","强烈关注顾客"],["B","精确度量"],["C","坚持持续改进"],["D","向员工授权"]],"ans":"ABCD"},{"id":"c7-ms2","q":"关于六西格玛管理，下列说法正确的有（　　）。","point":"六西格玛管理的特征","exp":"六西格玛以顾客为关注焦点、注重数据和事实、以项目为驱动、有预见性地积极管理、追求完美但容忍失败；它不能替代软件测试，D 错。","type":"multi","opts":[["A","以顾客为关注焦点"],["B","注重数据和事实"],["C","以项目为驱动"],["D","实施六西格玛后无需再进行软件测试"]],"ans":"ABC"},{"id":"c7-x4","q":"全面质量管理强调全员参与和持续改进。","point":"全面质量管理的核心思想","exp":"全面质量管理（TQM）以质量为中心，强调全员参与、全过程控制、全面方法和持续改进，其核心是顾客满意与持续改进。故原题表述正确。","type":"judge","ans":true,"fix":""},{"id":"c7-t1","q":"全面质量管理","point":"名词解释：全面质量管理（TQM）","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"TQM（Total Quality Management），以质量为中心的管理理念与体系。它强调“三全一多”：全面的质量（不仅是产品质量，还包括过程与服务质量）、全过程（从需求到维护的每个阶段）、全员参与，以及多种多样的科学管理方法，并以用户满意和持续改进为最终目标。"},{"id":"c7-s1","q":"为什么要进行全面质量管理？","point":"为什么要进行全面质量管理","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：软件质量是全过程活动的结果；软件质量涉及所有角色；质量成本随发现阶段推后而急剧上升；用户需求不断变化。","type":"short","a":"（1）软件质量是全过程活动的结果，单靠测试无法保证。缺陷往往在需求和设计阶段就已埋下，只靠后期测试只能“发现”，不能“预防”。\n（2）软件质量涉及所有角色。需求、设计、编码、测试、配置管理、项目管理任何一个环节松懈，都会在最终产品上体现出来。\n（3）质量成本随发现阶段推后而急剧上升。全面质量管理把控制点前移，能显著降低返工和维护成本。\n（4）用户需求不断变化，只有建立持续改进的机制，才能稳定地满足甚至超越用户期望，增强组织的竞争力。"},{"id":"c7-e1","q":"试述全面质量管理包括的含义。","point":"全面质量管理的含义","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：强烈关注顾客；精确度量；坚持持续改进；向员工授权；改进组织中每项工作的质量。","type":"essay","a":"（1）强烈关注顾客：把以顾客为中心的思想贯穿到业务流程各环节，牢固树立“顾客第一”；（2）精确度量：用统计度量关键变量，与基准比较以发现问题、追踪来源；（3）坚持持续改进：持续改进产品或服务的质量与可靠性；（4）向员工授权：依靠团队发现和解决问题；（5）改进组织中每项工作的质量：采用广义质量定义，不仅关注最终产品，还关注交货、响应投诉、售后服务等。\n也可概括为“三全一多”：全面的质量、全过程、全员参与，以及多种多样的科学方法，以用户满意和持续改进为目标。"}],"pptSlides":54,"pptPoints":["全面质量管理（TQM）以质量为中心、全员参与，目的是长期获得顾客满意和组织利益。","质量控制发展阶段：质量检验阶段 → 统计过程控制阶段 → 全面质量管理阶段。","TQM 含义：强烈关注顾客、精确度量、持续改进、向员工授权、改进每项工作质量。","六西格玛以顾客为焦点、用数据事实管理、以项目驱动、积极预防；DPMO 越低，西格玛水平越高。","六西格玛人员组织：管理委员会、执行负责人、黑带大师、黑带、绿带。","QFD 用质量屋把顾客需求转化为技术需求；DMAIC 用于改进，DFSS 用于设计，二者流程不同。"]},{"no":8,"title":"高质量编程","points":["统一编程风格提高可读性、健壮性、可维护性","命名规范、空格规范、注释规范","布尔变量与零值比较：if (flag) / if (!flag)","循环语句：for、while、do，避免 until","内存分配：静态区、栈、堆","面向对象：抽象、继承、封装；代码审查与控件/类型前缀"],"questions":[{"id":"c8-m45","q":"对于空格的规范使用，下列说法错误的是（　　）。","point":"代码风格：空格规范","exp":"关键字之后要留空格，if、for、while 等关键字之后留一个空格，赋值操作符、比较操作符前后应加空格；一元操作符（如 !、~、++、--）前后一般不加空格。故 D 错误。","type":"mcq","opts":[["A","关键字之后要留空格"],["B","if、for、while 等关键字之后应留一个空格"],["C","赋值操作符前后应当加空格"],["D","一元操作符前后应当加空格"]],"ans":"D"},{"id":"c8-m46","q":"常用的控件名前缀描述有误的是（　　）。","point":"控件名前缀规范","exp":"frm 表示 Form（窗体），框架的前缀是 fra（Frame）；btn 表示按钮、txt 表示文本框、lbl 表示标签均正确。故选 A。","type":"mcq","opts":[["A","frm 代表框架（Frame）"],["B","btn 代表按钮"],["C","txt 代表文本输入框"],["D","lbl 代表标签"]],"ans":"A"},{"id":"c8-m47","q":"假设布尔变量的名字为 flag，它与零值比较的标准 if 语句是（　　）。","point":"布尔变量与零值比较","exp":"布尔变量不应与 TRUE、FALSE 或 1、0 比较，应直接写成 if (flag) 表示真、if (!flag) 表示假。故选 C。","type":"mcq","opts":[["A","if(flag == TRUE)"],["B","if(flag == 1)"],["C","if (flag)"],["D","if (flag == 0)"]],"ans":"C"},{"id":"c8-m48","q":"假设整型变量的名字为 value，它与零值比较的标准 if 语句是（　　）。","point":"整型变量与零值比较","exp":"整型变量应与 0 直接比较，如 if (value == 0) 或 if (value != 0)，不能写成 if (value) 或 if (!value)（那是布尔变量的写法）。故选 B。","type":"mcq","opts":[["A","if(value == TRUE)"],["B","if (value == 0)"],["C","if (value)"],["D","if (!value)"]],"ans":"B"},{"id":"c8-m49","q":"在 C/C++ 循环语句中，下列说法错误的是（　　）。","point":"循环语句规范","exp":"C/C++ 中常用 for、while、do-while，使用频率 for 最高、while 次之、do 很少用；C/C++ 没有 until 语句。故选 D。","type":"mcq","opts":[["A","for 语句的使用频率最高"],["B","while 语句其次"],["C","do 语句很少用"],["D","until 语句偶尔用"]],"ans":"D"},{"id":"c8-m50","q":"下列关于编程建议的说法中，有误的是（　　）。","point":"循环与命名优化建议","exp":"for 循环控制变量宜采用“半开半闭区间”写法（如 for(i=0;i<n;i++)），而不是闭区间，D 有误；其余 A、B、C 均为常见优化建议。故选 D。","type":"mcq","opts":[["A","尽量避免名字中出现数字编号，如 Value1、Value2 等"],["B","在多重循环中，如果有可能，应将最长的循环放在最内层，将最短的循环放在最外层"],["C","如果循环体内存在判断，并且循环次数很大，宜将逻辑判断移到循环体的外面"],["D","for 语句的循环控制变量的取值采用“闭区间”写法"]],"ans":"D"},{"id":"c8-m51","q":"按照内存分配的位置不同，下列内存分配方式错误的是（　　）。","point":"内存分配方式","exp":"C/C++ 内存分配有三种方式：从静态存储区分配、在栈上创建、从堆上分配；“从树上分配”明显错误。故选 C。","type":"mcq","opts":[["A","从静态存储区域分配"],["B","在栈上创建"],["C","从树上分配"],["D","从堆上分配"]],"ans":"C"},{"id":"c8-m52","q":"与面向过程程序设计相比，下列不属于面向对象程序设计优点的是（　　）。","point":"面向对象程序设计的优点","exp":"面向对象通过数据抽象、继承、封装等减少冗余和外界干扰，从属性和方法两方面描述系统；但“一定能控制软件复杂度”过于绝对，故 C 有误。故选 C。","type":"mcq","opts":[["A","数据抽象的概念，减少甚至避免对外界的干扰"],["B","通过继承大幅减少冗余的代码"],["C","一定能控制软件复杂度"],["D","从属性和方法两个方面更好地实现系统"]],"ans":"C"},{"id":"c8-m53","q":"下列关于 Java 代码审查内容的说法，不正确的是（　　）。","point":"代码审查内容","exp":"Java 代码审查关注每行是否只声明一个变量、变量是否定义时初始化、命名是否符合规范等；“每句都必须有注释”过于绝对，不是审查内容。故选 D。","type":"mcq","opts":[["A","每行是否只声明了一个变量"],["B","变量是否已经在定义的同时初始化"],["C","命名规则是否与所采用的规范保持一致"],["D","每句是否有注释"]],"ans":"D"},{"id":"c8-m54","q":"常用的数据类型前缀描述有误的是（　　）。","point":"数据类型前缀命名规范","exp":"b 表示 BOOL、by 表示 BYTE、str 表示字符串；ch 表示 char（字符型），不是函数变量。故选 C。","type":"mcq","opts":[["A","b 代表 BOOL"],["B","by 代表 BYTE"],["C","ch 代表函数变量"],["D","str 代表字符串"]],"ans":"C"},{"id":"c8-x3","q":"控件名前缀 btn 表示（　　）。","point":"控件名前缀 btn","exp":"btn 是按钮（Button）的常用前缀；文本框为 txt、标签为 lbl、窗体为 frm。故选 A。","type":"mcq","opts":[["A","按钮"],["B","文本框"],["C","标签"],["D","框架"]],"ans":"A"},{"id":"c8-ms1","q":"下列符合高质量编程规范的有（　　）。","point":"高质量编程规范（零值比较、内存分配、命名）","exp":"布尔变量直接写 if (flag)；整型变量与 0 直接比较；C/C++ 内存分配有静态存储区、栈、堆三种方式；控件名前缀 btn=Button。四项均正确。","type":"multi","opts":[["A","布尔变量与零值比较写成 if (flag)"],["B","整型变量与零值比较写成 if (value == 0)"],["C","内存可以从静态存储区、栈、堆分配"],["D","按钮控件名前缀使用 btn"]],"ans":"ABCD"},{"id":"c8-ms2","q":"统一编程风格的意义体现在（　　）。","point":"统一编程风格的意义","exp":"统一编程风格增强可读性、可维护性与强壮性，支持复用，降低协作成本，并为静态检查、格式化、持续集成等工具提供统一标准。","type":"multi","opts":[["A","提高代码可读性与可维护性"],["B","降低团队协作与沟通成本"],["C","减少有经验与无经验开发人员的脑力负担，便于维护交接"],["D","便于静态检查与自动化工具接入"]],"ans":"ABCD"},{"id":"c8-x4","q":"布尔变量与零值比较应写成 if (flag == TRUE)。","point":"布尔变量与零值比较规范","exp":"布尔变量不应与 TRUE、FALSE 或 1、0 做比较，标准写法是 if (flag) 表示真、if (!flag) 表示假。if (flag == TRUE) 不符合高质量编程规范。","type":"judge","ans":false,"fix":"布尔变量与零值比较应写成 if (flag) 或 if (!flag)。"},{"id":"c8-s1","q":"统一编程风格的意义很大，是优秀、职业化开发团队所必需的素质，表现有哪些？","point":"统一编程风格的意义","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：支持项目资源的复用；降低协作与沟通成本；减少低级错误与缺陷。","type":"short","a":"（1）增加开发过程代码的强壮性、可读性、易维护性；（2）减少有经验与无经验开发人员编程所需的脑力负担，为软件维护打下良好基础；（3）支持项目资源的复用；（4）降低协作与沟通成本，使代码评审有共同的对照标准；（5）减少低级错误与缺陷；（6）便于静态检查、格式化和持续集成等自动化工具接入，体现职业化工程纪律。"}],"pptSlides":54,"pptPoints":["统一代码风格可提高代码强壮性、可读性、可维护性，降低团队沟通成本。","文件格式：版权与版本声明、预处理/引用、函数与类声明；合理使用空行与空格。","命名规范：数据类型前缀（b、by、ch、str 等）、控件前缀（btn、txt、lbl、frm 等）。","布尔变量与零值比较用 if(flag)/if(!flag)；循环控制变量建议“半开半闭区间”；循环内判断可外提。","内存分配三处：静态存储区、栈、堆；注意指针与数组区别、指针参数申请内存需用指向指针的指针。","面向对象原则：开-闭、里氏代换、依赖倒转、合成/聚合复用、迪米特、接口隔离；GoF 共 23 种设计模式。"]},{"no":9,"title":"软件测试","points":["软件测试目的：发现缺陷、验证需求、提高可靠性","测试原则：尽早、持续、独立、给出预期结果、保留用例","测试阶段：单元、集成、系统、验收","静态测试与动态测试；白盒与黑盒","单元测试使用驱动模块与桩模块","回归测试、测试文档、敏捷与 TDD"],"questions":[{"id":"c9-m55","q":"在单元测试中，关于桩模块的说法正确的是（　　）。","point":"桩模块的作用","exp":"桩模块（Stub）用来模拟被测模块所调用的下级模块，接收调用并返回预设结果，用以检验被测模块与下级模块的接口；模拟上级模块的是驱动模块。故选 D。","type":"mcq","opts":[["A","主要用来接受测试数据"],["B","用来模拟被测模块的上级模块"],["C","调用被测模块"],["D","用以检验被测模块与下级模块的接口"]],"ans":"D"},{"id":"c9-m56","q":"下列关于测试的说法中，错误的是（　　）。","point":"单元测试与回归测试","exp":"单元测试阶段以白盒为主、黑盒为辅，可由开发人员或白盒测试工程师完成，成本效率较高；但软件经过单元测试后仍不能忽略回归测试，B 错误。故选 B。","type":"mcq","opts":[["A","单元测试阶段以白盒测试方法为主，黑盒测试方法为辅"],["B","软件经过单元测试阶段后，可以忽略回归测试工作"],["C","以一个功能点为基准，通常情况下，单元测试阶段进行测试的成本效率要高于集成测试和系统测试阶段"],["D","单元测试阶段进行的测试可以由开发人员或白盒测试工程师来完成"]],"ans":"B"},{"id":"c9-m57","q":"以下关于软件测试的说法中，正确的是（　　）。","point":"软件测试基础概念","exp":"A 错：黑盒、白盒是按是否考虑内部结构划分；B 错：软件生存周期包括开发与维护直到退役；C 错：缺陷管理系统供开发、测试、管理人员共同使用；D 正确：测试人员应在需求分析阶段就介入。故选 D。","type":"mcq","opts":[["A","软件测试按照测试过程分类可以分为黑盒测试、白盒测试"],["B","软件生存周期是从软件开始开发到开发结束的整个过程"],["C","缺陷跟踪管理系统只针对测试人员来使用"],["D","软件项目在进入需求分析阶段，测试人员就应该开始介入其中"]],"ans":"D"},{"id":"c9-m58","q":"以下关于软件测试目的的描述，最为准确的是（　　）。","point":"软件测试的目的","exp":"软件测试的直接目的是发现软件中潜藏的错误和缺陷；避免、修改错误是开发与调试的任务，测试本身不“排除”错误。故选 B。","type":"mcq","opts":[["A","避免软件开发中出现的错误"],["B","发现软件开发中出现的错误"],["C","尽可能发现并排除软件中潜藏的错误，提高软件的可靠性"],["D","修改软件中出现的错误"]],"ans":"B"},{"id":"c9-m59","q":"在单元测试中，关于驱动模块的说法正确的是（　　）。","point":"驱动模块的作用","exp":"驱动模块（Driver）用来模拟被测模块的上级调用模块，负责传递测试数据、调用被测模块并接收结果。故选 B。","type":"mcq","opts":[["A","不可以接受测试数据"],["B","用以模拟被测模块的上级模块"],["C","由被测模块调用"],["D","用以检验被测模块与下级模块的接口"]],"ans":"B"},{"id":"c9-m60","q":"软件测试按照测试阶段可分为（　　）。","point":"按测试阶段划分测试","exp":"按测试阶段（开发阶段）划分：单元测试、集成测试、系统测试、验收测试。故选 A。","type":"mcq","opts":[["A","单元测试、集成测试、系统测试、验收测试"],["B","单元测试、确认测试、系统测试、验收测试"],["C","单元测试、集成测试、系统测试、回归测试"],["D","单元测试、集成测试、冒烟测试、系统测试"]],"ans":"A"},{"id":"c9-m61","q":"以下关于软件测试的说法，不准确的是（　　）。","point":"软件测试的目的与局限","exp":"受时间与成本限制，测试不可能发现程序中的所有错误；测试只能证明缺陷存在，不能证明缺陷不存在。C 表述不准确，故选 C。","type":"mcq","opts":[["A","软件测试的目的在于检验它是否满足规定的需求或弄清预期结果与实际结果之间的差别"],["B","软件是否符合用户需求是判断软件质量的重要标准"],["C","软件测试是发现程序中的所有错误，最终把一个高质量的软件系统交给用户"],["D","软件测试是保证软件质量的重要手段"]],"ans":"C"},{"id":"c9-m62","q":"以下关于软件测试的说法，正确的是（　　）。","point":"静态测试与测试原则","exp":"A 错：测试工作在需求阶段即开始；B 正确：静态测试不运行程序，通过审查、走查、静态分析等寻找代码中的错误；C 错：并非所有测试都适合用工具；D 错：测试只是质量保证手段之一。故选 B。","type":"mcq","opts":[["A","测试组的测试工作是在编码阶段开始的"],["B","静态测试是不运行被测程序本身，而寻找程序代码中可能存在的错误或评估程序代码的过程"],["C","所有的测试都适合引入测试工具辅助进行测试"],["D","只要进行有效的测试，就能获得高质量的软件产品"]],"ans":"B"},{"id":"c9-m63","q":"下列关于静态测试和动态测试的说法中，正确的是（　　）。","point":"静态测试与动态测试","exp":"静态测试不运行被测程序，动态测试需要运行程序；静态测试既可以人工进行，也可借助静态分析工具，动态测试既可黑盒也可白盒。故选 A。","type":"mcq","opts":[["A","静态测试无需运行程序，而动态测试需要运行程序"],["B","静态测试只能由人工进行"],["C","动态测试的方法只能是黑盒测试"],["D","静态测试的方法只能是白盒测试"]],"ans":"A"},{"id":"c9-m84","q":"关于黑盒测试与白盒测试的区别，下列说法正确的是（　　）。","point":"黑盒测试与白盒测试的区别","exp":"白盒测试侧重程序内部结构与处理逻辑，黑盒测试侧重输入输出与功能；两者都可以借助自动化工具，也都可能需要开发人员参与。故选 A。","type":"mcq","opts":[["A","白盒测试侧重于程序结构，黑盒测试侧重于功能"],["B","白盒测试可以使用自动测试工具，黑盒测试不能使用工具"],["C","白盒测试需要开发人员参与，黑盒测试不需要"],["D","黑盒测试比白盒测试应用更广泛"]],"ans":"A"},{"id":"c9-x1","q":"单元测试阶段以（　　）方法为主。","point":"单元测试的技术","exp":"单元测试阶段以白盒测试方法为主，黑盒测试方法为辅。故选 A。","type":"mcq","opts":[["A","白盒测试"],["B","黑盒测试"],["C","验收测试"],["D","安装测试"]],"ans":"A"},{"id":"c9-x3","q":"软件测试应开始于（　　）。","point":"测试介入时机","exp":"测试应尽早介入，软件项目进入需求分析阶段时测试人员就应参与需求评审与测试计划制定。故选 A。","type":"mcq","opts":[["A","需求分析阶段"],["B","编码完成后"],["C","系统测试阶段"],["D","软件交付后"]],"ans":"A"},{"id":"c9-ms1","q":"下列属于软件测试原则的有（　　）。","point":"软件测试的基本原则","exp":"均出自软件测试的九大原则；另如“穷举测试不可能”“重点关注错误群集区段”“设计用例时给出预期结果”等。","type":"multi","opts":[["A","在开发过程中尽早地、不断地进行软件测试"],["B","测试应避免由开发人员或开发机构本身承担"],["C","对合理的和不合理的输入数据都要进行测试"],["D","长期完整地保留测试用例和测试文件"]],"ans":"ABCD"},{"id":"c9-ms2","q":"关于单元测试，下列说法正确的有（　　）。","point":"单元测试的方法与驱动/桩模块","exp":"单元测试以白盒为主、黑盒为辅；驱动模块模拟上级调用，桩模块模拟下级被调模块；单元测试可由开发人员或白盒测试工程师完成，D 错。","type":"multi","opts":[["A","单元测试阶段以白盒测试方法为主"],["B","驱动模块用来模拟被测模块的上级调用模块"],["C","桩模块用来模拟被测模块所调用的下级模块"],["D","单元测试只能由独立测试人员完成"]],"ans":"ABC"},{"id":"c9-j1","q":"软件测试是提高软件可靠性的重要手段。","point":"软件测试与可靠性","exp":"测试发现并促使修复缺陷，直接减少残留缺陷数，从而提高软件在规定条件下正常运行的概率。","type":"judge","ans":true,"fix":""},{"id":"c9-j2","q":"大量实践证明，80%的错误集中在 20%的模块中。","point":"缺陷的 80/20 分布（缺陷群集）","exp":"这是缺陷分布的帕累托效应。测试资源应优先投向缺陷高发模块，而不是平均用力。","type":"judge","ans":true,"fix":""},{"id":"c9-j3","q":"为了节省人力资源，可以在编码后进行软件测试。","point":"测试介入时机（尽早测试）","exp":"需求和设计阶段的缺陷若留到编码后才发现，修改成本会成倍增加。测试计划、用例设计在需求阶段就应启动，代码完成后立即执行。","type":"judge","ans":false,"fix":"测试应尽早介入，贯穿软件生命周期，不能等到编码之后才开始。"},{"id":"c9-j4","q":"软件测试最好由开发人员来做，因为开发人员更熟悉代码。","point":"测试的独立性","exp":"开发者存在思维定势，容易按自己设想的路径验证，难以发现需求理解层面的错误；“自测”还容易因心理因素而放松标准。独立测试能提供不同视角。","type":"judge","ans":false,"fix":"软件测试应由独立的测试人员承担，开发人员可做单元测试但不能替代独立测试。"},{"id":"c9-j5","q":"驱动模块是用来模拟被测模块所调用的模块。","point":"驱动模块与桩模块（一）","exp":"驱动模块（driver）相当于“调用者”，负责传参、调用被测模块并接收结果；桩模块（stub）相当于“被调用者”，负责返回预设结果。两者方向相反。","type":"judge","ans":false,"fix":"驱动模块用来模拟被测模块的上级调用者；模拟被调用模块的是桩模块。"},{"id":"c9-j6","q":"桩模块是用来模拟被测模块的上级调用模块。","point":"驱动模块与桩模块（二）","exp":"镜像辨析：驱动模块在上（调用别的模块），桩模块在下（被别人调用）。原题把桩模块说成“模拟被测模块的上级调用模块”，那是驱动模块的作用，故错误。","type":"judge","ans":false,"fix":"桩模块用来模拟被测模块所调用的下级模块。"},{"id":"c9-j7","q":"系统测试是在集成测试之前对软件所做的测试。","point":"系统测试与集成测试的先后","exp":"顺序为单元测试→集成测试→系统测试→验收测试。系统测试的对象是完整的系统，前提是各模块已经集成并验证通过。","type":"judge","ans":false,"fix":"系统测试是在集成测试之后进行的测试。"},{"id":"c9-j8","q":"并不是所有的测试过程都需要进行回归测试。","point":"回归测试的必要性","exp":"修改可能破坏原有功能，也可能引入新缺陷。回归测试用既有用例验证“没改坏”，是每次变更后的必要环节，只是范围可依据影响分析裁剪。","type":"judge","ans":false,"fix":"只要软件发生了修改，就应当进行回归测试。"},{"id":"c9-j9","q":"敏捷开发的最大特点是高度迭代，有周期性，并且能够及时、持续地响应客户的频繁反馈。","point":"敏捷开发的特点","exp":"敏捷以短迭代、可运行软件和持续反馈为核心，测试随之从阶段式转为持续、自动化、全员参与。","type":"judge","ans":true,"fix":""},{"id":"c9-x4","q":"单元测试应主要采用黑盒测试方法。","point":"单元测试的方法策略（白盒为主）","exp":"单元测试针对函数、类等最小可测单元的内部逻辑结构，主要采用白盒测试方法（逻辑覆盖、基本路径测试等），辅以黑盒方法验证功能与边界。","type":"judge","ans":false,"fix":"单元测试应以白盒测试方法为主、黑盒测试方法为辅。"},{"id":"c9-t1","q":"单元测试","point":"名词解释：单元测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"对软件中最小的可测试单元（函数、方法、类或模块）进行的测试，验证其功能、接口和边界处理是否正确。通常采用白盒方法，配合驱动模块和桩模块隔离依赖，多由开发人员完成并借助 JUnit 等框架自动化执行。"},{"id":"c9-t2","q":"集成测试","point":"名词解释：集成测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"在单元测试基础上，按一定策略把模块逐步组装起来所进行的测试。重点是检查模块间的接口、数据传递、调用关系、全局资源与异常传播，验证组装后的子系统是否满足概要设计要求。"},{"id":"c9-t3","q":"系统测试","point":"名词解释：系统测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"把软件与硬件、网络、外设、数据和人员等元素结合起来，作为完整的系统进行测试，验证其是否满足系统需求规格。内容包括功能、性能、安全、兼容性、恢复性等非功能性验证。"},{"id":"c9-t4","q":"验收测试","point":"名词解释：验收测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"在用户参与下，以用户需求和合同为依据，确认软件是否可以接收的测试。常见形式有 α 测试（在开发方场所由用户试用）和 β 测试（在用户实际环境中由用户试用）。"},{"id":"c9-t5","q":"回归测试","point":"名词解释：回归测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件被修改后，重新执行既有的测试用例，以确认修改没有破坏原有功能、也没有引入新缺陷的测试。其范围可依据变更影响分析和风险等级裁剪，通常借助自动化手段保证效率。"},{"id":"c9-s1","q":"集成测试分为哪些测试方法？","point":"集成测试的方法（非渐增式/渐增式）","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"按组装方式分为非渐增式与渐增式两大类。\n非渐增式（一次性组装、大爆炸）：把所有模块一次性组装成完整系统再测试，简单但问题定位困难。\n渐增式：逐个或逐批加入模块并测试，又分为自顶向下、自底向上和三明治（混合）三种策略。\n此外还可按集成对象分为功能集成、界面集成、数据集成和过程集成。"},{"id":"c9-s2","q":"增量式集成测试可按不同的次序实施，分为哪些测试策略？","point":"增量式集成测试的策略（自顶向下/自底向上/三明治）","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：自顶向下增量式集成测试；自底向上增量式集成测试；三明治。","type":"short","a":"（1）自顶向下增量式集成测试：从主控模块开始逐层向下集成，未集成的下层模块用桩模块模拟；（2）自底向上增量式集成测试：从最底层模块开始逐层向上集成，未集成的上层调用用驱动模块模拟；（3）三明治（混合式）集成测试：上下同时推进，在中间层汇合。"},{"id":"c9-s3","q":"单元测试的技术有哪些？","point":"单元测试的技术","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：静态测试；白盒测试；状态转换测试；功能测试和非功能测试；自动化单元测试框架的应用。","type":"short","a":"（1）静态测试：代码审查、走查、静态分析；（2）白盒测试：逻辑覆盖、基本路径测试、循环测试等；（3）状态转换测试；（4）功能测试和非功能测试（以黑盒方法为辅）；（5）自动化单元测试框架的应用（如 JUnit、pytest）。"},{"id":"c9-s4","q":"测试用例的维护是一个不间断的过程，通常可以将软件开发的基线作为基准，维护的主要内容包括哪些方面？","point":"测试用例维护的内容","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：新增用例；修改用例；删除失效用例；用例分类与复用；版本与基线管理；执行结果与缺陷关联。","type":"short","a":"（1）新增用例：需求增加或发现覆盖不足时补充用例；\n（2）修改用例：需求变更、界面或接口调整后更新输入数据与预期结果；\n（3）删除失效用例：功能被裁撤或设计变更导致用例不再适用的，及时清理；\n（4）用例分类与复用：按功能、模块、优先级归类，形成可复用资产；\n（5）版本与基线管理：用例随软件基线同步版本化，保证用例与被测版本对应；\n（6）执行结果与缺陷关联：记录执行历史，把用例与缺陷、需求追踪起来，为回归范围选择提供依据。"},{"id":"c9-e1","q":"试述软件测试的原则。","point":"软件测试的原则","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：开始测试时不应默认程序中没有错误；设计测试用例时要给出预期的正确结果；对合理的和不合理的输入数据都要进行测试；重点测试错误群集的程序区段；除检查程序功能是否完备外；用穷举测试是不可能的；长期完整地保留所有测试用例和测试文件。","type":"essay","a":"（1）在整个开发过程中要尽早地和不断地进行软件测试；（2）开始测试时不应默认程序中没有错误；（3）设计测试用例时要给出预期的正确结果；（4）测试应避免由系统开发人员或开发机构本身来承担，应由独立测试人员实施；（5）对合理的和不合理的输入数据都要进行测试；（6）重点测试错误群集的程序区段（缺陷的 80/20 分布）；（7）除检查程序功能是否完备外，还要检查程序功能是否有多余；（8）用穷举测试是不可能的；（9）长期完整地保留所有测试用例和测试文件。\n补充：缺陷具有集群性（杀虫剂悖论），测试用例应定期评审更新；测试结论依赖上下文，不能照搬。"},{"id":"c9-e2","q":"试述常用的系统测试方法。","point":"常用的系统测试方法","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：功能测试；性能测试；可靠性测试；恢复测试；安装测试；安全性测试；配置测试；可用性；兼容性测试；网站测试。","type":"essay","a":"（1）功能测试：逐项验证系统功能是否符合需求规格；（2）性能测试：测量响应时间、吞吐量、并发能力与资源占用；（3）强度（压力）测试：在超限负荷下观察系统是否崩溃或优雅降级；（4）可靠性测试：验证系统在规定条件下持续正常运行的能力；（5）恢复测试：人为制造故障，验证容错与恢复能力；（6）安装测试：验证安装、升级、卸载过程；（7）安全性测试：检查认证、授权、加密、防注入等机制；（8）配置测试：验证在不同软硬件、网络环境下的正确性；（9）可用性（易用性）测试：评估操作是否直观、提示是否清晰；（10）兼容性测试：验证跨平台、跨浏览器表现；（11）网站测试：针对 Web 系统的链接、表单、Cookie、并发、兼容等专项测试。"}],"pptSlides":32,"pptPoints":["软件测试目的：发现缺陷、验证需求、弄清预期与实际差异、提高可靠性。","测试原则：尽早持续、独立测试、给出预期结果、合理与不合理输入都测、重点测错误群集、保留用例。","测试过程：单元测试 → 集成测试 → 系统测试 → 验收测试；回归测试贯穿各阶段。","集成测试分非增量式与增量式；增量式又分自顶向下、自底向上。","验收测试分 α 测试与 β 测试；V 模型描述开发阶段与测试阶段的对应关系。","测试工具分类：白盒、黑盒（功能/性能）、测试设计开发、执行评估、测试管理。"]},{"no":10,"title":"黑盒测试","points":["黑盒测试不考虑内部结构，只关注输入输出","等价类划分：有效等价类、无效等价类","边界值分析：等于、刚刚大于、刚刚小于边界","因果图：原因、结果、约束、判定表","错误推测法、正交实验法、场景法","综合策略：边界值优先，等价类为基础，错误推测补充"],"questions":[{"id":"c10-m2","q":"黑盒测试的方法主要有（　　）。","point":"黑盒测试的常用方法","exp":"黑盒测试常用方法有等价类划分、边界值分析、因果图法、判定表法、错误推测法等；单元测试、集成测试、系统测试属于测试阶段划分，不是黑盒方法。故选 A。","type":"mcq","opts":[["A","等价类划分、边界值、因果图、错误推测"],["B","单元测试和集成测试"],["C","系统测试和验收测试"],["D","多语言测试"]],"ans":"A"},{"id":"c10-m64","q":"下列文档中，属于测试人员在概要设计阶段应完成的是（　　）。","point":"测试文档与开发阶段的对应","exp":"需求阶段形成系统测试方案；概要设计确定模块划分与接口，测试人员据此完成集成测试方案；详细设计完成后编制单元测试方案。故选 D。","type":"mcq","opts":[["A","软件规格需求说明书"],["B","单元测试方案"],["C","系统测试方案"],["D","集成测试方案"]],"ans":"D"},{"id":"c10-m65","q":"集成测试通常是在（　　）之后开展。","point":"集成测试的时机","exp":"集成测试在单元测试之后、系统测试之前进行，把已通过单元测试的模块按设计要求组装起来测试接口与协作。故选 A。","type":"mcq","opts":[["A","单元测试"],["B","系统测试"],["C","回归测试"],["D","验证测试"]],"ans":"A"},{"id":"c10-m66","q":"如果输入条件是一个布尔量，则可以确定一个有效等价类和（　　）个无效等价类。","point":"等价类划分：布尔量","exp":"输入条件为布尔量时，可确定 1 个有效等价类（真或假之一）和 1 个无效等价类（另一取值）。故选 D。","type":"mcq","opts":[["A","两个"],["B","无数个"],["C","三个"],["D","一个"]],"ans":"D"},{"id":"c10-m67","q":"对一台硬件正常的 ATM 机进行取款功能测试，若该机允许的取款增量为 100 元，金额从 100 元到 5000 元人民币（含 5000 元）。使用等价类划分方法设计测试用例，下列说法错误的是（　　）。","point":"等价类划分的应用","exp":"取款金额须为 100 的整数倍且范围在 [100,5000]：100、2000 属有效等价类，5100 超出上界属无效等价类；150 不是 100 的整数倍，属无效等价类。故选 B。","type":"mcq","opts":[["A","提取 100 元人民币的数据输入属于有效等价类数据"],["B","提取 150 元人民币的数据输入属于有效等价类数据"],["C","提取 5100 元人民币的数据输入属于无效等价类数据"],["D","提取 2000 元人民币的数据输入属于有效等价类数据"]],"ans":"B"},{"id":"c10-m68","q":"下列关于等价类划分方法的说法，错误的是（　　）。","point":"等价类划分的设计原则","exp":"有效等价类用于检验程序是否实现规定的功能，无效等价类用于检验异常处理；每一个等价类都应设计测试用例，不能因为有效等价类就省略。C 错误，故选 C。","type":"mcq","opts":[["A","利用有效等价类设计的测试用例，可以检验程序是否实现了需求说明书中规定的功能和性能"],["B","利用无效等价类设计的测试用例，可以检验程序中功能和性能是否不符合需求说明书的规定"],["C","对于有效等价类可以不设计测试用例"],["D","对同一个程序可能会划分出多种不同的等价类"]],"ans":"C"},{"id":"c10-m69","q":"在输入条件规定了取值范围的情况下，可以确定一个有效等价类和（　　）个无效等价类。","point":"等价类划分：取值范围","exp":"规定了取值范围时，可确定 1 个有效等价类（范围内）和 2 个无效等价类（小于下界、大于上界）。故选 B。","type":"mcq","opts":[["A","一个"],["B","二个"],["C","三个"],["D","四个"]],"ans":"B"},{"id":"c10-m70","q":"在边界值分析中，下列数据通常不用来做测试数据的是（　　）。","point":"边界值分析的取值","exp":"边界值分析取正好等于边界、刚刚大于边界、刚刚小于边界的值；等价类中的等价值是等价类划分的取样方式，不是边界值分析的典型取值。故选 B。","type":"mcq","opts":[["A","正好等于边界值"],["B","等价类中的等价值"],["C","刚刚大于边界的值"],["D","刚刚小于边界的值"]],"ans":"B"},{"id":"c10-m71","q":"关于等价类设计测试用例的原则，描述有误的是（　　）。","point":"等价类设计用例的原则","exp":"为每个等价类编号；新用例应尽可能多地覆盖尚未覆盖的有效等价类；但每条新用例只能覆盖一个尚未覆盖的无效等价类，以便准确定位错误。故 C 错误。","type":"mcq","opts":[["A","每一个等价类规定一个唯一的编号"],["B","设计一个新的测试用例，使其尽可能多地覆盖尚未被覆盖的有效等价类"],["C","设计一个新的测试用例，使其尽可能多地覆盖尚未被覆盖的无效等价类"],["D","直到所有的等价类都被覆盖为止"]],"ans":"C"},{"id":"c10-m72","q":"因果图法是利用（　　）来分析输入的各种组合情况。","point":"因果图法与判定表","exp":"因果图法先分析输入条件之间的组合与约束关系画出因果图，再转换成判定表（决策表）列出各种组合及对应输出，从而设计测试用例。故选 C。","type":"mcq","opts":[["A","坐标法"],["B","图解法"],["C","决策表法"],["D","边界值法"]],"ans":"C"},{"id":"c10-m73","q":"下列不是因果图使用的布尔逻辑运算符的是（　　）。","point":"因果图的逻辑符号","exp":"因果图使用恒等、非、或、与四种逻辑关系，不存在“异或”运算符。故选 B。","type":"mcq","opts":[["A","非"],["B","异或"],["C","与"],["D","恒等"]],"ans":"B"},{"id":"c10-m74","q":"在因果图法中，对于输出结果的约束表示正确的是（　　）。","point":"因果图的约束符号","exp":"因果图的输入约束有 E（互斥）、I（包含）、O（唯一）、R（要求）；输出结果的约束为 M（强制）。故选 D。","type":"mcq","opts":[["A","E"],["B","I"],["C","O"],["D","M"]],"ans":"D"},{"id":"c10-x1","q":"等价类划分法属于（　　）。","point":"黑盒测试的判定","exp":"等价类划分只依据需求规格对输入域进行划分，不考虑程序内部结构，属于黑盒测试。故选 A。","type":"mcq","opts":[["A","黑盒测试"],["B","白盒测试"],["C","静态测试"],["D","单元测试"]],"ans":"A"},{"id":"c10-x2","q":"边界值分析通常选取（　　）。","point":"边界值分析的取值","exp":"边界值分析通常选取正好等于、刚刚大于、刚刚小于边界的数值。故选 A。","type":"mcq","opts":[["A","正好等于、刚刚大于、刚刚小于边界的值"],["B","等价类中的任意值"],["C","最大值和最小值"],["D","随机值"]],"ans":"A"},{"id":"c10-ms1","q":"下列属于黑盒测试方法的有（　　）。","point":"黑盒测试的常用方法","exp":"黑盒测试方法包括等价类划分、边界值分析、因果图法、错误推测法、判定表法等；逻辑覆盖、基本路径测试属于白盒方法。","type":"multi","opts":[["A","等价类划分"],["B","边界值分析"],["C","因果图法"],["D","错误推测法"]],"ans":"ABCD"},{"id":"c10-ms2","q":"关于边界值分析，下列说法正确的有（　　）。","point":"边界值分析法的取值与作用","exp":"边界值分析关注等价类交界处，取正好等于、刚刚大于、刚刚小于边界的值；等价类内部的典型值属于等价类划分的取值方式，D 错。","type":"multi","opts":[["A","边界值分析法是对等价类划分方法的补充"],["B","取值包括正好等于边界的值"],["C","取值包括刚刚大于、刚刚小于边界的值"],["D","只需取等价类内部的典型值"]],"ans":"ABC"},{"id":"c10-j1","q":"等价类划分是一种白盒设计测试用例的方法。","point":"等价类划分属于黑盒方法","exp":"等价类划分只依据需求规格对输入域进行划分，不涉及程序内部结构，因此属于黑盒方法。","type":"judge","ans":false,"fix":"等价类划分是一种黑盒测试用例设计方法。"},{"id":"c10-j2","q":"边界值分析法是对等价类划分方法的补充。","point":"边界值分析与等价类划分的关系","exp":"等价类划分关注“取哪一类数据”，边界值分析进一步关注“类与类的交界处”。大量缺陷恰恰发生在边界上，因此二者常配合使用。","type":"judge","ans":true,"fix":""},{"id":"c10-j3","q":"边界值分析法的取值有：正好等于、刚刚大于、刚刚小于边界的数值。","point":"边界值分析的取值","exp":"标准取法是取边界值本身及其两侧的邻值，例如区间 [1,100] 取 0、1、2 和 99、100、101。","type":"judge","ans":true,"fix":""},{"id":"c10-j4","q":"因果图法应用于输入、输出存在着多种组合的前提下。","point":"因果图法的适用条件","exp":"当输入条件之间存在组合、互斥、约束关系，且不同组合对应不同输出时，用因果图能把逻辑关系结构化，再转成判定表设计用例。","type":"judge","ans":true,"fix":""},{"id":"c10-j5","q":"LoadRunner 是一款功能测试工具。","point":"LoadRunner 的类别（性能测试工具）","exp":"LoadRunner 通过虚拟用户模拟并发负载，测量响应时间与吞吐量，属于性能测试工具；功能自动化测试的代表工具是 QTP/UFT、Selenium。","type":"judge","ans":false,"fix":"LoadRunner 是一款性能（负载）测试工具。"},{"id":"c10-j6","q":"QTP 是一款性能测试工具。","point":"QTP 的类别（功能测试工具）","exp":"QTP（QuickTest Professional，后更名 UFT）基于对象识别录制回放，用于功能回归测试；性能测试应使用 LoadRunner、JMeter 等。","type":"judge","ans":false,"fix":"QTP 是一款功能自动化测试工具。"},{"id":"c10-t1","q":"黑盒测试","point":"名词解释：黑盒测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"又称功能测试或数据驱动测试。它把被测程序看作一个不透明的黑盒子，不考虑内部结构与实现细节，只依据需求规格说明，通过设计输入数据并检查输出结果来判断功能是否正确。常用方法有等价类划分、边界值分析、因果图、判定表、错误推测等。"},{"id":"c10-t2","q":"等价类划分法","point":"名词解释：等价类划分法","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"把程序的输入域划分为若干子集，使同一子集中的数据对发现缺陷的作用等价，从每个子集中选取少量代表性数据设计用例的方法。分为有效等价类（符合规格的合理输入）和无效等价类（不符合规格的非法输入），目标是有限用例覆盖尽可能多的输入情况。"},{"id":"c10-s1","q":"简述有效等价类和无效等价类。","point":"有效等价类与无效等价类","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"有效等价类：指符合需求规格说明的、合理的输入数据集合。它用于验证软件是否正确地实现了规定的功能，例如年龄输入范围为 1—150，则 1—150 内的整数构成有效等价类。\n无效等价类：指不符合需求规格说明的、非法的输入数据集合。它用于验证软件对异常输入的处理能力，例如年龄输入 0、151、字母、空值等分别构成若干无效等价类。\n设计用例时，有效等价类可以尽量合并覆盖，无效等价类通常每次只覆盖一个，以便准确定位错误。"},{"id":"c10-e1","q":"试述因果图导出测试用例的步骤。","point":"因果图导出测试用例的步骤","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：分析需求规格；分析语义约束；画出因果图；把因果图转换为判定表；为判定表的每一列设计一条测试用例；必要时合并化简判定表。","type":"essay","a":"（1）分析需求规格，确定哪些是原因（输入条件、操作步骤），哪些是结果（输出结果、状态变化）并统一编号；（2）分析语义约束，识别原因之间、结果之间的约束关系（E 互斥、I 包含、O 唯一、R 要求、M 强制）；（3）画出因果图，用节点表示原因与结果、用连线表示因果关系并标明约束；（4）把因果图转换为判定表（决策表），列出各原因组合与对应结果；（5）为判定表的每一列设计一条测试用例；（6）必要时合并化简判定表，并补充边界值与异常输入用例。"}],"pptSlides":52,"pptPoints":["黑盒测试关注输入输出，试图发现功能错误或遗漏、界面、数据/数据库、性能、初始化与终止错误。","等价类划分：把输入域划分为有效等价类与无效等价类，从每类选取代表数据设计用例。","边界值分析是等价类的补充，取正好等于、刚刚大于、刚刚小于边界的值，并关注次边界条件。","因果图法适用于输入输出存在组合关系的情况：原因结果 → 因果图 → 约束 → 判定表 → 用例。","功能图法由功能图与判定表生成用例；不同黑盒方法应组合使用。","常用工具：WinRunner、LoadRunner（性能）、QuickTest Pro、Selenium。"]},{"no":11,"title":"白盒测试","points":["白盒测试针对程序内部逻辑与执行通路","逻辑覆盖：语句、判定、条件、判定-条件、条件组合、路径","语句覆盖最弱，路径覆盖最强","基本路径测试：控制流图、圈复杂度、导出路径、设计用例","圈复杂度 V(G)=E-N+2，或判定节点数+1","静态分析、程序插桩、程序变异、JUnit"],"questions":[{"id":"c11-m3","q":"白盒测试的方法主要有（　　）。","point":"白盒测试的常用方法","exp":"白盒测试方法包括逻辑覆盖、域测试、路径测试、程序插桩、程序变异、静态分析等；系统测试、验收测试属于测试阶段而非白盒方法。故选 A。","type":"mcq","opts":[["A","逻辑覆盖、域测试、路径测试、程序插桩、程序变异等"],["B","系统测试和验收测试"],["C","多语言测试"],["D","软件需求的测试"]],"ans":"A"},{"id":"c11-m75","q":"下列关于测试方法选择综合策略的描述中，有误的是（　　）。","point":"测试方法选择的综合策略","exp":"综合策略通常先进行等价类划分，再用边界值分析补充，必要时对照程序逻辑检查覆盖程度、用错误推测法追加用例、对参数配置类软件采用正交实验法；“首先进行边界值分析”表述有误。故选 A。","type":"mcq","opts":[["A","首先进行边界值分析"],["B","在任何情况下都必须使用边界值分析方法"],["C","可以用错误推测法追加一些测试用例"],["D","对于参数配置类的软件要用正交实验法"]],"ans":"A"},{"id":"c11-m76","q":"下列属于常用白盒测试工具的是（　　）。","point":"白盒测试工具","exp":"JUnit 是常用的 Java 单元测试框架，属于白盒（单元）测试工具；JIRA、Mantis 是缺陷管理工具，TestLink 是测试管理工具。故选 B。","type":"mcq","opts":[["A","JIRA"],["B","Junit"],["C","Mantis"],["D","TestLink"]],"ans":"B"},{"id":"c11-m77","q":"程序的结构不包括（　　）。","point":"程序的基本结构","exp":"结构化程序只有顺序结构、分支（选择）结构和循环结构三种，不存在“翻转结构”。故选 D。","type":"mcq","opts":[["A","顺序结构"],["B","分支结构"],["C","循环结构"],["D","翻转结构"]],"ans":"D"},{"id":"c11-m78","q":"下列不属于白盒测试用例设计方法的是（　　）。","point":"白盒测试用例设计方法","exp":"逻辑覆盖法、基本路径测试法、程序变异都用于白盒测试；因果图法是基于输入输出关系的黑盒测试方法。故选 B。","type":"mcq","opts":[["A","逻辑覆盖法"],["B","因果图法"],["C","基本路径测试法"],["D","程序变异"]],"ans":"B"},{"id":"c11-m79","q":"判定覆盖又称为（　　）。","point":"判定覆盖","exp":"判定覆盖又称分支覆盖，要求每个判定的真、假分支至少各执行一次。故选 C。","type":"mcq","opts":[["A","语句覆盖"],["B","条件覆盖"],["C","分支覆盖"],["D","判定-条件覆盖"]],"ans":"C"},{"id":"c11-m80","q":"条件覆盖是指设计足够的测试用例，使（　　）至少出现一次。","point":"条件覆盖","exp":"条件覆盖要求每个判定中的每个条件的各种可能取值（真/假）至少出现一次；判定/条件覆盖则是同时满足判定覆盖和条件覆盖。故选 D。","type":"mcq","opts":[["A","每个语句"],["B","每个判定表达式"],["C","每个判定表达式的每个条件"],["D","每个判定表达式的每个条件的各种可能的值"]],"ans":"D"},{"id":"c11-m81","q":"下列方法中发现错误能力最强的是（　　）。","point":"逻辑覆盖强度比较","exp":"覆盖强度由弱到强：语句覆盖 < 判定覆盖 < 条件覆盖 < 判定/条件覆盖 < 条件组合覆盖 < 路径覆盖，路径覆盖发现错误的能力最强。故选 D。","type":"mcq","opts":[["A","语句覆盖"],["B","条件覆盖"],["C","判定-条件覆盖"],["D","路径覆盖"]],"ans":"D"},{"id":"c11-m82","q":"计算圈复杂度的方法有（　　）种。","point":"圈复杂度的计算方法","exp":"圈复杂度有三种计算方法：① V(G)=E−N+2；② V(G)=判定节点数+1；③ 统计控制流图中封闭区域的个数。故选 C。","type":"mcq","opts":[["A","1 种"],["B","2 种"],["C","3 种"],["D","4 种"]],"ans":"C"},{"id":"c11-m83","q":"假设流图中有 4 条边、2 个结点，该流图的圈复杂度是（　　）。","point":"圈复杂度计算","exp":"V(G)=E−N+2=4−2+2=4。故选 A。","type":"mcq","opts":[["A","4"],["B","3"],["C","2"],["D","1"]],"ans":"A"},{"id":"c11-x1","q":"最弱的逻辑覆盖标准是（　　）。","point":"最弱的逻辑覆盖","exp":"语句覆盖只要求每条可执行语句至少执行一次，是最弱的逻辑覆盖标准；路径覆盖最强。故选 A。","type":"mcq","opts":[["A","语句覆盖"],["B","判定覆盖"],["C","条件覆盖"],["D","路径覆盖"]],"ans":"A"},{"id":"c11-x2","q":"圈复杂度的计算公式是（　　）。","point":"圈复杂度公式","exp":"圈复杂度 V(G)=E−N+2（E 为边数，N 为节点数），也可用判定节点数+1 或封闭区域数计算。故选 A。","type":"mcq","opts":[["A","E-N+2"],["B","E+N-2"],["C","N-E+2"],["D","E×N"]],"ans":"A"},{"id":"c11-x3","q":"基本路径测试法的第一步是（　　）。","point":"基本路径测试法步骤","exp":"基本路径测试法第一步是根据源代码画出控制流图，再计算圈复杂度、导出基本路径集合、设计测试用例。故选 A。","type":"mcq","opts":[["A","画出控制流图"],["B","计算圈复杂度"],["C","导出测试用例"],["D","准备测试数据"]],"ans":"A"},{"id":"c11-ms1","q":"下列属于白盒测试方法的有（　　）。","point":"白盒测试的常用方法","exp":"白盒测试方法包括逻辑覆盖、基本路径测试、程序变异、程序插桩、静态分析等；因果图、等价类划分属于黑盒方法。","type":"multi","opts":[["A","逻辑覆盖"],["B","基本路径测试"],["C","程序变异"],["D","程序插桩"]],"ans":"ABCD"},{"id":"c11-ms2","q":"关于逻辑覆盖，下列说法正确的有（　　）。","point":"逻辑覆盖的强度关系","exp":"覆盖强度由弱到强：语句覆盖 < 判定覆盖（分支覆盖）< 条件覆盖 < 判定/条件覆盖 < 条件组合覆盖 < 路径覆盖；路径覆盖发现错误能力最强。","type":"multi","opts":[["A","语句覆盖是最弱的覆盖标准"],["B","判定覆盖又称分支覆盖"],["C","条件组合覆盖强于判定/条件覆盖"],["D","路径覆盖发现错误的能力最强"]],"ans":"ABCD"},{"id":"c11-j1","q":"语句覆盖是最强的覆盖测试。","point":"语句覆盖的强度","exp":"语句覆盖只要求每条可执行语句至少执行一次，不检查判定的真假分支和条件组合，可能漏掉大量分支错误。覆盖强度由弱到强依次为：语句覆盖、判定覆盖、条件覆盖、判定/条件覆盖、条件组合覆盖、路径覆盖。","type":"judge","ans":false,"fix":"语句覆盖是最弱的逻辑覆盖准则。"},{"id":"c11-j2","q":"循环包括简单循环、嵌套循环、连锁循环和非结构循环。","point":"循环的四种类型","exp":"这是循环测试的四种基本类型。简单循环可测零次、一次、多次和最大次数；嵌套循环由内向外逐层测试；连锁循环需分别测试各独立循环与串联路径；非结构循环需先重构再测试。","type":"judge","ans":true,"fix":""},{"id":"c11-j3","q":"程序插桩是在程序中设置断点或打印输出语句，在执行过程中了解程序的一些动态特性的方式。","point":"程序插桩的定义","exp":"插桩（instrumentation）通过在源代码或目标代码中插入探测语句，获取语句执行次数、变量取值、路径覆盖等信息，是覆盖率统计和动态分析的基础。","type":"judge","ans":true,"fix":""},{"id":"c11-j4","q":"Junit 是黑盒测试工具。","point":"JUnit 的类别（白盒/单元测试工具）","exp":"JUnit 面向类与方法级测试，测试者需要了解被测代码的结构与接口，属于白盒测试范畴，常配合断言和 Mock 对象使用。","type":"judge","ans":false,"fix":"JUnit 是白盒（单元）测试框架。"},{"id":"c11-j5","q":"软件缺陷的产生主要是由软件产品的特点和开发过程决定的。","point":"软件缺陷的成因","exp":"软件的逻辑复杂性、规模与需求变动等产品特点，加上开发过程不规范、评审与测试不足，共同决定了缺陷的产生与留存。","type":"judge","ans":true,"fix":""},{"id":"c11-t1","q":"白盒测试","point":"名词解释：白盒测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"又称结构测试或逻辑驱动测试。它依据程序的内部结构与处理逻辑设计用例，检查程序中的语句、判定、条件、路径是否按预期执行，追求覆盖率指标。常用方法有逻辑覆盖、基本路径测试、循环测试以及静态分析。"},{"id":"c11-t2","q":"静态分析","point":"名词解释：静态分析","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"不运行程序，通过对源程序或文档的语法、控制流、数据流、接口和规范性进行分析，以发现错误或可疑结构的方法。包括代码审查、代码走查和静态分析工具检查，能在编码阶段低成本地发现缺陷。"},{"id":"c11-t3","q":"语句覆盖","point":"名词解释：语句覆盖","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"设计足够多的测试用例，使程序中的每条可执行语句至少被执行一次。它是最弱的覆盖准则，只能保证语句被“走到”，不能保证判定的每个分支、每个条件的取值组合都被检验。"},{"id":"c11-t4","q":"基本路径测试法","point":"名词解释：基本路径测试法","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"在白盒测试中，以程序控制流图为基础，计算环路复杂度以确定独立路径的数目，导出基本路径集合，并为每条独立路径设计测试用例，使程序中每条独立路径至少执行一次的测试方法。"},{"id":"c11-s1","q":"基本路径测试法的步骤。","point":"基本路径测试法的步骤","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：根据源程序画出控制流图；计算环路复杂度；确定独立路径的基本集合；为基本集合中的每条路径设计测试用例；执行用例。","type":"short","a":"（1）根据源程序画出控制流图，用节点表示语句或语句块，用边表示控制流向；\n（2）计算环路复杂度 V(G)，可用 V(G)=E−N+2（E 为边数、N 为节点数），或 V(G)=判定节点数+1，也可统计图中的封闭区域数；\n（3）确定独立路径的基本集合，路径条数等于环路复杂度；\n（4）为基本集合中的每条路径设计测试用例，给出输入数据与预期输出；\n（5）执行用例，统计实际覆盖的路径，若存在不可达路径需说明原因，并补充其他用例。"},{"id":"c11-s2","q":"简述软件缺陷的级别。","point":"软件缺陷的级别","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"软件缺陷级别通常分为四级：（1）致命：系统崩溃、死机、数据丢失、安全漏洞等，必须立即修复；（2）严重：主要功能不可用或结果严重错误，且无绕行方案；（3）一般：次要功能错误或结果有偏差，有临时绕行办法；（4）微小（轻微）：界面、提示文字等不影响功能的问题。\n（业界也常增加“建议”级，属于改进性意见，不构成缺陷。）"},{"id":"c11-s3","q":"在白盒测试中分支结构的测试包括哪些覆盖方法？","point":"分支结构的逻辑覆盖方法","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：语句覆盖；判定覆盖；条件覆盖；判定/条件覆盖；条件组合覆盖；路径覆盖。","type":"short","a":"（1）语句覆盖：每条可执行语句至少执行一次；\n（2）判定覆盖（分支覆盖）：每个判定的真、假分支至少各取一次；\n（3）条件覆盖：每个判定中每个条件的可能取值至少出现一次；\n（4）判定/条件覆盖：同时满足判定覆盖与条件覆盖；\n（5）条件组合覆盖：每个判定中各条件的所有可能组合至少出现一次；\n（6）路径覆盖：程序中所有可能的执行路径至少各走一次。"}],"pptSlides":36,"pptPoints":["白盒测试针对程序内部逻辑，检测主要执行通路是否按预定要求工作；程序结构分顺序、分支、循环。","逻辑覆盖由弱到强：语句覆盖 < 判定覆盖 < 条件覆盖 < 判定-条件覆盖 < 条件组合覆盖 < 路径覆盖。","循环测试包括简单循环、嵌套循环、连锁循环和非结构循环。","基本路径测试四步：画控制流图、计算圈复杂度、导出基本路径、设计并准备测试用例。","程序插装与程序变异是白盒测试的补充技术；JUnit/xUnit 是常用白盒测试框架。","软件缺陷产生原因包括软件本身、团队工作、技术问题、项目管理；缺陷构成分加工、算法操作、初始化、控制次序、静态逻辑、数据等。"]},{"no":12,"title":"基于缺陷的软件测试","points":["缺陷、故障、失效的概念与关系","缺陷属性：标识、类型、严重程度、优先级、状态、起源、来源、根源","缺陷生命周期：发现、报告、修复、验证、关闭","缺陷报告：单一准确、可再现、完整统一、短小简练、不做评价","严重性与优先级不一定一一对应","缺陷状态：Open、Resolved、Closed、Reopened、Rejected"],"questions":[{"id":"c12-m85","q":"下列关于测试驱动开发好处的描述，有误的是（　　）。","point":"测试驱动开发（TDD）","exp":"TDD 通过“先写测试、再写代码”缩短反馈周期、提高代码质量并促使设计改进；但它并不能使开发人员“多线程工作”，D 有误。故选 D。","type":"mcq","opts":[["A","减少开发周期的反馈"],["B","提高代码质量"],["C","保证设计质量"],["D","使开发人员能够多线程工作"]],"ans":"D"},{"id":"c12-m86","q":"关于软件缺陷，下列说法错误的是（　　）。","point":"软件缺陷的基本认识","exp":"软件缺陷不局限于代码错误，需求、设计、文档偏差也是缺陷；已发现错误多不代表剩余错误必然越来越少（修复也可能引入新缺陷），“必然”过于绝对。故选 B。","type":"mcq","opts":[["A","程序错误属于软件缺陷"],["B","已发现的错误数目越多，残存的错误数目必然会越来越少"],["C","识别软件缺陷不应脱离用户需求"],["D","行业背景知识可以帮助我们有效的识别软件缺陷"]],"ans":"B"},{"id":"c12-m87","q":"下列关于缺陷报告的说法中，正确的是（　　）。","point":"缺陷报告的写法","exp":"缺陷报告应单一准确、客观描述、步骤可复现；不应擅自修改他人报告，不应带有指责性语言，也不是步骤越复杂越好；对小缺陷也应如实记录。故选 C。","type":"mcq","opts":[["A","必要时，可以直接修改别人提交的缺陷报告"],["B","有时候程序员犯了低级错误，应该在缺陷报告中严厉的指出问题"],["C","任何小缺陷都不应放过，都应该记录在缺陷报告中"],["D","缺陷报告写得越详细越好，操作步骤记录的越复杂越好"]],"ans":"C"},{"id":"c12-m88","q":"下列关于缺陷严重性和优先级的说法中，错误的是（　　）。","point":"缺陷严重性与优先级","exp":"严重性反映缺陷对系统和用户的影响程度，优先级反映修复的紧迫程度；二者从不同维度衡量，并不总是一一对应，且优先级会随项目进展变化。故 C 错误。","type":"mcq","opts":[["A","按严重性来给缺陷进行分类，主要是从产品和用户的角度来考虑"],["B","优先级表示修复缺陷的迫切程度和应该何时修复"],["C","严重性和优先级总是一一对应的"],["D","缺陷的优先级总是随着项目的发展会发生变化"]],"ans":"C"},{"id":"c12-m89","q":"下列关于缺陷管理系统的说法中，错误的是（　　）。","point":"缺陷管理系统的作用","exp":"缺陷管理系统可提高报告质量、实时管理缺陷状态、量化修复工作量，供测试、开发、项目管理等多个角色共同使用，不是“只针对测试人员”。故选 C。","type":"mcq","opts":[["A","缺陷管理系统可以提高软件缺陷报告的质量"],["B","缺陷管理系统可以实时管理和控制缺陷状态"],["C","缺陷管理系统只针对测试人员来使用"],["D","缺陷管理系统可以量化修复工作量"]],"ans":"C"},{"id":"c12-m90","q":"下列关于软件缺陷的说法中，错误的是（　　）。","point":"软件缺陷与 Bug","exp":"Bug 是缺陷的俗称，但不等于“程序的错误”，缺陷还可能来自需求、设计、文档等；其余选项强调不夸大、及时报告小缺陷、不忽视缺陷，均正确。故选 C。","type":"mcq","opts":[["A","不要夸大程序缺陷"],["B","对于不影响使用的小缺陷也要及时报告"],["C","软件 bug 就是程序的错误"],["D","永远都要报告不可忽视的错误"]],"ans":"C"},{"id":"c12-m91","q":"开发人员修改了缺陷后，应当将修改后的缺陷状态置为（　　）。","point":"缺陷状态流转","exp":"开发人员修改（修复）缺陷后，将状态置为 Resolved（已解决），等待测试人员验证；验证通过后才改为 Closed。故选 B。","type":"mcq","opts":[["A","Closed"],["B","Resolved"],["C","Open"],["D","Rejected"]],"ans":"B"},{"id":"c12-m92","q":"如果测试人员验证缺陷确实已修复，则要将该缺陷状态改为（　　）。","point":"缺陷状态流转","exp":"测试人员验证缺陷确实已修复后，将缺陷状态改为 Closed（已关闭）；若验证不通过则改为 Reopened。故选 D。","type":"mcq","opts":[["A","Open"],["B","Reopened"],["C","Rejected"],["D","Closed"]],"ans":"D"},{"id":"c12-m93","q":"以下选项中，不属于缺陷起源的是（　　）。","point":"缺陷属性：缺陷起源","exp":"缺陷的起源（引入阶段）一般分为需求、架构、设计、编码等；“集成问题”属于缺陷来源或发现环节，不属于缺陷起源分类。故选 D。","type":"mcq","opts":[["A","需求阶段"],["B","架构阶段"],["C","设计阶段"],["D","集成问题"]],"ans":"D"},{"id":"c12-m94","q":"以下选项中，不属于严重缺陷（致命或严重级）的是（　　）。","point":"缺陷严重级别判定","exp":"死机无法退出、死循环、数据库死锁均属于致命或严重缺陷；“品牌 logo 有误”只影响界面显示，不属于严重缺陷（属轻微缺陷）。故选 D。","type":"mcq","opts":[["A","由于程序所引起的死机，无法退出"],["B","死循环"],["C","数据库发生死锁"],["D","品牌 logo 有误"]],"ans":"D"},{"id":"c12-ms1","q":"软件缺陷的属性包括（　　）。","point":"软件缺陷的属性","exp":"教材给出的缺陷属性有：缺陷标识、缺陷类型、缺陷严重程度、缺陷优先级、缺陷状态、缺陷起源、缺陷来源、缺陷根源。","type":"multi","opts":[["A","缺陷标识"],["B","缺陷严重程度"],["C","缺陷优先级"],["D","缺陷状态"]],"ans":"ABCD"},{"id":"c12-ms2","q":"关于缺陷报告的有效性描述，下列说法正确的有（　　）。","point":"缺陷报告的有效性描述规则","exp":"缺陷报告应单一准确、可以再现、完整统一、短小简练、特定条件、补充完善、不做评价；步骤应简洁可复现，并非越复杂越好。","type":"multi","opts":[["A","单一准确：一条记录只描述一个缺陷"],["B","可以再现：给出可复现的步骤与输入数据"],["C","不做评价：只客观陈述事实，不夹杂主观评价与指责"],["D","操作步骤记录得越复杂越好"]],"ans":"ABC"},{"id":"c12-j1","q":"软件错误就是软件缺陷。","point":"错误与缺陷的区别","exp":"错误（error）是开发人员在理解、判断或操作上犯的差错；缺陷（defect）是错误被写入产品后形成的瑕疵；缺陷被触发表现为故障（fault），故障导致失效（failure）。四者构成因果链。","type":"judge","ans":false,"fix":"软件错误与软件缺陷不是同一概念，错误是人为的差错，缺陷是产品中的瑕疵。"},{"id":"c12-j2","q":"编写程序未按照规定会引入缺陷。","point":"不规范编程引入缺陷","exp":"不遵守编码规范、接口约定和设计约束，是编码阶段引入缺陷的常见原因，例如命名混乱、边界未处理、资源未释放。","type":"judge","ans":true,"fix":""},{"id":"c12-j3","q":"需求变更太频繁不会引入缺陷。","point":"需求变更频繁与缺陷","exp":"频繁变更会导致设计、代码、测试用例不同步，旧逻辑未清理、新逻辑未覆盖，产生遗漏与不一致；变更缺乏控制时缺陷率显著上升。","type":"judge","ans":false,"fix":"需求变更过于频繁会引入缺陷。"},{"id":"c12-j4","q":"缺陷发现得越晚，修复的成本就越高。","point":"缺陷发现时机与修复成本","exp":"缺陷从需求阶段流转到维护阶段，修改范围从一段文字扩大到设计、代码、测试用例和已交付版本，成本呈数量级增长。","type":"judge","ans":true,"fix":""},{"id":"c12-j5","q":"修复缺陷完全不会引入新的缺陷。","point":"修复缺陷可能引入新缺陷","exp":"修改代码会改变原有逻辑与依赖关系，可能破坏其他功能；回归测试正是为防止“改一个、坏一片”而设置的。","type":"judge","ans":false,"fix":"修复缺陷有可能引入新的缺陷。"},{"id":"c12-j6","q":"缺陷的严重性与优先级永远是成正比的。","point":"缺陷严重性与优先级的关系","exp":"严重性描述缺陷对系统的影响程度，优先级描述修复的紧迫程度。一个界面错别字严重性很低，但若出现在首页可能优先级很高；某些严重缺陷在低频场景下优先级也可能靠后。","type":"judge","ans":false,"fix":"缺陷的严重性与优先级并不总是成正比。"},{"id":"c12-t1","q":"软件缺陷生命周期","point":"名词解释：软件缺陷生命周期","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"一个缺陷从被发现到被关闭所经历的状态变化过程。典型状态包括：新建（提交）、确认（审核是否有效）、分派（指派责任人）、修复中、待验证、验证通过关闭；若验证不通过则重新打开，形成闭环。生命周期管理保证每个缺陷都有人负责、有记录、可追溯。"},{"id":"c12-t2","q":"软件故障","point":"名词解释：软件故障","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件内部存在的缺陷在运行中被触发后所呈现的错误状态，是缺陷与失效之间的中间环节，主要面向开发者。故障不等于失效：故障可能尚未被用户感知，也可能多次故障才导致一次失效。"},{"id":"c12-t3","q":"软件失效","point":"名词解释：软件失效","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"软件在运行中不能完成规定功能、输出偏离需求结果的外部表现，是用户可以直接感知的现象。失效是可靠性度量的直接对象，通过统计失效发生的时间间隔可以评估软件可靠性。"},{"id":"c12-s1","q":"造成软件缺陷的原因。","point":"造成软件缺陷的原因","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：程序编写错误；编写程序未按照规定；软件越来越复杂；开发人员的态度；沟通上的问题；需求变更太频繁；技术上的压力；管理上的失误。","type":"short","a":"（1）程序编写错误；（2）编写程序未按照规定（不遵守编码规范与设计约束）；（3）软件越来越复杂；（4）开发人员的态度；（5）沟通上的问题；（6）需求变更太频繁；（7）技术上的压力；（8）管理上的失误。\n补充（按阶段）：需求不完整或有歧义、设计不合理或接口不清、编码边界未处理、文档与实现不一致、评审与测试不足等。"},{"id":"c12-s2","q":"软件缺陷的属性有哪些？","point":"软件缺陷的属性","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"软件缺陷的属性包括：缺陷标识（编号）、缺陷类型、缺陷严重程度、缺陷优先级、缺陷状态、缺陷起源、缺陷来源、缺陷根源。\n补充（缺陷报告常用字段）：标题、所属模块、发现阶段、发现人与日期、复现步骤、测试环境、期望结果与实际结果、附件、修复版本与验证结果等。"},{"id":"c12-s3","q":"软件缺陷的有效性描述规则有哪些？","point":"缺陷报告的有效性描述规则","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：单一准确；可以再现；完整统一；短小简练；特定条件；补充完善；不做评价。","type":"short","a":"（1）单一准确：一条记录只描述一个缺陷，定位准确；（2）可以再现：给出明确、可复现的操作步骤与输入数据；（3）完整统一：写明环境、前置条件、步骤、期望结果与实际结果；（4）短小简练：表述精炼，不冗长；（5）特定条件：写明缺陷发生的特定条件与频率；（6）补充完善：必要时附日志、截图等附件；（7）不做评价：只陈述客观事实，不夹杂主观评价与指责。"}],"pptSlides":47,"pptPoints":["已发现错误与残存错误的关系并非简单递减；越早反馈缺陷信息，越有利于质量改进。","缺陷产生原因：程序编写错误、未按规定编写、软件复杂、态度、沟通、需求频繁变更、进度压力、管理失误。","缺陷属性：标识、类型、严重程度、优先级、状态、起源、来源、根源。","严重性从产品与用户影响判断，优先级表示修复紧迫程度，两者不一定一一对应。","缺陷生命周期：发现 → 报告 → 修复 → 验证 → 关闭；状态包括 Open、Resolved、Closed、Reopened、Rejected。","缺陷分析指标：缺陷发现率、缺陷潜伏期、缺陷密度、缺陷清除率；工具如 Bugzilla、ClearQuest。"]},{"no":13,"title":"集成测试","points":["集成测试在单元测试之后，验证模块间接口与协作","集成测试任务：接口数据、子功能组合、模块影响、全局数据、误差累积","非渐增式集成与渐增式集成","渐增式策略：自顶向下、自底向上、三明治","桩模块模拟被调用模块，驱动模块模拟上级模块","集成测试过程：计划、设计实现、执行评估"],"questions":[{"id":"c13-m95","q":"以下选项中，属于较轻（轻微）缺陷的描述是（　　）。","point":"缺陷严重级别判定","exp":"功能不符、接口错误、数据计算错误属严重或一般缺陷；“删除操作未给出提示”仅影响使用体验，属轻微缺陷。故选 C。","type":"mcq","opts":[["A","功能不符"],["B","程序接口错误"],["C","删除操作未给出提示"],["D","数据计算错误"]],"ans":"C"},{"id":"c13-m96","q":"（　　）又称为组装测试或联合测试，用于检验单元在集成时是否存在缺陷。它是单元测试的逻辑扩展，通过测试识别组合单元时出现的问题。","point":"集成测试的定义","exp":"集成测试又称组装测试或联合测试，是在单元测试基础上按概要设计要求把模块组装为子系统或系统，重点检验模块间接口与协作。故选 B。","type":"mcq","opts":[["A","单元测试"],["B","集成测试"],["C","系统测试"],["D","验收测试"]],"ans":"B"},{"id":"c13-m97","q":"（　　）方法需要考察模块间的接口和各模块之间的联系。","point":"集成测试的关注点","exp":"集成测试需要考察模块间的接口和各模块之间的联系；单元测试关注模块内部，确认测试和系统测试关注需求与整机环境。故选 B。","type":"mcq","opts":[["A","单元测试"],["B","集成测试"],["C","确认测试"],["D","系统测试"]],"ans":"B"},{"id":"c13-m98","q":"下列不属于集成测试策略的是（　　）。","point":"集成测试策略","exp":"常见集成测试策略有三明治集成、核心系统先行集成、自顶向下、自底向上、大爆炸等；“自动集成测试”不是集成策略。故选 D。","type":"mcq","opts":[["A","三明治集成测试"],["B","核心系统先行集成测试"],["C","高频集测试"],["D","自动集成测试"]],"ans":"D"},{"id":"c13-x1","q":"集成测试通常在（　　）之后进行。","point":"集成测试的时机","exp":"集成测试通常在单元测试之后进行，处于单元测试与系统测试之间（验收测试在系统测试之后）。故选 A。","type":"mcq","opts":[["A","单元测试"],["B","系统测试"],["C","验收测试"],["D","回归测试"]],"ans":"A"},{"id":"c13-x2","q":"桩模块用于模拟（　　）。","point":"桩模块的作用","exp":"桩模块模拟被测模块调用的下级模块；驱动模块模拟被测模块的上级模块。故选 A。","type":"mcq","opts":[["A","被测模块调用的下级模块"],["B","被测模块的上级模块"],["C","数据库"],["D","用户界面"]],"ans":"A"},{"id":"c13-x3","q":"自顶向下集成测试主要需要（　　）。","point":"自顶向下集成","exp":"自顶向下集成从主控模块开始逐层向下，未集成的下层模块用桩模块代替，因此主要需要桩模块；自底向上需要驱动模块。故选 A。","type":"mcq","opts":[["A","桩模块"],["B","驱动模块"],["C","测试数据库"],["D","性能测试工具"]],"ans":"A"},{"id":"c13-ms1","q":"关于集成测试，下列说法正确的有（　　）。","point":"集成测试的定义与方法","exp":"集成测试在单元测试之后、系统测试之前进行，重点检验模块接口与组合，既有黑盒方法也有白盒方法，D 错。","type":"multi","opts":[["A","又称组装测试或联合测试"],["B","在单元测试之后进行"],["C","既有黑盒测试方法，也有白盒测试方法"],["D","只使用黑盒测试方法"]],"ans":"ABC"},{"id":"c13-ms2","q":"下列属于渐增式集成测试策略的有（　　）。","point":"集成测试的策略","exp":"自顶向下、自底向上、三明治集成都属于渐增式（增量式）集成；大爆炸集成属于非渐增式（一次性组装）。","type":"multi","opts":[["A","自顶向下集成"],["B","自底向上集成"],["C","三明治集成"],["D","大爆炸集成"]],"ans":"ABC"},{"id":"c13-j1","q":"集成测试只有黑盒测试。","point":"集成测试的方法（一）","exp":"集成测试重点在接口，既要用黑盒方法验证功能组合，也要用白盒方法检查调用关系、数据流与覆盖情况，通常二者结合。","type":"judge","ans":false,"fix":"集成测试既有黑盒方法，也有白盒方法。"},{"id":"c13-j2","q":"集成测试只有白盒测试。","point":"集成测试的方法（二）","exp":"集成测试既有黑盒测试，又有白盒测试：既验证模块组合后的功能，也检查调用关系、数据流与覆盖情况。把集成测试简单归为某一种方法，都会遗漏另一半缺陷。","type":"judge","ans":false,"fix":"集成测试既有白盒方法，也有黑盒方法。"},{"id":"c13-j3","q":"制定集成测试计划的主要依据是软件需求规格说明书、软件概要设计说明书、软件整体测试计划和软件开发计划。","point":"集成测试计划的依据","exp":"概要设计给出模块划分与接口，需求规格给出功能预期，整体测试计划与开发计划给出进度与资源约束，四者共同构成集成测试计划的依据。","type":"judge","ans":true,"fix":""},{"id":"c13-j4","q":"集成测试计划无需评审可直接进入设计实现阶段。","point":"集成测试计划的评审","exp":"计划若有遗漏（如漏掉关键接口、组装顺序不合理），后续用例与执行都会偏离方向，返工代价大。评审是质量控制的关键节点。","type":"judge","ans":false,"fix":"集成测试计划必须经过评审后才能进入设计与实现阶段。"},{"id":"c13-j5","q":"穷举测试法是一种可靠的测试方法，在许多情况下都有办法实施。","point":"穷举测试的可行性","exp":"输入组合、路径和状态的规模随程序规模呈指数增长，穷举所需时间与资源不可承受。因此实践中采用等价类、边界值、覆盖准则等方法做有选择的测试。","type":"judge","ans":false,"fix":"穷举测试在绝大多数情况下无法实施。"},{"id":"c13-t1","q":"非渐增式集成","point":"名词解释：非渐增式集成","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"又称一次性组装或“大爆炸”集成。把所有模块一次性组装成完整系统后再进行测试。优点是准备工作少、能快速看到整体；缺点是接口问题集中爆发、定位困难，一旦失败难以判断是哪个模块或哪条接口出错。"},{"id":"c13-t2","q":"渐增式集成","point":"名词解释：渐增式集成","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"逐个或逐批把模块加入已测试的模块集合中，每加入一个（批）就进行一次集成测试。问题定位快、便于逐步验证，但需要编写驱动模块或桩模块，准备工作量大。分为自顶向下、自底向上和三明治三种策略。"},{"id":"c13-t3","q":"桩模块","point":"名词解释：桩模块","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"在集成测试中用来模拟被测模块所调用的下级模块的替身程序。它接收调用、返回预设结果，使上层模块在不依赖真实下层实现的情况下可以被测试，常用于自顶向下集成。"},{"id":"c13-t4","q":"驱动模块","point":"名词解释：驱动模块","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"在集成测试中用来模拟被测模块的上级调用者的替身程序。它负责准备输入数据、调用被测模块并接收输出，使底层模块在没有真实上层的情况下可以被测试，常用于自底向上集成。"},{"id":"c13-s1","q":"集成测试的主要任务。","point":"集成测试的主要任务","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"（1）检查模块之间的接口是否正确，参数个数、类型、顺序和返回值是否匹配；\n（2）检查数据在模块间传递时是否丢失、变形或越界；\n（3）检查模块组合后整体功能是否符合概要设计要求；\n（4）检查全局数据结构、共享资源、并发访问是否存在冲突；\n（5）检查异常与错误在各层之间能否正确传播和处理；\n（6）检查子系统之间的调用时序与依赖关系是否正确。"},{"id":"c13-s2","q":"集成测试的过程可分为哪些阶段？","point":"集成测试过程的三个阶段","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：计划阶段；设计实现阶段；执行评估阶段。","type":"short","a":"集成测试过程一般分为三个阶段：（1）计划阶段：制定集成测试计划，明确集成策略、范围、进度与资源；（2）设计实现阶段：建立集成测试环境，完成测试设计与开发（含驱动模块、桩模块）；（3）执行评估阶段：执行集成测试用例，记录并评估测试结果，输出测试报告。"},{"id":"c13-s3","q":"集成测试与单元测试的区别。","point":"集成测试与单元测试的区别","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：测试对象不同；测试依据不同；测试方法不同；执行阶段与执行者不同；关注缺陷类型不同。","type":"short","a":"（1）测试对象不同：单元测试针对单个模块（函数、类）内部，集成测试针对模块之间的接口与组合。\n（2）测试依据不同：单元测试依据详细设计，集成测试依据概要设计。\n（3）测试方法不同：单元测试以白盒为主，集成测试黑盒与白盒结合、以接口验证为重点。\n（4）执行阶段与执行者不同：单元测试在编码阶段由开发人员完成，集成测试在模块集成阶段由测试人员或集成小组完成。\n（5）关注缺陷类型不同：单元测试关注内部逻辑与算法错误，集成测试关注接口不一致、数据传递与调用时序错误。"},{"id":"c13-s4","q":"集成测试与系统测试的区别。","point":"集成测试与系统测试的区别","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：测试对象不同；测试依据不同；测试内容不同；测试环境不同；阶段顺序不同。","type":"short","a":"（1）测试对象不同：集成测试对象是组装中的模块集合或子系统，系统测试对象是完整的软硬件系统。\n（2）测试依据不同：集成测试依据概要设计，系统测试依据系统需求规格说明书。\n（3）测试内容不同：集成测试关注接口与模块协作，系统测试关注整体功能与性能、安全、兼容性等非功能特性。\n（4）测试环境不同：集成测试多在开发环境或模拟环境进行，系统测试需在接近真实的生产环境中进行。\n（5）阶段顺序不同：先集成测试，后系统测试。"}],"pptSlides":26,"pptPoints":["集成测试在单元测试之后，把已通过单元测试的模块按概要设计组装为子系统或系统。","集成测试主要任务：检查接口数据丢失、子功能组合、模块间影响、全局数据结构、误差累积。","非渐增式集成：先分别测试各模块，再整体组装；渐增式集成：每次加入一个模块，边集成边测试。","渐增式策略：自顶向下（需桩模块）、自底向上（需驱动模块）、三明治集成。","其他策略：核心系统先行集成、高频集成；不同策略在进度、成本、缺陷发现上各有优劣。","集成测试过程：计划阶段、设计实现阶段、执行评估阶段；面向对象集成常用抽样测试、正交阵列测试。"]},{"no":14,"title":"系统测试","points":["系统测试把软件放入完整计算机系统环境验证","性能测试：时间性能与空间性能","强度测试（压力/负载）检测系统极限","安全性、兼容性、恢复、安装、GUI、可用性测试","网站测试：文字、链接、图形、表单、动态内容、数据库、性能、安全","系统测试流程：计划、审批、设计、执行、缺陷管理"],"questions":[{"id":"c14-m4","q":"对软件的全部、部分、升级以及安装、卸载处理过程进行的测试是（　　）。","point":"安装测试","exp":"安装测试是对软件的全部、部分、升级以及安装、卸载处理过程进行的测试，验证安装包、步骤、配置与卸载是否正确。故选 B。","type":"mcq","opts":[["A","压力测试"],["B","安装测试"],["C","单元测试"],["D","集成测试"]],"ans":"B"},{"id":"c14-m5","q":"用于验证系统在不同的软件、硬件、网络等环境下能否正确工作的是（　　）。","point":"配置测试","exp":"配置测试验证系统在不同的软件、硬件、网络等环境下能否正确工作；兼容性测试偏重软硬件环境之间的兼容，回归测试验证修改未引入新错误。故选 D。","type":"mcq","opts":[["A","回归测试"],["B","安装测试"],["C","安全性测试"],["D","配置测试"]],"ans":"D"},{"id":"c14-m99","q":"下列不属于同一类测试方法的是（　　）。","point":"测试方法分类","exp":"白盒测试、黑盒测试、灰盒测试是按是否考虑内部结构划分的同一类方法；多国语言版本测试属于本地化/兼容性测试范畴，不属于该类。故选 C。","type":"mcq","opts":[["A","白盒测试"],["B","黑盒测试"],["C","多国语言版本测试"],["D","灰盒测试"]],"ans":"C"},{"id":"c14-m100","q":"将已经通过确认测试的软件作为整个计算机系统的一个元素，与硬件、外设、支持软件、数据和人员等结合在一起，在实际运行环境下对计算机系统进行全面测试。这个测试阶段是（　　）。","point":"系统测试的定义","exp":"系统测试把通过集成测试的软件与硬件、外设、支持软件、数据和人员等结合，在实际运行环境下进行全面测试，对应系统测试阶段。故选 C。","type":"mcq","opts":[["A","单元测试"],["B","集成测试"],["C","系统测试"],["D","验收测试"]],"ans":"C"},{"id":"c14-m101","q":"下列关于兼容性测试的说法中，错误的是（　　）。","point":"兼容性测试（B/S 与 C/S）","exp":"B/S 架构的网站系统虽无需安装客户端，但仍需面对浏览器、操作系统、分辨率、移动设备等差异，兼容性测试不可省略，D 错误。故选 D。","type":"mcq","opts":[["A","在做兼容性测试时，需要考虑测试平台、数据共享、标准和规范等方面"],["B","测试 Word2003 这类文字处理软件时，不能只选择 Windows2003 作为系统测试平台，也要选择 WindowsXP、Windows7 等操作系统进行兼容性测试"],["C","兼容性测试分为向前兼容和向后兼容的测试。既要考虑应用程序版本在同一平台下的向前和向后的兼容性测试，又要考虑应用程序的同一版本在不同平台下的向前向后的兼容性测试"],["D","C/S 结构的软件由于有客户端软件的存在，所以需要进行兼容性测试，而 B/S 结构的网站系统客户端不需要安装任何软件，所以不需要做兼容性测试"]],"ans":"D"},{"id":"c14-m102","q":"下列关于软件兼容性及兼容性测试的说法中，错误的是（　　）。","point":"软件兼容性的判定","exp":"不同软件间复制粘贴、文件格式互读、跨操作系统运行都属于软件兼容性；Windows 2000 下 WORD 95 与 WORD 2000 能正常使用也属于兼容性表现，D 说“不属于”错误。故选 D。","type":"mcq","opts":[["A","从 WEB 页面中复制文字可以粘贴到 EXCEL 文件中，属于软件的兼容性"],["B","在 WINDOWS 的画面程序中保存的.bmp 图片，可以在 PhotoShop 中打开，属于软件兼容性"],["C","MYSQL 数据库可以在 LINUX 系统下运行，也可以在 WINDOWS 操作系统下运行，属于软件的兼容性"],["D","在 WINDOWS2000 下，WORD95 和 WORD2000 可以正常使用，不属于软件的兼容性"]],"ans":"D"},{"id":"c14-m103","q":"以下（　　）不属于软件兼容性问题。","point":"软件兼容性问题判断","exp":"A（导致系统蓝屏）、B（软件间冲突强制关闭）、D（输入法无法使用）都是兼容性问题；C 是账号异地登录提示，属于正常业务与安全机制，不是兼容性问题。故选 C。","type":"mcq","opts":[["A","A 软件安装在 Windows98 操作系统上会造成系统频繁蓝屏"],["B","B 软件与 C 软件在同时使用时，如果后开启 C 软件，则 C 软件会将 B 软件强制关闭"],["C","QQ 向外弹出提示消息称该用户已在其他电脑登录"],["D","安装过 360 电脑管家后，QQ 输入法无法使用"]],"ans":"C"},{"id":"c14-m104","q":"下列关于软件安装测试的说法，正确的是（　　）。","point":"安装测试的要点","exp":"安装测试不仅测安装过程，还包括安装后运行、兼容性、易用性等；典型安装与自定义安装都应测试，异常中断（失败测试）也要覆盖。C 正确。故选 C。","type":"mcq","opts":[["A","软件的安装测试就是测试软件的安装过程，安装完毕后则安装测试结束"],["B","软件的安装测试过程中不需要有对软件兼容性的测试内容"],["C","软件的安装测试过程中要考虑软件易用性测试的因素"],["D","通常情况下，对软件的安装测试主要考虑典型安装的测试，对于自定义安装可以测试，也可以不测试"]],"ans":"C"},{"id":"c14-m105","q":"下列不属于安全性测试内容的是（　　）。","point":"安全性测试的内容","exp":"安全性测试包括截取或破译口令、破坏系统保护机制、趁故障恢复之机非法进入等；“操作系统上同时运行 15 道作业”属于负载/性能测试内容。故选 C。","type":"mcq","opts":[["A","想方设法截取或破译口令"],["B","编制专门软件破坏系统的保护机制"],["C","操作系统上同时运行 15 道作业"],["D","故意导致系统失败，企图趁恢复之机非法进入"]],"ans":"C"},{"id":"c14-m106","q":"一个 Web 页的图形内容不包括（　　）。","point":"网站测试：图形测试","exp":"Web 页面中的图形内容通常包括图片、动画、边框等视觉元素，不包括“速度”；页面加载速度属于性能测试范畴。故选 D。","type":"mcq","opts":[["A","图片"],["B","动画"],["C","边框"],["D","速度"]],"ans":"D"},{"id":"c14-m107","q":"在下列安装测试中，属于失败测试的是（　　）。","point":"安装测试：失败测试","exp":"安装过程中突然中断电源属于异常/失败测试，检验安装中断后的恢复与数据完整性；A、B、D 属于安装界面、易用性和正常安装方式的测试。故选 C。","type":"mcq","opts":[["A","在安装过程中，查看安装过程中的文字说明是否有问题"],["B","在安装过程中，测试 TAB 键的顺序是否有问题"],["C","在安装过程中，突然中断电源"],["D","在安装过程中，使用自定义方式进行安装"]],"ans":"C"},{"id":"c14-m108","q":"在已安装杀毒软件 A 的电脑中安装杀毒软件 B，再用 B 查杀病毒，发现 B 把 A 的病毒库误认为病毒。此测试过程属于（　　）。","point":"兼容性测试","exp":"两款杀毒软件相互将对方病毒库误判为病毒，属于软件之间相互干扰的兼容性问题。故选 C。","type":"mcq","opts":[["A","安装测试"],["B","配置测试"],["C","兼容性测试"],["D","易用性测试"]],"ans":"C"},{"id":"c14-x1","q":"压力测试又称为（　　）。","point":"强度测试（压力测试）","exp":"压力测试又称强度测试，是在超负荷条件下检测系统承受极限的测试。故选 A。","type":"mcq","opts":[["A","强度测试"],["B","单元测试"],["C","回归测试"],["D","验收测试"]],"ans":"A"},{"id":"c14-x2","q":"兼容性测试属于（　　）。","point":"系统测试的方法","exp":"兼容性测试是系统测试的一种方法，与性能测试、安全性测试、恢复测试等并列。故选 A。","type":"mcq","opts":[["A","系统测试"],["B","单元测试"],["C","集成测试"],["D","代码审查"]],"ans":"A"},{"id":"c14-ms1","q":"下列属于系统测试方法的有（　　）。","point":"系统测试的方法","exp":"系统测试方法包括功能、性能、强度、可靠性、恢复、安装、安全性、配置、可用性、兼容性、网站测试等，四项均属于。","type":"multi","opts":[["A","性能测试"],["B","强度（压力）测试"],["C","安全性测试"],["D","兼容性测试"]],"ans":"ABCD"},{"id":"c14-ms2","q":"关于网站测试，下列说法正确的有（　　）。","point":"网站测试的八个方面","exp":"教材把网站测试分为文字、链接、图形、表单、动态内容、数据库、服务器性能与加载、安全性八个方面，四项组合均属于其中内容。","type":"multi","opts":[["A","文字测试与图形测试"],["B","链接测试与表单测试"],["C","动态内容测试与数据库测试"],["D","服务器性能测试、加载测试与安全性测试"]],"ans":"ABCD"},{"id":"c14-j1","q":"数据共享测试需要支持软件在不同版本间的数据转换。","point":"数据共享测试","exp":"数据共享测试要验证不同模块、不同版本之间能否正确地读写同一份数据，包括格式转换、字段映射和旧数据迁移，否则升级后会出现数据错乱。","type":"judge","ans":true,"fix":""},{"id":"c14-j2","q":"性能测试是系统测试的一种方法。","point":"性能测试属于系统测试","exp":"系统测试包括功能测试与性能、安全、兼容性、恢复性等非功能测试，性能测试是其中重要一类。","type":"judge","ans":true,"fix":""},{"id":"c14-j3","q":"性能测试过程中主要考虑时间性能和空间性能。","point":"性能测试的关注点（时间性能/空间性能）","exp":"时间性能指响应时间、处理时间、吞吐量；空间性能指内存、外存、缓存等资源占用。二者共同决定系统在给定负载下是否可用。","type":"judge","ans":true,"fix":""},{"id":"c14-j4","q":"由于安全测试比较复杂，综合考虑人力、物力、财力资源，Web 软件可以不做安全性测试。","point":"Web 软件的安全性测试","exp":"Web 应用直接暴露在公网，面临注入、跨站脚本、越权访问、会话劫持等风险，一旦被利用会造成数据泄露和业务损失，安全测试不可省略，可按风险分级确定深度。","type":"judge","ans":false,"fix":"Web 软件必须进行安全性测试。"},{"id":"c14-j5","q":"恢复测试的主要目的是检查系统的容错能力。","point":"恢复测试的目的","exp":"恢复测试通过人为制造故障（断电、网络中断、数据损坏），检查系统能否检测到故障、切换到备用资源并在规定时间内恢复，同时保证数据完整一致。","type":"judge","ans":true,"fix":""},{"id":"c14-t1","q":"性能测试","point":"名词解释：性能测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"通过模拟真实或预期的负载，测量系统的响应时间、吞吐量、并发处理能力和资源占用等指标，验证系统是否满足性能需求、找出性能瓶颈的测试。包括负载测试、压力测试、容量测试等形式。"},{"id":"c14-t2","q":"强度测试","point":"名词解释：强度测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"又称压力测试，是在极限或超负荷条件下运行系统，例如超出设计容量的并发用户、超大数据量、极低的内存或带宽，观察系统是否崩溃、能否优雅降级、恢复后数据是否一致，用以确定系统的承受边界。"},{"id":"c14-t3","q":"恢复测试","point":"名词解释：恢复测试","exp":"答题思路：先给出明确定义，再补充其特征、分类或作用。按要点分条作答，条理清晰、关键词到位即可得分。","type":"term","a":"人为制造硬件故障、网络中断、电源掉电、数据损坏等异常，检查系统能否在规定的恢复时间内重新正常运行，并保证数据完整性与一致性，属于系统容错与可靠性验证的重要内容。"},{"id":"c14-s1","q":"在进行一致性检测时应注意哪些点？","point":"一致性检测的关注点","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：快捷键和菜单选项；术语、命令；按钮位置和等价键。","type":"short","a":"（1）快捷键和菜单选项：相同功能在不同模块中的快捷键、菜单名称与位置应一致；（2）术语、命令：同一概念使用统一术语，命令行与按钮命名规范一致；（3）按钮位置和等价键：同类界面的按钮位置、默认按钮与等价键设置一致。\n补充：还包括界面布局与控件样式一致、数据格式（日期、金额、单位）一致、跨平台显示一致、帮助文档与实际功能一致等。"},{"id":"c14-s2","q":"一个好的软件文档能从哪些方面提高软件产品的整体质量？","point":"软件文档对提高软件整体质量的作用","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：提高可用性；提高可靠性；降低支持费用。","type":"short","a":"（1）提高可用性：清晰的需求、设计、接口与用户文档便于开发、测试与使用，降低理解和误用成本；（2）提高可靠性：文档与实现一致、可追溯，减少因误解导致的缺陷；（3）降低支持费用：完整的维护手册与用户手册使接手人员快速上手，减少维护与培训成本。\n补充：文档还是评审与测试的依据，并有助于沉淀组织资产。"},{"id":"c14-s3","q":"系统测试的主流测试工具有哪些分类？","point":"系统测试工具的分类","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：负载压力测试工具；功能测试工具；白盒测试工具；测试管理工具。","type":"short","a":"系统测试的主流工具可分为：（1）负载压力测试工具（如 LoadRunner、JMeter）；（2）功能测试工具（如 QTP/UFT、Selenium）；（3）白盒测试工具（如 JUnit、C++Test）；（4）测试管理工具（如 TestDirector、TestLink、JIRA）。\n补充：还可包括安全性测试工具（AppScan、Burp Suite）、缺陷管理工具、兼容性与移动测试工具、监控分析工具。"},{"id":"c14-s4","q":"系统测试的流程。","point":"系统测试的流程","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：制定系统测试计划；审批计划；设计测试用例；审批测试用例；执行系统测试；缺陷管理与改错；测试评估与总结。","type":"short","a":"系统测试流程：（1）制定系统测试计划；（2）审批计划；（3）设计测试用例；（4）审批测试用例；（5）执行系统测试；（6）缺陷管理与改错（缺陷修复后回归验证）；（7）测试评估与总结，输出系统测试报告。"},{"id":"c14-e1","q":"试述系统测试的方法有哪些？","point":"系统测试的方法","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"essay","a":"系统测试方法主要包括：性能测试、强度（压力）测试、安全性测试、兼容性测试、恢复测试、用户图形界面（GUI）测试、安装测试、可靠性测试、配置测试、可用性测试、文档资料测试、网站测试等（还可包括功能测试、容量测试）。答题时可对每种方法各写一句验证目的。"},{"id":"c14-e2","q":"试述网站测试包括哪些方面的内容？","point":"网站测试包括的八个方面","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：文字测试；链接测试；图形测试；表单测试；动态内容测试；数据库测试；服务器性能测试和加载测试；安全性测试。","type":"essay","a":"网站测试一般包括以下八个方面：（1）文字测试：检查页面文字、错别字、术语一致性、多语言；（2）链接测试：检查页面链接、图片/脚本资源引用是否有效，有无死链；（3）图形测试：检查图片、动画、边框等显示是否正确、尺寸与清晰度是否合适；（4）表单测试：检查必填校验、输入类型与长度、提交处理、重复提交等；（5）动态内容测试：检查数据驱动内容、脚本交互是否正确；（6）数据库测试：检查数据读写、一致性与完整性；（7）服务器性能测试和加载测试：模拟并发访问，测量响应时间、吞吐量与资源占用；（8）安全性测试：检查 SQL 注入、XSS、CSRF、越权、敏感信息泄露等。\n结合 HTML：文字、链接、图形、表单都是 HTML 文档的直接组成元素；HTML 是否语义化、标签是否闭合、label/alt 是否齐全，直接影响上述测试的结果。"}],"pptSlides":38,"pptPoints":["系统测试把软件放入完整计算机系统环境，验证功能、性能、安全等是否满足要求。","系统测试方法：性能、强度、安全性、兼容性、恢复、GUI、安装、可靠性、配置、可用性、文档、网站测试。","性能测试关注时间性能与空间性能；强度测试（压力/负载）检测系统极限。","安装测试目标：安装程序能正确运行、程序安装正确、安装后能正确运行、完善性安装后仍能正确运行。","可用性测试关注符合标准规范、直观性、一致性、灵活性、舒适性、正确性、实用性。","网站测试包括文字、链接、图形、表单、动态内容、数据库、服务器性能与加载、安全性测试。"]},{"no":15,"title":"测试管理","points":["测试管理包括计划、文档、缺陷跟踪、自动化与人员管理","测试文档：测试计划、规范、案例、报告、缺陷报告","自动化测试级别：录制回放、录制编辑回放、动作词、数据驱动","手工测试与自动测试结合，自动测试不能完全取代手工","测试与调试的区别：测试找缺陷，调试解决缺陷","测试管理原则：选合适的人、定期沟通、重视结果"],"questions":[{"id":"c15-m109","q":"关于手工测试和自动测试，下列说法错误的是（　　）。","point":"手工测试与自动测试","exp":"自动测试执行快、可重复，但并不能完全取代手工测试，也不是“效果肯定比手工好”；自动测试需要人工设计脚本、维护用例。B 错误。故选 B。","type":"mcq","opts":[["A","手工测试是一个主动寻找软件缺陷的过程，而自动测试是需人工干预的被动测试过程"],["B","自动测试执行速度比较快，它的效果肯定要比手工测试的好"],["C","目前，自动测试不能取代手工测试"],["D","手工测试和自动测试相结合可以在一定程度上提高测试效率"]],"ans":"B"},{"id":"c15-m110","q":"下列关于软件测试与调试的说法中，错误的是（　　）。","point":"软件测试与调试","exp":"测试是发现缺陷的过程，调试是定位并解决缺陷的过程，二者目的、方法不同，不能等同；测试工作一般早于调试。A 错误。故选 A。","type":"mcq","opts":[["A","某种程度上调试等同于测试"],["B","一般来说，软件测试工作的开始要早于软件调试工作"],["C","测试的主要工作是找到缺陷，调试的主要工作是解决缺陷"],["D","一般来说，软件测试找到的大多是错误的外部表现，而调试能够找到错误的内部原因"]],"ans":"A"},{"id":"c15-m111","q":"以下对自动化测试级别的描述，有误的是（　　）。","point":"自动化测试级别","exp":"按教材分级：1 级录制和回放；2 级录制、编辑和回放；3 级数据驱动；4 级动作词（关键字）驱动。C 把动作词测试说成第 3 级有误。故选 C。","type":"mcq","opts":[["A","1 级是录制和回放"],["B","2 级是录制、编辑和回放"],["C","3 级是使用动作词的测试自动化"],["D","4 级是数据驱动的测试"]],"ans":"C"},{"id":"c15-m112","q":"下列属于测试管理工具的是（　　）。","point":"测试管理工具","exp":"TestDirector（测试管理/测试用例管理）属于测试管理工具；WinRunner、QuickTest Pro 是功能测试工具，LoadRunner 是性能（负载）测试工具。故选 A。","type":"mcq","opts":[["A","TestDirector"],["B","WinRunner"],["C","LoadRunner"],["D","QuickTest Pro"]],"ans":"A"},{"id":"c15-m113","q":"测试计划包括的信息中，错误的是（　　）。","point":"测试计划的内容","exp":"测试计划包括测试目标与范围、测试策略、测试方法、进度表、测试资源、测试工具、准入准出标准等；缺陷报告属于测试执行后的产物，不在测试计划中。故选 B。","type":"mcq","opts":[["A","测试工具"],["B","缺陷报告"],["C","测试资源"],["D","测试进度表"]],"ans":"B"},{"id":"c15-m114","q":"一份软件缺陷报告包含的内容中，错误的是（　　）。","point":"缺陷报告的要素","exp":"缺陷报告应包含待测软件版本、优先级与严重性、详细可复现的测试步骤、实际与预期结果等；“简略测试步骤”会使缺陷无法复现，错误。故选 C。","type":"mcq","opts":[["A","待测软件版本"],["B","优先级与严重性"],["C","简略测试步骤"],["D","缺陷造成的后果"]],"ans":"C"},{"id":"c15-x1","q":"下列不属于测试文档的是（　　）。","point":"测试文档","exp":"测试文档包括测试计划、测试规范、测试用例、测试报告、缺陷报告等；需求规格说明书是需求阶段的工作产品，不属于测试文档。故选 D。","type":"mcq","opts":[["A","测试计划"],["B","测试用例"],["C","测试报告"],["D","需求规格说明书"]],"ans":"D"},{"id":"c15-x2","q":"自动化测试级别不包括（　　）。","point":"自动化测试级别","exp":"自动化测试级别包括录制和回放、录制编辑回放、动作词测试自动化、数据驱动等，“人工智能驱动”不在传统分级中。故选 D。","type":"mcq","opts":[["A","录制和回放"],["B","录制、编辑和回放"],["C","动作词测试自动化"],["D","人工智能驱动"]],"ans":"D"},{"id":"c15-x3","q":"测试与调试的主要区别是（　　）。","point":"测试与调试的区别","exp":"测试的主要工作是发现缺陷，调试的主要工作是定位并解决缺陷。故选 A。","type":"mcq","opts":[["A","测试找缺陷，调试解决缺陷"],["B","两者完全相同"],["C","调试只找缺陷"],["D","测试只修改代码"]],"ans":"A"},{"id":"c15-ms1","q":"测试文档通常包括（　　）。","point":"测试文档的组成","exp":"测试文档包括测试计划、测试规范、测试案例、测试报告及软件缺陷报告；需求规格说明书属于需求阶段工作产品。","type":"multi","opts":[["A","测试计划"],["B","测试规范"],["C","测试案例（测试用例）"],["D","测试报告与软件缺陷报告"]],"ans":"ABCD"},{"id":"c15-ms2","q":"关于自动化测试级别，下列说法正确的有（　　）。","point":"自动化测试的级别","exp":"教材分级：1 级录制和回放，2 级录制、编辑和回放，3 级数据驱动，4 级动作词（关键字）驱动。自动化测试不能完全取代手工测试，D 错。","type":"multi","opts":[["A","1 级为录制和回放"],["B","2 级为录制、编辑和回放"],["C","3 级为数据驱动"],["D","自动化测试可以完全取代手工测试"]],"ans":"ABC"},{"id":"c15-s1","q":"集成测试及其后的测试阶段一般采用黑盒方法，策略分为哪些？","point":"集成测试及其后测试阶段的黑盒测试策略","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：用错误推测；若程序功能说明中含有输入条件的组合。","type":"short","a":"（1）用边界值分析法或等价类划分法提出基本的测试用例；（2）用错误推测（猜测）法补充新的测试用例；（3）若程序功能说明中含有输入条件的组合，应一开始就采用因果图法，再按上述两步进行。\n（若问集成组装次序策略，则为：自顶向下、自底向上、三明治、大爆炸、核心系统先行等。）"},{"id":"c15-s2","q":"测试文档包括哪些？","point":"测试文档的组成","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。","type":"short","a":"测试文档包括：测试计划、测试规范、测试案例（测试用例）、测试报告及软件缺陷报告。\n展开：测试计划（目标、范围、策略、进度、资源、风险）；测试规范与用例（编号、前置条件、输入、步骤、预期结果）；测试报告（通过率、缺陷统计、遗留问题、结论）；缺陷报告（现象、步骤、严重性/优先级、状态）。"},{"id":"c15-s3","q":"简述 3 种调试的实现方法。","point":"三种调试方法（蛮力法/回溯法/原因排除法）","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：蛮力法；回溯法；原因排除法。","type":"short","a":"（1）蛮力法：不深入分析，直接打印内存内容、插入大量输出语句或用调试器单步跟踪，靠海量信息缩小范围；（2）回溯法：从发现错误现象的地方开始，沿程序控制流反向追溯，逐步排查直至找到错误源头；（3）原因排除法：通过归纳（收集线索、提出假设并验证）、演绎（列出可能原因逐一排除）或二分（在关键位置设置探测点，不断对半缩小范围）来定位错误。"},{"id":"c15-e1","q":"试述软件企业里测试管理的原则。","point":"软件企业测试管理的原则","exp":"答题思路：先总述要点，再分条展开，必要时补充一句说明或举例。按要点分条作答，条理清晰、关键词到位即可得分。记忆提纲：雇用最适合测试工作的员工；与每个小组成员定期一对一谈话；假定员工都能胜任各自的测试工作；以员工能接受的方式对待他们；重视结果而不是时间；承认自己的错误。","type":"essay","a":"（1）雇用最适合测试工作的员工（选合适的人做合适的事）；（2）与每个小组成员定期一对一谈话，保持沟通；（3）假定员工都能胜任各自的测试工作，给以信任；（4）以员工能接受的方式对待他们，尊重成员；（5）重视结果而不是时间（看产出与质量，不机械考勤）；（6）承认自己的错误，坦诚担当。\n补充（组织层面的测试管理原则）：独立性原则、尽早介入原则、以需求和风险为依据、全过程可追溯、规范化与文档化、度量和持续改进、团队协作、自动化与工具适度。"}],"pptSlides":47,"pptPoints":["测试管理贯穿测试生命周期：测试规划、设计、实施、配置管理、资源管理、测试管理。","测试过程阶段：代码会审、单元测试、集成测试、验收测试；不同阶段测试人员与开发人员分工不同。","项目组织结构：工作队式、部门控制式、项目型、矩阵型、直线职能型，适应不同项目规模。","测试计划内容：概要、目标与发布标准、测试领域、测试方法、进度表、测试资源、配置范围、测试工具。","测试文档：测试计划、测试规范、测试案例、测试报告、软件缺陷报告；缺陷报告含版本、优先级/严重性、详细步骤、后果、预期结果。","调试方法：蛮力法、回溯、原因排除法；自动化测试需满足条件并按阶段发挥优势。"]},{"no":16,"ext":true,"title":"延伸专题：HTML × 网站 × 软件质量保证","points":["A01｜HTML 文档基本结构与质量评审要点：标准 HTML5 文档以 <!DOCTYPE html> 声明开头，根元素为 <html lang=\"zh-CN\">，内含 <head> 与 <body>。<head> 存放元信息：<meta charset=\"UTF-8\">（字符编码）、<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">（移动端视口）、<title>（页面标题）、<link>、<style>、<script> 等；<body> 存放页面可见内容（标题、段落、链接、图片、表格、表单等）。评审要点：DOCTYPE 声明完整、编码声明位于 head 内靠前位置、title 唯一且有意义、lang 属性正确、head/body 不混用。","A02｜HTML 语义化与可维护性：语义化是指用含义明确的标签表达内容结构，如 <header>、<nav>、<main>、<article>、<section>、<aside>、<footer>、<h1>~<h6>、<figure>、<table> 等，而不是全部使用 <div>/<span> 加类名。意义：①提高代码可读性与可维护性，便于团队协作和评审；②提升可访问性，屏幕阅读器和键盘用户能更好理解页面；③有利于搜索引擎优化（SEO）；④样式与脚本的选择器更稳定。对应 McCall / ISO 9126 的“可维护性、可使用性”。","A03｜HTML 表单与测试用例设计（等价类/边界值的应用）：常用元素：<form action method>、<input type=...>、<select>、<textarea>、<button>；<label for> 与控件的 id 关联；HTML5 约束属性：required、pattern、min/max、maxlength、type=email/number 等。测试点：有效/无效等价类（必填、类型、范围、格式）、边界值（maxlength、min/max）、提交后的数据处理与提示、重复提交（幂等）、客户端与服务器端双重校验、CSRF Token。与第 10 章“等价类划分”“边界值分析”直接对应。","A04｜HTML 链接与资源引用测试：<a href> 超链接、<img src>、<link href>、<script src> 等路径都必须可访问。链接测试检查：死链（404）、循环链接、孤立页面、锚点跳转、外部链接有效性、相对路径与绝对路径。常用工具：W3C Link Checker、LinkChecker、Selenium 爬虫脚本。对应第 14 章网站测试中的“链接测试”。","A05｜HTML 静态校验属于静态测试：W3C Markup Validation Service、HTMLHint、HTML Tidy 等工具不运行页面，只解析 HTML 源码，可以发现：标签未闭合或错误嵌套、重复 id、缺少 alt、非法属性、DOCTYPE 缺失、编码声明问题等。这类检查属于静态测试/静态分析，可在代码评审和持续集成（CI）中自动执行，对应第 9 章静态测试、第 6 章软件评审、第 15 章自动化测试。","A06｜无障碍（可访问性）质量：可访问性关注残障用户能否使用网站：图片 alt、表单 label、<html lang>、键盘可操作与焦点顺序、颜色对比度、视频字幕、ARIA 属性等。对应 WCAG 2.x 的 POUR 原则：可感知（Perceivable）、可操作（Operable）、可理解（Understandable）、健壮（Robust）。在质量模型中归属“易用性/可使用性”，是网站质量保证中容易忽视的评审项。","A07｜浏览器兼容性与渐进增强：不同浏览器内核（Chromium、Gecko、WebKit）、版本、操作系统、分辨率、移动设备会导致页面显示和脚本行为差异。测试要点：DOCTYPE 触发的标准模式、CSS 前缀与回退、响应式断点、功能检测与渐进增强。特别提醒：B/S 架构网站客户端无需安装软件，但同样必须做兼容性测试（见第 14 章兼容性测试题）。","A08｜结构、表现、行为分离与高质量编程：HTML 负责结构、CSS 负责表现、JavaScript 负责行为；避免行内样式与内联事件，统一类名/ID 命名与缩进，写好注释。对应第 8 章“高质量编程/统一编程风格”：提高可读性与可维护性，降低协作成本，减少低级缺陷，便于静态检查与自动化工具接入。Web 前端代码同样需要编码规范与代码审查。","A09｜Web 安全与 HTML：XSS、CSRF、SQL 注入：XSS（跨站脚本）：未对用户输入做输出编码，导致 <script> 在页面中执行，分为反射型、存储型、DOM 型；防御：输入校验、输出编码、HttpOnly Cookie、内容安全策略 CSP。CSRF（跨站请求伪造）：诱导已登录用户在第三方站点发起请求；防御：Token、SameSite Cookie、Referer 校验。SQL 注入：表单参数直接拼接 SQL；防御：参数化查询、最小权限。教材观点：Web 软件直接暴露在公网，必须进行安全性测试。","A10｜HTTP 基础与网站性能测试：常见请求方法 GET/POST；状态码：1xx 信息、2xx 成功（200）、3xx 重定向（301/302/304）、4xx 客户端错误（400/401/403/404）、5xx 服务端错误（500/502/503）。性能指标：响应时间、并发用户数、吞吐量（TPS/QPS）、错误率、CPU/内存/带宽占用。性能测试包括负载测试、压力（强度）测试、容量测试，对应第 14 章时间性能与空间性能。","A11｜Cookie、Session 与登录态测试：Cookie 存储在客户端，可设置 HttpOnly、Secure、SameSite、Domain、Path、Max-Age；Session 存储在服务端，通过 Session ID 关联用户。测试点：登录/注销后会话是否正确创建与销毁、过期时间、多标签与多设备登录、越权访问、Cookie 篡改、敏感信息是否写入 Cookie。属于网站测试中 Cookie/Session 测试与安全性测试的交叉内容。","A12｜前端性能与资源优化：优化手段：图片压缩与懒加载、CSS/JS 压缩合并、浏览器缓存与 CDN、减少重定向、异步加载、减少 DOM 嵌套。常用度量：Lighthouse 报告中的 FCP（首次内容绘制）、LCP（最大内容绘制）、CLS（累积布局偏移）、TBT（总阻塞时间）。属于性能测试与可用性测试的交叉内容，可用于回答“如何提高 Web 软件效率”。","A13｜响应式设计与多端测试：通过 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">、媒体查询、流式布局与断点实现一套页面适配多端。测试点：不同屏幕尺寸下的布局与可点击区域、横竖屏切换、移动端字体与图片清晰度、触控与手势操作。对应兼容性测试与易用性测试。","A14｜教材“网站测试”八个方面与 HTML 的对应：教材 p345 把网站测试分为八个方面：文字测试、链接测试、图形测试、表单测试、动态内容测试、数据库测试、服务器性能测试和加载测试、安全性测试。其中文字、链接、图形、表单直接对应 HTML 文档元素与属性（文本、href/src、img、form/input/label）；动态内容依赖 JavaScript 与后端接口；数据库、性能、安全则跨越前后端。回答网站测试简答题时先列八项，再各展开一句。","A15｜网站测试工具链与自动化：静态校验：W3C Validator、HTMLHint；UI 功能自动化：Selenium、Playwright、Cypress；性能与加载：Lighthouse、WebPageTest、JMeter、LoadRunner；安全：OWASP ZAP、Burp Suite、AppScan；兼容性：BrowserStack；缺陷管理：JIRA、禅道。对应第 14 章系统测试工具分类、第 15 章自动化测试与测试管理。","A16｜HTML 相关质量特性映射（ISO 9126 / McCall）：功能性：表单、链接、业务功能是否实现；可靠性：死链率、异常处理、服务可用性；易用性：语义化、alt、label、键盘可达性、响应式布局；效率：页面加载时间、资源占用、并发吞吐；可维护性：结构/表现/行为分离、命名规范、语义化、注释；可移植性：跨浏览器、跨操作系统、跨设备适配。答题时把 HTML 举措落到具体质量特性上。","A17｜常见 HTML/前端缺陷与缺陷管理：典型缺陷：标签未闭合、id 重复、label 未关联、img 缺 alt、死链、表单缺少校验或提示、XSS 漏洞、移动端布局错乱、浏览器兼容问题。缺陷报告应单一准确、可以再现、完整统一、短小简练、特定条件、补充完善、不做评价；严重性（影响程度）与优先级（紧迫程度）不一定一一对应。对应第 12 章软件缺陷管理。","A18｜配置管理与前端资产：HTML、CSS、JavaScript 源码、模板、静态资源、构建配置与构建产物都应作为配置项纳入版本控制和基线管理；变更需走变更控制（CCB 审批），发布版本可追溯。前端依赖的第三方库还要关注版本兼容与安全漏洞。对应第 3 章软件配置管理（SCM、基线、三阶段五角色）。"],"questions":[{"id":"e-s01","q":"在 HTML 文档中，位于文档最前面、用于声明文档类型的语句是（　　）。","point":"HTML 文档结构（DOCTYPE 声明）","exp":"<!DOCTYPE html> 是 HTML5 的文档类型声明，必须位于文档第一行，用来告诉浏览器按标准模式解析页面；<html> 是根元素，<head> 存放元信息。","type":"mcq","opts":[["A","<!DOCTYPE html>"],["B","<html>"],["C","<head>"],["D","<meta charset=\"UTF-8\">"]],"ans":"A"},{"id":"e-s02","q":"下列 HTML 标签中，用于声明页面字符编码的是（　　）。","point":"HTML meta 标签与字符编码","exp":"<meta charset=\"UTF-8\"> 声明文档字符编码，应写在 <head> 内靠前位置，避免中文乱码；<title> 定义页面标题。","type":"mcq","opts":[["A","<title>"],["B","<meta charset=\"UTF-8\">"],["C","<link rel=\"stylesheet\" href=\"style.css\">"],["D","<base href=\"/\">"]],"ans":"B"},{"id":"e-s03","q":"在 HTML 表单中，用于把 <label> 与对应的 <input> 关联起来的属性组合是（　　）。","point":"HTML 表单：label 与控件关联","exp":"<label for=\"uid\"> 用户名 <\/label> 与 <input id=\"uid\"> 通过 for 与 id 关联，点击标签文字即可聚焦输入框，也是可访问性的基本要求。","type":"mcq","opts":[["A","<label> 的 for 与 <input> 的 id"],["B","<label> 的 name 与 <input> 的 value"],["C","<form> 的 action 与 method"],["D","<input> 的 placeholder 与 required"]],"ans":"A"},{"id":"e-s04","q":"对 HTML 页面进行“不运行页面、只检查标签是否闭合、id 是否重复、是否缺少 alt”的检查，属于（　　）。","point":"静态测试在 HTML 校验中的应用","exp":"不执行被测程序、只分析源文档或代码的测试属于静态测试（静态分析），HTML 验证器、HTMLHint 即此类工具。","type":"mcq","opts":[["A","静态测试"],["B","动态测试"],["C","性能测试"],["D","验收测试"]],"ans":"A"},{"id":"e-s05","q":"在网站测试中，检查页面中超链接目标是否存在、是否返回 404 的测试属于（　　）。","point":"网站测试·链接测试","exp":"链接测试验证页面超链接及图片、脚本等资源引用路径是否有效，是否存在死链、孤立页面或循环链接，是网站测试八个方面之一。","type":"mcq","opts":[["A","链接测试"],["B","表单测试"],["C","图形测试"],["D","Cookie 测试"]],"ans":"A"},{"id":"e-s06","q":"用户在网站评论框输入 <script>alert(1)<\/script> 后，其他用户打开页面时浏览器执行了该脚本并弹窗。该缺陷最可能属于（　　）。","point":"网站安全性测试·XSS","exp":"未对用户输入做输出编码，导致脚本在其他用户浏览器中执行，属于 XSS；防御手段包括输入校验、输出编码、HttpOnly Cookie、CSP。","type":"mcq","opts":[["A","SQL 注入"],["B","跨站脚本攻击（XSS）"],["C","拒绝服务攻击"],["D","死锁"]],"ans":"B"},{"id":"e-s07","q":"在 HTML 中，用于表示页面主标题、对文档大纲层级最高且每个页面通常只使用一次的标签是（　　）。","point":"HTML 语义化标签（标题层级）","exp":"<h1>~<h6> 表示六级标题，<h1> 层级最高，通常一个页面只用一个 <h1> 表示主主题；<div>、<span> 无语义。","type":"mcq","opts":[["A","<h1>"],["B","<p>"],["C","<div>"],["D","<span>"]],"ans":"A"},{"id":"e-s08","q":"使用 Lighthouse 测量网页的首次内容绘制（FCP）、最大内容绘制（LCP）等指标，属于（　　）。","point":"前端性能测试（Lighthouse 指标）","exp":"FCP、LCP、CLS、TBT 等是页面加载与渲染的性能指标，测量这些指标属于 Web 性能测试范畴，对应第 14 章性能测试。","type":"mcq","opts":[["A","性能测试"],["B","功能测试"],["C","安装测试"],["D","配置测试"]],"ans":"A"},{"id":"e-s09","q":"在 B/S 架构的网站系统中，客户端通常只需要（　　）即可访问系统。","point":"B/S 架构网站的特点","exp":"B/S（Browser/Server）架构以浏览器为统一的客户端，无需安装专用客户端；但兼容性测试仍不可省略（不同浏览器、分辨率、操作系统）。","type":"mcq","opts":[["A","安装专用客户端程序"],["B","浏览器"],["C","专用驱动程序"],["D","数据库管理系统"]],"ans":"B"},{"id":"e-s10","q":"下列 HTML 标签中，用于定义页面元信息（如字符编码、视口设置）的容器是（　　）。","point":"HTML 文档结构（head 容器）","exp":"<head> 存放 meta、title、link、style 等元信息，不直接显示在页面中；<body> 存放可见内容，<main>、<footer> 属于语义化可见内容标签。","type":"mcq","opts":[["A","<head>"],["B","<body>"],["C","<main>"],["D","<footer>"]],"ans":"A"},{"id":"e-m01","q":"下列属于 HTML 表单测试内容的有（　　）。","point":"HTML 表单测试","exp":"表单测试覆盖输入校验（必填、格式、长度、范围）、提交处理与提示、幂等/防重复提交，以及安全（注入、CSRF）与易用性等。","type":"multi","opts":[["A","必填项与输入格式校验"],["B","输入长度与取值范围校验"],["C","提交后业务处理与提示信息是否正确"],["D","重复提交是否被有效拦截"]],"ans":"ABCD"},{"id":"e-m02","q":"下列属于网站安全性测试关注点的有（　　）。","point":"网站安全性测试","exp":"网站安全性测试关注注入（SQL 注入、命令注入）、XSS、CSRF、越权访问、会话劫持、敏感信息泄露、文件上传漏洞等。","type":"multi","opts":[["A","SQL 注入"],["B","跨站脚本（XSS）"],["C","越权访问"],["D","跨站请求伪造（CSRF）"]],"ans":"ABCD"},{"id":"e-m03","q":"下列属于网站兼容性测试内容的有（　　）。","point":"网站兼容性测试","exp":"B/S 网站需在不同浏览器及版本、分辨率与设备、操作系统、网络条件下验证显示与功能一致性；兼容性测试不可因“客户端无需安装”而省略。","type":"multi","opts":[["A","不同浏览器及版本"],["B","不同分辨率与移动设备"],["C","不同操作系统"],["D","不同网络环境"]],"ans":"ABCD"},{"id":"e-m04","q":"使用 HTMLHint、W3C 验证器等前端静态检查工具，可以发现的问题有（　　）。","point":"前端静态检查能发现的问题","exp":"静态检查只解析源码、不运行系统，可发现标签闭合/嵌套、重复 id、缺少 alt、非法属性等；服务器 CPU 使用率属于运行时性能监控。","type":"multi","opts":[["A","标签未闭合或嵌套错误"],["B","页面元素 id 重复"],["C","<img> 缺少 alt 属性"],["D","服务器 CPU 使用率过高"]],"ans":"ABC"},{"id":"e-m05","q":"对 HTML 页面进行质量评审时，应关注的内容有（　　）。","point":"HTML 页面质量评审检查项","exp":"HTML 页面评审关注结构（语义化、标题层级）、可访问性（label、alt、键盘可达）、链接与资源有效性、命名规范与结构/样式/脚本分离等。","type":"multi","opts":[["A","语义化标签使用是否合理"],["B","表单控件是否有 label 关联"],["C","图片是否有 alt 文本"],["D","是否存在死链"]],"ans":"ABCD"},{"id":"e-j01","q":"HTML 文档中的 <meta charset=\"UTF-8\"> 应写在 <head> 元素内。","point":"HTML meta 字符编码声明的位置","exp":"<meta charset=\"UTF-8\"> 属于元信息，应位于 <head> 内靠前的位置，浏览器据此按 UTF-8 解析页面，避免中文乱码。","type":"judge","ans":true,"fix":""},{"id":"e-j02","q":"使用语义化标签（如 <header>、<nav>、<main>）只影响页面外观，不影响可访问性与可维护性。","point":"HTML 语义化的意义","exp":"语义化标签用于表达内容结构与含义：有利于屏幕阅读器等辅助技术理解页面，提升可访问性；也让代码更易读、易维护、利于 SEO，并不只是“外观”问题。","type":"judge","ans":false,"fix":"语义化标签不仅表达页面结构，还能提升可访问性、可维护性与可读性。"},{"id":"e-j03","q":"表单的客户端校验（如 required、pattern）可以替代服务器端校验。","point":"表单客户端校验与服务器端校验","exp":"客户端校验可被用户禁用或绕过（抓包直接提交），服务器端必须再次校验所有输入，做到“前端校验提升体验、后端校验保证安全”。","type":"judge","ans":false,"fix":"客户端校验只能提升用户体验，不能替代服务器端校验。"},{"id":"e-j04","q":"B/S 架构的网站系统客户端不需要安装软件，因此不需要进行兼容性测试。","point":"B/S 架构网站同样需要兼容性测试","exp":"不同浏览器内核与版本、操作系统、分辨率、移动设备都会导致页面显示和脚本行为差异，B/S 网站兼容性测试不可省略（对应第 14 章兼容性测试）。","type":"judge","ans":false,"fix":"B/S 架构的网站系统同样需要进行兼容性测试。"},{"id":"e-j05","q":"使用 W3C HTML 验证器检查页面标签是否合规，属于不运行程序的静态测试。","point":"HTML 校验属于静态测试","exp":"W3C 验证器、HTMLHint 等工具只解析 HTML 源码，不执行页面，属于静态测试/静态分析，可在评审与持续集成中自动开展。","type":"judge","ans":true,"fix":""},{"id":"e-j06","q":"页面中的 <img> 标签只要图片能正常显示，alt 属性可有可无。","point":"img 的 alt 属性（可访问性/健壮性）","exp":"alt 是可访问性与容错的基本要求：屏幕阅读器依赖 alt 描述图片内容，图片路径失效时浏览器显示替代文字，属于 HTML 质量评审的检查项。","type":"judge","ans":false,"fix":"图片应提供有意义的 alt 属性，用于无障碍朗读及图片加载失败时的替代提示。"},{"id":"e-j07","q":"链接测试只检查页面之间的超链接，不需要检查图片、脚本、样式表等资源的引用路径。","point":"链接测试的范围","exp":"链接测试要检查 <a href>、<img src>、<script src>、<link href> 等所有引用路径，发现死链、404、资源缺失等问题。","type":"judge","ans":false,"fix":"链接测试除超链接外，还要检查图片、脚本、样式表等资源的引用路径是否有效。"},{"id":"e-j08","q":"网站的表单测试应同时覆盖有效输入和无效输入。","point":"表单测试应覆盖有效与无效输入","exp":"有效输入验证功能是否正确实现，无效输入验证异常处理与提示是否完善；这正是等价类划分中有效等价类与无效等价类思想的体现。","type":"judge","ans":true,"fix":""},{"id":"e-q01","q":"简述 HTML 文档的基本结构，并说明 <head> 与 <body> 的作用。","point":"HTML 文档基本结构","exp":"按“声明—根元素—head—body”的顺序作答，每一部分各举 2～3 个标签即可。","type":"short","a":"（1）文档类型声明：<!DOCTYPE html> 位于文档最前面，声明使用 HTML5 标准；（2）根元素 <html lang=\"zh-CN\">，内部包含 <head> 和 <body> 两部分；（3）<head>：存放元信息，如 <meta charset=\"UTF-8\">（字符编码）、<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">（移动端视口）、<title>（页面标题）、<link>（样式表）、<style>、<script> 等，不直接显示在页面中；（4）<body>：存放页面可见内容，如标题 <h1>~<h6>、段落 <p>、链接 <a>、图片 <img>、列表、表格、表单 <form> 等。"},{"id":"e-q02","q":"什么是 HTML 语义化？请结合软件质量特性说明其意义。","point":"HTML 语义化及其对质量特性的影响","exp":"先下定义，再从可维护性、可访问性/易用性、SEO、工程协作四个角度展开。","type":"short","a":"HTML 语义化是指使用含义明确的标签（如 <header>、<nav>、<main>、<article>、<section>、<aside>、<footer>、<h1>~<h6>、<table>、<form> 等）来描述页面内容的结构与含义，而不是全部用 <div>、<span> 加类名。意义：（1）提高可读性与可维护性——结构清晰，便于团队协作、代码评审和后期修改；（2）提升可访问性——屏幕阅读器、键盘用户能更好地理解页面结构；（3）有利于搜索引擎优化（SEO）；（4）有利于样式与脚本的稳定挂载。对应质量模型中的可维护性与可使用性（易用性）。"},{"id":"e-q03","q":"简述表单测试的主要测试点。","point":"表单测试的主要测试点","exp":"把表单测试与第 10 章等价类划分、边界值分析联系起来：有效输入、无效输入、边界值三类数据都要覆盖。","type":"short","a":"（1）页面显示：表单控件类型、默认值、提示文字、label 关联是否正确；（2）输入校验：必填项、数据类型、长度、取值范围、格式（邮箱、电话、日期）、边界值；（3）无效与异常输入：空值、非法字符、超长输入、脚本注入字符的处理与提示；（4）提交处理：提交后数据是否正确写入数据库、是否有成功/失败提示、重复提交是否被拦截；（5）安全性：SQL 注入、XSS、CSRF Token、敏感信息加密传输；（6）易用性：Tab 键顺序、错误定位、重置与撤销；（7）兼容性：不同浏览器与移动端输入法下的表现。"},{"id":"e-q04","q":"简述 HTML 页面质量评审（前端静态检查）的主要检查项。","point":"HTML 页面质量评审（前端静态检查）检查项","exp":"可对应第 6 章评审检查表与第 9 章静态测试：把检查项整理成“缺陷检查表”，用 W3C Validator、HTMLHint 等工具自动执行。","type":"short","a":"（1）文档结构：DOCTYPE、<html lang>、<meta charset>、viewport、title 是否齐全；（2）标签规范：标签是否正确闭合、嵌套是否合法、是否滥用行内样式；（3）语义化：标题层级是否合理、是否使用语义标签；（4）可访问性：img 是否有 alt、表单控件是否有 label 关联、键盘是否可操作；（5）链接与资源：href/src 路径是否有效、有无死链；（6）命名与格式：id 是否唯一、类名命名是否规范、缩进与注释是否统一；（7）结构与样式脚本分离：CSS/JS 是否外置；（8）安全性：是否存在未经编码的输出、内联事件等风险。"},{"id":"e-q05","q":"简述网站安全性测试的主要内容，并列举 HTML/前端层面常见的安全风险。","point":"网站安全性测试与前端安全风险","exp":"回答时按“认证—授权—注入—加密—会话—审计”的框架展开，再落到 HTML 表单、注释、隐藏域、第三方脚本等具体位置。","type":"short","a":"主要内容：（1）身份认证与口令安全；（2）权限与越权访问控制；（3）SQL 注入、XSS、CSRF 等注入与脚本攻击防护；（4）敏感数据加密传输（HTTPS）与存储；（5）会话与 Cookie 安全（HttpOnly、Secure、SameSite、超时）；（6）错误信息与日志审计；（7）拒绝服务、文件上传漏洞等。前端/HTML 层面常见风险：表单输入未做输出编码导致 XSS；表单缺少 CSRF Token；敏感信息写在 HTML 注释或隐藏域中；引用不安全的第三方脚本；内联事件处理器被注入。对应教材观点：Web 软件直接暴露在公网，必须进行安全性测试。"},{"id":"e-q06","q":"结合软件质量模型（如 ISO 9126 / McCall），说明 HTML 对软件质量特性的影响。","point":"HTML 与软件质量特性的映射（ISO 9126 / McCall）","exp":"答题技巧：每个质量特性配一个 HTML 举措，落在“功能性、可靠性、易用性、效率、可维护性、可移植性”六个关键词上。","type":"short","a":"（1）功能性：表单、链接、多媒体等 HTML 元素是否正确实现业务功能；（2）可靠性：链接是否有效、异常输入是否有提示、页面能否稳定加载；（3）易用性（可使用性）：语义化结构、alt、label、键盘可达性、响应式布局影响用户使用成本；（4）效率：HTML 结构是否简洁、资源引用是否合理，影响页面加载与渲染性能；（5）可维护性：语义化、结构/表现/行为分离、命名规范、注释使代码易读易改；（6）可移植性：标准 HTML 与响应式设计有助于跨浏览器、跨平台运行。"},{"id":"e-q07","q":"简述 B/S 架构网站与 C/S 架构软件在测试上的异同。","point":"B/S 架构网站与 C/S 架构软件测试的异同","exp":"先答相同点，再从客户端形态、安装测试、兼容性、性能、安全性五个维度对比；最后强调 B/S 不能省略兼容性测试。","type":"short","a":"相同点：都需要进行功能、性能、安全、兼容性、易用性等测试，都遵循单元测试、集成测试、系统测试、验收测试与回归测试的流程。不同点：（1）客户端形态：C/S 需安装客户端程序，B/S 客户端只需浏览器；（2）安装测试：C/S 重点测试安装、升级、卸载，B/S 重点测试服务端部署与浏览器访问；（3）兼容性测试：C/S 关注操作系统与硬件兼容，B/S 重点关注不同浏览器版本、分辨率、移动设备；（4）性能测试：B/S 关注 Web 服务器并发、响应时间、网络带宽；（5）安全性：B/S 直接暴露在网络上，更强调 XSS、SQL 注入、CSRF、会话安全。注意：B/S 网站同样需要兼容性测试。"},{"id":"e-q08","q":"简述软件质量保证（SQA）与软件测试的关系，并说明 HTML 校验在其中的定位。","point":"SQA 与软件测试、HTML 静态校验的关系","exp":"抓住“SQA 重预防、测试重发现，二者互补”的主线，再把 HTML 校验定位为静态测试和评审自动化手段。","type":"short","a":"SQA 是有计划、系统化的质量保证活动，目的是使软件过程对管理人员可见，包括制定质量计划、评审、审计、度量和缺陷跟踪等，核心是“预防”；软件测试是发现缺陷、验证需求、评估质量的具体技术手段，是 SQA 的重要组成部分。HTML 校验（W3C Validator、HTMLHint 等）不运行程序即可检查页面结构与规范，属于静态测试/静态分析，可在代码评审和持续集成中自动执行，是前端质量保证的低成本预防手段，与黑盒功能测试、性能测试、安全测试互为补充。"}],"pptSlides":0,"pptPoints":[]}]};
+
+  var TYPE_LABEL = { mcq:'单选题', multi:'多选题', judge:'判断题', term:'名词解释', short:'简答题', essay:'论述题' };
+  var TYPE_ORDER = ['mcq','multi','judge','term','short','essay'];
+
+  var QUESTIONS = [];
+  DATA.chapters.forEach(function(ch){
+    ch.questions.forEach(function(q){
+      q.ch = ch;
+      QUESTIONS.push(q);
+    });
+  });
+  var TOTAL = QUESTIONS.length;
+  var BY_ID = {};
+  QUESTIONS.forEach(function(q){ BY_ID[q.id] = q; });
+  function isObj(q){ return q.type === 'mcq' || q.type === 'multi' || q.type === 'judge'; }
+
+  var STORE_KEY = 'sqm-04955-bank-v2';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch(e){ saved = {}; }
+
+  var store = {
+    res: saved.res || {},
+    rev: saved.rev || {},
+    draft: saved.draft || {},
+    fav: saved.fav || [],
+    mode: saved.mode || 'seq',
+    ch: saved.ch || 'all',
+    type: saved.type || 'all',
+    view: saved.view || 'practice',
+    order: saved.order || null,
+    pos: saved.pos || 0
+  };
+  var knowCollapsed = false;
+
+  function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e){} }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function basePool(){
+    return QUESTIONS.filter(function(q){
+      return (store.ch === 'all' || q.ch.no === parseInt(store.ch,10)) &&
+             (store.type === 'all' || q.type === store.type);
+    });
+  }
+
+  function buildOrder(){
+    var pool = basePool();
+    if(store.mode === 'wrong') pool = pool.filter(function(q){ return store.res[q.id] && store.res[q.id].r === 'w'; });
+    if(store.mode === 'fav') pool = pool.filter(function(q){ return store.fav.indexOf(q.id) >= 0; });
+    if(store.mode === 'random') pool = shuffle(pool.slice());
+    return pool.map(function(q){ return q.id; });
+  }
+
+  function currentQ(){ return BY_ID[store.order[store.pos]] || null; }
+
+  function stats(){
+    var done=0, correct=0, wrong=0, master=0;
+    Object.keys(store.res).forEach(function(id){
+      if(!BY_ID[id]) return;
+      var r = store.res[id];
+      if(!r || !r.r) return;
+      done++;
+      if(r.r === 'c'){ correct++; if(!isObj(BY_ID[id])) master++; }
+      else wrong++;
+    });
+    return { done:done, correct:correct, wrong:wrong, master:master, rate: done ? Math.round(correct/done*100) : 0 };
+  }
+
+  var card = document.getElementById('card');
+  var sheet = document.getElementById('sheet');
+  var chChips = document.getElementById('chChips');
+  var typeChips = document.getElementById('typeChips');
+  var modeChips = document.getElementById('modeChips');
+  var statDone = document.getElementById('statDone');
+  var statRate = document.getElementById('statRate');
+  var statMaster = document.getElementById('statMaster');
+  var progressBar = document.getElementById('progressBar');
+  var sheetMeta = document.getElementById('sheetMeta');
+  var sideDone = document.getElementById('sideDone');
+  var practiceView = document.getElementById('practiceView');
+  var sidePanel = document.getElementById('sidePanel');
+  var knowView = document.getElementById('knowView');
+  var knowList = document.getElementById('knowList');
+  var knowSearch = document.getElementById('knowSearch');
+  var bookView = document.getElementById('bookView');
+  var bookList = document.getElementById('bookList');
+  var bookNav = document.getElementById('bookNav');
+  var bookSearch = document.getElementById('bookSearch');
+  var courseView = document.getElementById('courseView');
+  var courseList = document.getElementById('courseList');
+  var courseSearch = document.getElementById('courseSearch');
+  var pageTitle = document.getElementById('pageTitle');
+  var pageDesc = document.getElementById('pageDesc');
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmt(s){ return esc(s).replace(/\n/g,'<br>'); }
+  function explBlock(q){
+    if(!q.exp) return '';
+    return '<div class="expl"><b>解析：</b>' + fmt(q.exp) + '</div>';
+  }
+  function chLabel(c){ return c === 'ext' ? '延伸专题' : '第' + c + '章'; }
+
+  function renderKnow(ch){
+    if(!ch) return '';
+    var items = ch.points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+    return '<div class="know' + (knowCollapsed ? ' collapsed' : '') + '">' +
+      '<div class="know-head"><b>第 ' + ch.no + ' 章 知识点 · ' + esc(ch.title) + '</b>' +
+      '<button type="button" class="know-toggle" data-act="toggle-know">' + (knowCollapsed ? '展开' : '收起') + '</button></div>' +
+      '<ul>' + items + '</ul></div>';
+  }
+
+  function renderMcq(q, res){
+    var done = !!res;
+    var opts = q.opts.map(function(o){
+      var cls = 'opt';
+      if(done){
+        if(o[0] === q.ans) cls += ' correct';
+        else if(res.pick === o[0]) cls += ' wrong';
+      }
+      return '<button type="button" class="' + cls + '" data-pick="' + o[0] + '"' + (done ? ' disabled' : '') + '>' +
+        '<span class="letter">' + esc(o[0]) + '</span><span class="opt-body">' + esc(o[1]) + '</span></button>';
+    }).join('');
+    var fb = '';
+    if(done){
+      var right = q.opts.filter(function(o){ return o[0] === q.ans; })[0];
+      var ok = res.r === 'c';
+      fb = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? '回答正确' : '回答错误') + '</b>' +
+        '<div class="ansline">正确答案：<strong>' + esc(q.ans) + '</strong>' + (right ? '（' + esc(right[1]) + '）' : '') + '</div>' + explBlock(q) + '</div>';
+    }
+    return '<div class="opts">' + opts + '</div>' + fb;
+  }
+
+  function renderMulti(q, res){
+    var done = !!res;
+    var chosen = done ? String(res.pick || '') : String(store.draft[q.id] || '');
+    var opts = q.opts.map(function(o){
+      var cls = 'opt';
+      if(done){
+        if(q.ans.indexOf(o[0]) >= 0) cls += ' correct';
+        else if(chosen.indexOf(o[0]) >= 0) cls += ' wrong';
+      } else if(chosen.indexOf(o[0]) >= 0){ cls += ' selected'; }
+      return '<button type="button" class="' + cls + '" data-multi="' + o[0] + '"' + (done ? ' disabled' : '') + '>' +
+        '<span class="letter">' + esc(o[0]) + '</span><span class="opt-body">' + esc(o[1]) + '</span></button>';
+    }).join('');
+    if(done){
+      var right = q.opts.filter(function(o){ return q.ans.indexOf(o[0]) >= 0; }).map(function(o){ return o[0] + '．' + o[1]; }).join('　');
+      var ok = res.r === 'c';
+      var fb = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? '回答正确' : '回答错误') + '</b>' +
+        '<div class="ansline">正确答案：<strong>' + esc(q.ans) + '</strong>（' + esc(right) + '）</div>' + explBlock(q) + '</div>';
+      return '<div class="opts">' + opts + '</div>' + fb;
+    }
+    return '<div class="opts">' + opts + '</div>' +
+      '<div class="multi-foot"><span class="multi-tip">多选题：选出所有正确选项（可多选），再提交。</span>' +
+      '<button type="button" class="btn primary check-btn" data-act="submit-multi">提交答案</button></div>';
+  }
+
+  function renderJudge(q, res){
+    var done = !!res;
+    function btn(val, label, sym){
+      var cls = 'judge-btn';
+      if(done){
+        if(val === q.ans) cls += ' correct';
+        else if(res.pick === val) cls += ' wrong';
+      }
+      return '<button type="button" class="' + cls + '" data-judge="' + val + '"' + (done ? ' disabled' : '') + '>' +
+        '<span class="sym">' + sym + '</span><span>' + label + '</span></button>';
+    }
+    var fb = '';
+    if(done){
+      var ok = res.r === 'c';
+      fb = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? '判断正确' : '判断错误') + '</b>' +
+        '<div class="ansline">正确答案：<strong>' + (q.ans ? '√' : '×') + '</strong>' +
+        (q.fix ? '　改正：' + esc(q.fix) : '') + '</div>' + explBlock(q) + '</div>';
+    }
+    return '<div class="judge-row">' + btn(true, '正确', '√') + btn(false, '错误', '×') + '</div>' + fb;
+  }
+
+  function splitPoints(a){
+    var t = String(a || '').replace(/\s+/g, ' ').trim();
+    var circ = '①②③④⑤⑥⑦⑧⑨⑩';
+    t = t.replace(/[①②③④⑤⑥⑦⑧⑨⑩]/g, function(c){ return '（' + (circ.indexOf(c) + 1) + '）'; });
+    var parts = [];
+    var m = t.split(/[（(](\d+)[)）]/);
+    if(m.length > 1){
+      m.forEach(function(x){ if(x && !/^\d+$/.test(x) && x.replace(/\s/g, '').length > 2) parts.push(x); });
+    }
+    if(parts.length < 2) parts = t.split(/[；;]/).filter(function(x){ return x.replace(/\s/g, '').length >= 4; });
+    if(parts.length < 2) parts = t.split(/。/).filter(function(x){ return x.replace(/\s/g, '').length >= 5; });
+    if(parts.length < 2 && t.length > 35){
+      var byComma = t.split(/[，,]/).filter(function(x){ return x.replace(/\s/g, '').length >= 6; });
+      if(byComma.length >= 2) parts = byComma;
+    }
+    if(!parts.length) parts = [t];
+    var merged = [];
+    parts.forEach(function(p){
+      p = p.replace(/^[\s、，。；;：:]+/, '').replace(/[；;。]\s*$/, '').trim();
+      if(!p) return;
+      if(p.length < 4 && merged.length) merged[merged.length - 1] += '；' + p;
+      else merged.push(p);
+    });
+    if(merged.length > 12){
+      merged = [merged.slice(0, 11).join('；'), merged.slice(11).join('；')];
+    }
+    return merged;
+  }
+
+  function pointsFor(q){
+    if(!q._pts) q._pts = splitPoints(q.a);
+    return q._pts;
+  }
+
+  function normText(s){
+    return String(s).toLowerCase().replace(/[\s，。；：、（）()《》“”"'‘’！？!?.,;:·—\-]/g, '');
+  }
+
+  function bigrams(s){
+    var t = normText(s), out = [];
+    for(var i = 0; i < t.length - 1; i++) out.push(t.slice(i, i + 2));
+    return out;
+  }
+
+  function matchPoint(user, point){
+    var u = normText(user), p = normText(point);
+    if(!u || u.length < 6) return false;
+    if(p.length <= 8 && u.indexOf(p) >= 0) return true;
+    var ub = {};
+    bigrams(u).forEach(function(b){ ub[b] = 1; });
+    var pb = bigrams(p);
+    if(!pb.length) return false;
+    var hit = 0;
+    pb.forEach(function(b){ if(ub[b]) hit++; });
+    var cov = hit / pb.length;
+    var pc = {}, uc = {};
+    p.split('').forEach(function(c){ if(/[\u4e00-\u9fa5A-Za-z0-9]/.test(c)) pc[c] = 1; });
+    u.split('').forEach(function(c){ uc[c] = 1; });
+    var pcN = Object.keys(pc).length, chit = 0;
+    Object.keys(pc).forEach(function(c){ if(uc[c]) chit++; });
+    var ccov = pcN ? chit / pcN : 0;
+    return cov >= 0.28 || ccov >= 0.62;
+  }
+
+  function renderSubjective(q){
+    var pts = pointsFor(q);
+    var res = store.res[q.id];
+    var draft = store.draft[q.id] || '';
+    if(!res){
+      return '<textarea class="short-input" data-ans="' + esc(q.id) + '" placeholder="输入你的答案，系统按答题点自动判分…">' + esc(draft) + '</textarea>' +
+        '<div class="short-meta"><span>按答题点判分，尽量覆盖关键要点</span><span data-count="' + esc(q.id) + '">' + draft.length + ' 字</span></div>' +
+        '<button type="button" class="btn primary check-btn" data-act="submit-ans">提交答案</button>';
+    }
+    var hitCount = res.hit ? res.hit.filter(Boolean).length : 0;
+    var score = pts.length ? Math.round(hitCount / pts.length * 100) : 0;
+    var ok = res.r === 'c';
+    var title = res.override ? '已按答对计入成绩' : ('得分：' + hitCount + ' / ' + pts.length + ' 个答题点');
+    var sub = res.override ? ('自动判分：' + hitCount + ' / ' + pts.length + ' 点') : ('覆盖率 ' + score + '%');
+    return '<div class="scorebar ' + (ok ? 'ok' : 'bad') + '"><b>' + title + '</b><span>' + sub + '</span></div>' +
+      '<div class="point-list">' + pts.map(function(p, i){
+        var hit = res.hit && res.hit[i];
+        return '<div class="point ' + (hit ? 'hit' : 'miss') + '"><span class="mark">' + (hit ? '✓' : '✗') + '</span><span>' + esc(p) + '</span></div>';
+      }).join('') + '</div>' + explBlock(q) +
+      '<p class="judge-tip">按关键词覆盖自动判分，仅供参考。' + (ok ? '' : '<button type="button" data-act="override">判分有误？按答对计</button>') + '</p>';
+  }
+
+  function emptyState(){
+    var title = '暂无题目', desc = '换个章节或题型试试。';
+    if(store.mode === 'wrong'){ title = '还没有错题'; desc = '答错或自评未掌握的题会进入这里。'; }
+    else if(store.mode === 'fav'){ title = '还没有收藏'; desc = '点击题目右上角的星标即可收藏。'; }
+    return '<div class="empty"><div class="empty-icon">·</div><h3>' + title + '</h3><p>' + desc + '</p></div>';
+  }
+
+  function renderChapterOverview(){
+    var totalDone = 0, totalCorrect = 0;
+    DATA.chapters.forEach(function(ch){
+      ch.questions.forEach(function(q){
+        var r = store.res[q.id];
+        if(r && r.r){ totalDone++; if(r.r === 'c') totalCorrect++; }
+      });
+    });
+    var totalRate = totalDone ? Math.round(totalCorrect / totalDone * 100) : 0;
+    var extN = DATA.chapters.filter(function(c){ return c.ext; }).length;
+    var cards = DATA.chapters.map(function(ch){
+      var done = 0, correct = 0;
+      ch.questions.forEach(function(q){
+        var r = store.res[q.id];
+        if(r && r.r){ done++; if(r.r === 'c') correct++; }
+      });
+      var pct = ch.questions.length ? Math.round(done / ch.questions.length * 100) : 0;
+      var rate = done ? Math.round(correct / done * 100) : 0;
+      return '<div class="chcard">' +
+        '<h3>' + (ch.ext ? '' : '第 ' + ch.no + ' 章 ') + esc(ch.title) + '<span>' + ch.questions.length + ' 题</span></h3>' +
+        '<div class="chmeta"><span>已做 ' + done + ' / ' + ch.questions.length + '</span><span>正确率 ' + rate + '%</span></div>' +
+        '<div class="chbar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="chfoot"><em>进度 ' + pct + '%</em><button type="button" class="chbtn" data-go-ch="' + ch.no + '">进入本章</button></div>' +
+      '</div>';
+    }).join('');
+    return '<div class="choverview">' +
+      '<div class="chsummary"><span>共 ' + (DATA.chapters.length - extN) + ' 章' + (extN ? ' + 延伸专题' : '') + ' · ' + TOTAL + ' 题</span>' +
+      '<span>已做 <b>' + totalDone + '</b> 题 · 正确率 <b>' + totalRate + '%</b></span></div>' +
+      '<div class="chgrid">' + cards + '</div></div>';
+  }
+
+  function renderCard(){
+    if(store.ch === 'all'){
+      card.innerHTML = renderChapterOverview();
+      return;
+    }
+    var q = currentQ();
+    if(!q){ card.innerHTML = emptyState(); return; }
+    var res = store.res[q.id];
+    var fav = store.fav.indexOf(q.id) >= 0;
+    var body = '<div class="card-head"><div class="head-left">' +
+      '<button type="button" class="back-ch" data-act="back-ch">← 章节</button>' +
+      '<span class="badge">' + (q.ch.ext ? '延伸专题' : '第 ' + q.ch.no + ' 章') + '</span>' +
+      '<span class="badge t-' + q.type + '">' + TYPE_LABEL[q.type] + '</span>' +
+      '<span class="qidx">第 ' + (store.pos + 1) + ' 题 <em>/ ' + store.order.length + '</em></span>' +
+      '<button type="button" class="know-link" data-act="open-know">本章知识点</button>' +
+      '</div><button type="button" class="star' + (fav ? ' on' : '') + '" data-act="fav">' + (fav ? '★' : '☆') + '</button></div>';
+
+    body += '<div class="stem">' + esc(q.q) + '</div>';
+    if(q.point) body += '<div class="qpoint">考点：<b>' + esc(q.point) + '</b></div>';
+
+    if(q.type === 'mcq') body += renderMcq(q, res);
+    else if(q.type === 'multi') body += renderMulti(q, res);
+    else if(q.type === 'judge') body += renderJudge(q, res);
+    else body += renderSubjective(q);
+
+    var center;
+    if(isObj(q)){
+      center = res
+        ? '<button type="button" class="btn ghost" data-act="redo">重做本题</button>'
+        : '<button type="button" class="btn ghost" data-act="reveal">显示答案</button>';
+    } else {
+      center = res
+        ? '<button type="button" class="btn ghost" data-act="redo">重做本题</button>'
+        : '<span class="bar-hint">输入答案后提交判分</span>';
+    }
+
+    body += '<div class="actions"><button type="button" class="btn" data-act="prev">← 上一题</button>' +
+      center + '<button type="button" class="btn primary" data-act="next">下一题 →</button></div>';
+    card.innerHTML = body;
+    sheetMeta.textContent = store.order.length + ' 题';
+  }
+
+  function renderSheet(){
+    if(!store.order.length){ sheet.innerHTML = '<div class="sheet-empty">暂无题目</div>'; return; }
+    sheet.innerHTML = store.order.map(function(id, i){
+      var r = store.res[id];
+      var cls = 'cell';
+      if(r && r.r === 'c') cls += ' c';
+      if(r && r.r === 'w') cls += ' w';
+      if(i === store.pos) cls += ' cur';
+      return '<button type="button" class="' + cls + '" data-jump="' + i + '" title="' + esc(BY_ID[id].ch.title) + '">' + (i + 1) + '</button>';
+    }).join('');
+  }
+
+  function renderFilters(){
+    chChips.innerHTML = '<button type="button" class="chip' + (store.ch === 'all' ? ' active' : '') + '" data-ch="all">全部章节<em>' + TOTAL + '</em></button>' +
+      DATA.chapters.map(function(ch){
+        return '<button type="button" class="chip' + (store.ch === String(ch.no) ? ' active' : '') + '" data-ch="' + ch.no + '">' + esc(ch.title) + '<em>' + ch.questions.length + '</em></button>';
+      }).join('');
+
+    var inCh = store.ch !== 'all';
+    typeChips.hidden = !inCh;
+    modeChips.hidden = !inCh;
+    if(!inCh){ typeChips.innerHTML = ''; modeChips.innerHTML = ''; return; }
+
+    var counts = {};
+    TYPE_ORDER.forEach(function(t){ counts[t] = QUESTIONS.filter(function(q){ return q.type === t; }).length; });
+    typeChips.innerHTML = '<button type="button" class="chip' + (store.type === 'all' ? ' active' : '') + '" data-type="all">全部题型<em>' + TOTAL + '</em></button>' +
+      TYPE_ORDER.map(function(t){
+        return '<button type="button" class="chip' + (store.type === t ? ' active' : '') + '" data-type="' + t + '">' + TYPE_LABEL[t] + '<em>' + counts[t] + '</em></button>';
+      }).join('');
+
+    var s = stats();
+    modeChips.innerHTML =
+      '<button type="button" class="chip' + (store.mode === 'seq' ? ' active' : '') + '" data-mode="seq">顺序</button>' +
+      '<button type="button" class="chip' + (store.mode === 'random' ? ' active' : '') + '" data-mode="random">随机</button>' +
+      '<button type="button" class="chip' + (store.mode === 'wrong' ? ' active' : '') + '" data-mode="wrong">错题<em>' + s.wrong + '</em></button>' +
+      '<button type="button" class="chip' + (store.mode === 'fav' ? ' active' : '') + '" data-mode="fav">收藏<em>' + store.fav.length + '</em></button>';
+  }
+
+  function renderStats(){
+    var s = stats();
+    statDone.textContent = s.done;
+    statRate.textContent = s.rate + '%';
+    statMaster.textContent = s.master;
+    progressBar.style.width = (TOTAL ? s.done / TOTAL * 100 : 0) + '%';
+    sideDone.textContent = s.done + ' / ' + TOTAL;
+  }
+
+  function renderAll(){
+    var view = store.view;
+    practiceView.hidden = view !== 'practice';
+    sidePanel.hidden = view !== 'practice';
+    knowView.hidden = view !== 'know';
+    bookView.hidden = view !== 'book';
+    courseView.hidden = view !== 'course';
+    document.querySelectorAll('.viewtab').forEach(function(b){
+      b.classList.toggle('active', b.dataset.view === view);
+    });
+    var meta = {
+      practice: ['刷题', '按章节练习：单选、多选、判断自动判分并显示答案解析，主观题按答题点判分。'],
+      know: ['知识点', '按教材 15 章 + 延伸专题（HTML × 网站 × 软件质量保证）整理，可搜索并进入本章练习。'],
+      book: ['背诵手册', '按题型整理的速记内容，支持搜索与打印。'],
+      course: ['课件知识点', '依据 15 个 PPT 课件（621 页）整理的章节要点。']
+    };
+    if(meta[view]){ pageTitle.textContent = meta[view][0]; pageDesc.textContent = meta[view][1]; }
+    renderStats();
+    if(view === 'practice'){ renderFilters(); renderCard(); renderSheet(); }
+    else if(view === 'know') renderKnowledge();
+    else if(view === 'course') renderCourse();
+    else renderBook();
+  }
+
+  function go(step){
+    if(!store.order.length) return;
+    var n = store.order.length;
+    store.pos = ((store.pos + step) % n + n) % n;
+    save(); renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function pickMcq(letter){
+    var q = currentQ();
+    if(!q || q.type !== 'mcq' || store.res[q.id]) return;
+    store.res[q.id] = { r: letter === q.ans ? 'c' : 'w', pick: letter, revealed: true };
+    save(); renderAll();
+  }
+
+  function toggleMulti(letter){
+    var q = currentQ();
+    if(!q || q.type !== 'multi' || store.res[q.id]) return;
+    var cur = (store.draft[q.id] || '').split('');
+    var i = cur.indexOf(letter);
+    if(i >= 0) cur.splice(i, 1); else cur.push(letter);
+    cur.sort();
+    store.draft[q.id] = cur.join('');
+    save(); renderAll();
+  }
+
+  function submitMulti(){
+    var q = currentQ();
+    if(!q || q.type !== 'multi' || store.res[q.id]) return;
+    var pick = (store.draft[q.id] || '').split('').sort().join('');
+    if(!pick) return;
+    var right = q.ans.split('').sort().join('');
+    store.res[q.id] = { r: pick === right ? 'c' : 'w', pick: pick, revealed: true };
+    save(); renderAll();
+  }
+
+  function pickJudge(val){
+    var q = currentQ();
+    if(!q || q.type !== 'judge' || store.res[q.id]) return;
+    store.res[q.id] = { r: val === q.ans ? 'c' : 'w', pick: val, revealed: true };
+    save(); renderAll();
+  }
+
+  function reveal(){
+    var q = currentQ();
+    if(!q || !isObj(q) || store.res[q.id]) return;
+    store.res[q.id] = { r: 'w', pick: null, revealed: true };
+    save(); renderAll();
+  }
+
+  function submitAnswer(){
+    var q = currentQ();
+    if(!q || isObj(q)) return;
+    var ta = card.querySelector('[data-ans]');
+    var text = ta ? ta.value : (store.draft[q.id] || '');
+    if(!text.trim()){ if(ta) ta.focus(); return; }
+    store.draft[q.id] = text;
+    var pts = pointsFor(q);
+    var hit = pts.map(function(p){ return matchPoint(text, p); });
+    var score = pts.length ? hit.filter(Boolean).length / pts.length : 0;
+    store.res[q.id] = { r: score >= 0.6 ? 'c' : 'w', hit: hit, score: score, submitted: true };
+    save(); renderAll();
+  }
+
+  function overrideCorrect(){
+    var q = currentQ();
+    if(!q) return;
+    var r = store.res[q.id];
+    if(!r) return;
+    r.r = 'c';
+    r.override = true;
+    save(); renderAll();
+  }
+
+  function redo(){
+    var q = currentQ();
+    if(!q) return;
+    delete store.res[q.id];
+    delete store.rev[q.id];
+    save(); renderAll();
+  }
+
+  function setView(v){
+    store.view = v;
+    save(); renderAll();
+  }
+
+  function practiceChapter(no){
+    store.ch = String(no);
+    store.type = 'all';
+    store.mode = 'seq';
+    store.view = 'practice';
+    store.order = buildOrder();
+    store.pos = 0;
+    save(); renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderKnowledge(){
+    var kw = (knowSearch.value || '').trim();
+    var html = DATA.chapters.map(function(ch){
+      var pts = ch.points.filter(function(p){ return !kw || p.indexOf(kw) >= 0 || ch.title.indexOf(kw) >= 0; });
+      if(kw && !pts.length) return '';
+      return '<div class="knowcard' + (store.ch === String(ch.no) ? ' match' : '') + '">' +
+        '<h3>' + (ch.ext ? '' : '第 ' + ch.no + ' 章 ') + esc(ch.title) +
+          '<span>' + ch.questions.length + ' 题 <button type="button" class="gobtn" data-act="practice-ch" data-go-ch="' + ch.no + '">练习本章</button></span>' +
+        '</h3>' +
+        '<ul>' + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+      '</div>';
+    }).join('');
+    knowList.innerHTML = html || '<div class="know-empty">没有匹配的知识点，换个关键词试试。</div>';
+  }
+
+  function renderCourse(){
+    var kw = (courseSearch.value || '').trim();
+    var html = DATA.chapters.filter(function(ch){ return !ch.ext; }).map(function(ch){
+      var all = ch.pptPoints || [];
+      var pts = all.filter(function(p){ return !kw || p.indexOf(kw) >= 0 || ch.title.indexOf(kw) >= 0; });
+      if(kw && !pts.length) return '';
+      return '<div class="knowcard' + (store.ch === String(ch.no) ? ' match' : '') + '">' +
+        '<h3>第 ' + ch.no + ' 章 ' + esc(ch.title) + '<span>课件 ' + (ch.pptSlides || 0) + ' 页</span></h3>' +
+        '<div class="coursemeta">' + all.length + ' 条课件要点</div>' +
+        '<ul>' + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+        '<div style="margin-top:10px"><button type="button" class="gobtn" data-act="practice-ch" data-go-ch="' + ch.no + '">练习本章</button></div>' +
+      '</div>';
+    }).join('');
+    courseList.innerHTML = html || '<div class="know-empty">没有匹配的课件知识点，换个关键词试试。</div>';
+  }
+
+  var BOOK = null;
+  var bookFilter = 'all';
+
+  var FACTS = [
+    ['软件构成', '程序 + 规程 + 文档 + 数据；软件是逻辑产品，不会像硬件那样磨损。'],
+    ['软件分类', '系统软件、应用软件、Web 应用软件、工程和科学软件、嵌入式软件、产品线软件、人工智能软件。'],
+    ['软件质量', '系统、部件或过程满足规定需求的程度，以及满足顾客需要或期望的程度。'],
+    ['SQA', '软件质量保证：有计划、系统化的行动模式；是 CMM 2 级的关键过程区域。'],
+    ['PDCA', 'P 计划 Plan、D 实施 Do、C 检查 Check、A 改进 Action。'],
+    ['风险等级', '危险 > 高 > 中 > 低 > 小；危险级可能导致项目取消或失败。'],
+    ['质量三要素', 'Q={M,P,T}：M 人、P 过程、T 技术。'],
+    ['度量常见问题', '度量太多太频繁、太少太迟、定义不精确、度量了错误的对象。'],
+    ['基线', '经正式复审和批准的规约或产品，只能通过正式变更控制过程修改。'],
+    ['配置管理工具', '入门级 CVS/VSS；项目级 PVCS；企业级 ClearCase。'],
+    ['软件可靠性', '规定条件下、规定时间内，软件不引起系统失效的概率。'],
+    ['异常/缺陷/失效/故障', '异常=偏离期望状态；缺陷=不符合使用要求；失效=外部结果不一致；故障=内部错误状态。'],
+    ['标准层次', '国际标准 > 国家标准 > 行业标准 > 企业规范 > 项目规范。'],
+    ['CMM 五级', '初始级、可重复级、已定义级、已管理级、优化级。'],
+    ['CMMI 表示', '阶段式表示与连续式表示；CMMI 在 CMM 基础上发展而来。'],
+    ['评审角色', '评审组长、宣读员、记录员、作者、评审员；评审时间一般不超过 2 小时。'],
+    ['评审方法', '特别检查、轮查、走查、团队评审、检视。'],
+    ['TQM 五要点', '强烈关注顾客、精确度量、持续改进、向员工授权、改进每项工作质量。'],
+    ['六西格玛', '关注顾客、注重数据和事实、以项目为驱动、有预见性地积极管理。'],
+    ['编程规范', '布尔变量用 if(flag)/if(!flag)；内存分配：静态区、栈、堆；循环使用频率 for > while > do。'],
+    ['测试阶段', '单元测试 → 集成测试 → 系统测试 → 验收测试。'],
+    ['测试原则', '尽早持续、独立测试、给出预期结果、合理与不合理输入都测、重点测错误群集、保留测试用例、穷举不可能。'],
+    ['静态/动态', '静态测试不运行程序；动态测试运行程序。'],
+    ['驱动/桩模块', '驱动模块模拟被测模块的上级；桩模块模拟被测模块调用的下级模块。'],
+    ['等价类/边界值', '等价类分有效与无效；边界值取正好等于、刚刚大于、刚刚小于边界的值。'],
+    ['因果图步骤', '找原因结果 → 画因果图 → 标约束 → 转判定表 → 每列设计用例。'],
+    ['覆盖强度', '语句覆盖 < 判定覆盖 < 条件覆盖 < 判定-条件覆盖 < 条件组合覆盖 < 路径覆盖。'],
+    ['圈复杂度', 'V(G)=E-N+2；也可用判定节点数+1 或区域数计算，共 3 种方法。'],
+    ['缺陷状态', 'Open → Resolved → Closed；未修复可 Reopened，误报可 Rejected。'],
+    ['严重性/优先级', '严重性从产品与用户影响判断，优先级表示修复迫切程度，两者不一定一一对应。'],
+    ['集成策略', '非渐增式；渐增式：自顶向下、自底向上、三明治集成。'],
+    ['系统测试', '性能、强度、安全性、兼容性、恢复、安装、GUI、可用性、文档、网站测试。'],
+    ['测试文档', '测试计划、测试规范、测试案例、测试报告、软件缺陷报告。'],
+    ['自动化级别', '1 级录制回放、2 级录制编辑回放、3 级动作词、4 级数据驱动。'],
+    ['测试与调试', '测试主要找缺陷（外部表现），调试主要解决缺陷（内部原因），不能等同。'],
+    ['HTML5 文档骨架', 'DOCTYPE 声明 + html(lang) + head（meta charset、viewport、title、link/style/script）+ body（语义化内容）。'],
+    ['HTML 质量检查', '字符编码声明、title 唯一、语义化标签、img 的 alt、表单 label 关联、id 唯一、标题层级不跳级、标签闭合与嵌套正确。'],
+    ['Web 测试类型', '功能测试、可用性测试、兼容性测试、性能/负载测试、安全性测试、链接测试、表单测试、HTML 规范校验。'],
+    ['W3C 与校验', 'W3C 制定 HTML、CSS、ARIA 等标准；可用 W3C Markup Validation Service 校验文档是否符合规范。']
+  ];
+
+  var COMPARE = [
+    ['验证 vs 确认', '验证：是否正确地构造了产品；确认：是否构造了正确的产品。'],
+    ['静态测试 vs 动态测试', '静态测试不运行程序；动态测试需要运行程序。'],
+    ['黑盒测试 vs 白盒测试', '黑盒关注输入输出与功能；白盒关注内部结构、逻辑与路径。'],
+    ['故障 vs 失效', '故障是软件运行中的内部错误状态；失效是外部行为结果不符合要求。'],
+    ['缺陷严重性 vs 优先级', '严重性看对产品与用户的影响；优先级看修复的紧迫程度，二者不一定对应。'],
+    ['驱动模块 vs 桩模块', '驱动模块模拟被测模块的上级；桩模块模拟被测模块调用的下级。'],
+    ['非渐增式 vs 渐增式集成', '非渐增先分别测各模块再整体组装；渐增每次加入一个模块边集成边测试。'],
+    ['测试 vs 调试', '测试是找缺陷的过程；调试是定位并修复缺陷的过程。'],
+    ['HTML 语义化 vs 样式化', '语义化标签描述内容含义（header/nav/main/article/footer）；div+CSS 只表达容器与外观，不携带语义。'],
+    ['alt vs title', 'alt 是图片无法显示时的替代文本，供读屏器朗读；title 是悬停提示，不能替代 alt。'],
+    ['客户端校验 vs 服务端校验', '客户端（HTML5 表单、JS）提升体验、快速反馈，可被绕过；服务端校验是数据安全与质量的最后防线。']
+  ];
+
+  var MNEMONICS = [
+    ['CMM 五级', '初可已管优：初始级、可重复级、已定义级、已管理级、优化级。'],
+    ['PDCA', '计施检改：Plan 计划、Do 实施、Check 检查、Action 改进。'],
+    ['测试阶段', '单集系验：单元、集成、系统、验收。'],
+    ['覆盖强度', '语判条组路：语句 < 判定 < 条件 < 判定-条件 < 条件组合 < 路径。'],
+    ['缺陷状态', '开解关、重开拒：Open → Resolved → Closed；Reopened / Rejected。'],
+    ['评审角色', '组宣记作评：组长、宣读员、记录员、作者、评审员。'],
+    ['配置工具', 'CVS/VSS 入门、PVCS 项目级、ClearCase 企业级。'],
+    ['集成策略', '非渐增整体装；渐增分三种：自顶向下、自底向上、三明治。'],
+    ['HTML 文档结构', '声明—根—头—体：DOCTYPE、html、head、body。'],
+    ['表单质量', 'label 关联、type 对应、required 必填、pattern 约束、前后端都校验。']
+  ];
+
+  function buildBook(){
+    if(BOOK) return BOOK;
+    var terms = [], shorts = [], essays = [], judges = [], mcqs = [];
+    DATA.chapters.forEach(function(ch){
+      var cl = ch.ext ? 'ext' : ch.no;
+      ch.questions.forEach(function(q){
+        if(q.type === 'term') terms.push({ ch: cl, q: q.q, a: q.a });
+        else if(q.type === 'short') shorts.push({ ch: cl, q: q.q, pts: splitPoints(q.a) });
+        else if(q.type === 'essay') essays.push({ ch: cl, q: q.q, pts: splitPoints(q.a) });
+        else if(q.type === 'judge' && q.ans === false) judges.push({ ch: cl, q: q.q, fix: q.fix });
+        else if(q.type === 'mcq' || q.type === 'multi'){
+          var right = q.opts.filter(function(o){
+            return q.type === 'multi' ? q.ans.indexOf(o[0]) >= 0 : o[0] === q.ans;
+          });
+          mcqs.push({ ch: cl, q: q.q, ans: q.ans, text: right.map(function(o){ return o[1]; }).join('；') });
+        }
+      });
+    });
+    BOOK = { terms: terms, shorts: shorts, essays: essays, judges: judges, mcqs: mcqs };
+    return BOOK;
+  }
+
+  function renderBook(){
+    var b = buildBook();
+    var kw = (bookSearch.value || '').trim();
+    var navs = [
+      ['all', '全部'], ['facts', '数字速记'], ['compare', '易混对比'], ['mnemonic', '记忆口诀'],
+      ['terms', '名词解释'], ['shorts', '简答题'], ['essays', '论述题'], ['judges', '判断易错'], ['mcqs', '选择考点']
+    ];
+    var counts = { facts: FACTS.length, compare: COMPARE.length, mnemonic: MNEMONICS.length, terms: b.terms.length, shorts: b.shorts.length, essays: b.essays.length, judges: b.judges.length, mcqs: b.mcqs.length };
+    bookNav.innerHTML = navs.map(function(n){
+      var c = n[0] === 'all' ? '' : '<span> ' + counts[n[0]] + '</span>';
+      return '<button type="button" class="booktab' + (bookFilter === n[0] ? ' active' : '') + '" data-book="' + n[0] + '">' + n[1] + c + '</button>';
+    }).join('');
+
+    var html = '';
+
+    if(bookFilter === 'all' || bookFilter === 'facts'){
+      var facts = FACTS.filter(function(f){ return !kw || f[0].indexOf(kw) >= 0 || f[1].indexOf(kw) >= 0; });
+      if(facts.length){
+        html += '<div class="bookcard"><h3>数字与分类速记<span>' + facts.length + ' 条</span></h3><div class="facts">' +
+          facts.map(function(f){ return '<div class="fact"><b>' + esc(f[0]) + '</b>' + esc(f[1]) + '</div>'; }).join('') + '</div></div>';
+      }
+    }
+
+    if(bookFilter === 'all' || bookFilter === 'compare'){
+      var comp = COMPARE.filter(function(c){ return !kw || c[0].indexOf(kw) >= 0 || c[1].indexOf(kw) >= 0; });
+      if(comp.length){
+        html += '<div class="bookcard"><h3>易混概念对比<span>' + comp.length + ' 组</span></h3>' +
+          comp.map(function(c){ return '<div class="compare-row"><div class="compare-key">' + esc(c[0]) + '</div><div class="compare-val">' + esc(c[1]) + '</div></div>'; }).join('') + '</div>';
+      }
+    }
+
+    if(bookFilter === 'all' || bookFilter === 'mnemonic'){
+      var mn = MNEMONICS.filter(function(c){ return !kw || c[0].indexOf(kw) >= 0 || c[1].indexOf(kw) >= 0; });
+      if(mn.length){
+        html += '<div class="bookcard"><h3>记忆口诀<span>' + mn.length + ' 条</span></h3><div class="facts">' +
+          mn.map(function(c){ return '<div class="fact"><b>' + esc(c[0]) + '</b>' + esc(c[1]) + '</div>'; }).join('') + '</div></div>';
+      }
+    }
+
+    if(bookFilter === 'all' || bookFilter === 'terms'){
+      var terms = b.terms.filter(function(t){ return !kw || t.q.indexOf(kw) >= 0 || t.a.indexOf(kw) >= 0; });
+      if(terms.length){
+        html += '<div class="bookcard"><h3>名词解释必背<span>' + terms.length + ' 条</span></h3>' +
+          terms.map(function(t){ return '<div class="term-row"><div class="term">' + esc(t.q) + '</div><div class="def">' + esc(t.a) + '</div><div class="ch">' + chLabel(t.ch) + '</div></div>'; }).join('') + '</div>';
+      }
+    }
+
+    function qaSection(title, list, kind){
+      if(!list.length) return '';
+      return '<div class="bookcard"><h3>' + title + '<span>' + list.length + ' 题</span></h3>' +
+        list.map(function(x){
+          return '<details class="qa"' + (kw ? ' open' : '') + '><summary>' + esc(x.q) + '<span class="chtag">' + chLabel(x.ch) + '</span></summary>' +
+            '<ol>' + x.pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></details>';
+        }).join('') + '</div>';
+    }
+
+    if(bookFilter === 'all' || bookFilter === 'shorts'){
+      var shorts = b.shorts.filter(function(x){ return !kw || x.q.indexOf(kw) >= 0 || x.pts.join('').indexOf(kw) >= 0; });
+      html += qaSection('简答题背诵要点', shorts);
+    }
+    if(bookFilter === 'all' || bookFilter === 'essays'){
+      var essays = b.essays.filter(function(x){ return !kw || x.q.indexOf(kw) >= 0 || x.pts.join('').indexOf(kw) >= 0; });
+      html += qaSection('论述题答题框架', essays);
+    }
+
+    if(bookFilter === 'all' || bookFilter === 'judges'){
+      var judges = b.judges.filter(function(x){ return !kw || x.q.indexOf(kw) >= 0 || (x.fix || '').indexOf(kw) >= 0; });
+      if(judges.length){
+        html += '<div class="bookcard"><h3>判断题易错点（错误表述）<span>' + judges.length + ' 条</span></h3>' +
+          judges.map(function(x){
+            return '<div class="judge-item"><span class="mark">×</span><div>' + esc(x.q) +
+              (x.fix ? '<div class="fix">改正：' + esc(x.fix) + '</div>' : '') + '</div></div>';
+          }).join('') + '</div>';
+      }
+    }
+
+    if(bookFilter === 'all' || bookFilter === 'mcqs'){
+      var mcqs = b.mcqs.filter(function(x){ return !kw || x.q.indexOf(kw) >= 0 || x.text.indexOf(kw) >= 0; });
+      if(mcqs.length){
+        html += '<div class="bookcard"><h3>选择题考点速记<span>' + mcqs.length + ' 题</span></h3>' +
+          mcqs.map(function(x, i){
+            return '<div class="mcq-item"><span class="num">' + (i + 1) + '</span><div>' + esc(x.q) +
+              '<div class="ans">答案：' + esc(x.ans) + (x.text ? '　' + esc(x.text) : '') + '</div></div></div>';
+          }).join('') + '</div>';
+      }
+    }
+
+    bookList.innerHTML = html || '<div class="book-empty">没有匹配的内容，换个关键词试试。</div>';
+  }
+
+  function toggleFav(){
+    var q = currentQ();
+    if(!q) return;
+    var i = store.fav.indexOf(q.id);
+    if(i >= 0) store.fav.splice(i,1); else store.fav.push(q.id);
+    if(store.mode === 'fav'){
+      store.order = buildOrder();
+      if(store.pos >= store.order.length) store.pos = Math.max(0, store.order.length-1);
+    }
+    save(); renderAll();
+  }
+
+  function setCh(ch){
+    store.ch = ch;
+    store.order = buildOrder();
+    store.pos = 0;
+    save(); renderAll();
+  }
+  function setType(t){
+    store.type = t;
+    store.order = buildOrder();
+    store.pos = 0;
+    save(); renderAll();
+  }
+  function setMode(m){
+    store.mode = m;
+    store.order = buildOrder();
+    store.pos = 0;
+    save(); renderAll();
+  }
+  function resetAll(){
+    if(!window.confirm('确定清空所有答题记录和收藏吗？此操作不可撤销。')) return;
+    store.res = {}; store.rev = {}; store.fav = []; store.pos = 0;
+    store.order = buildOrder();
+    save(); renderAll();
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-act],[data-pick],[data-multi],[data-judge],[data-jump],[data-ch],[data-type],[data-mode],[data-view],[data-go-ch],[data-book]');
+    if(!t) return;
+    if(t.dataset.view){ setView(t.dataset.view); return; }
+    if(t.dataset.book){ bookFilter = t.dataset.book; renderBook(); return; }
+    if(t.dataset.goCh){ practiceChapter(t.dataset.goCh); return; }
+    if(t.dataset.ch !== undefined){ setCh(t.dataset.ch); return; }
+    if(t.dataset.type !== undefined){ setType(t.dataset.type); return; }
+    if(t.dataset.mode !== undefined){ setMode(t.dataset.mode); return; }
+    if(t.dataset.jump !== undefined){ store.pos = parseInt(t.dataset.jump,10) || 0; save(); renderAll(); return; }
+    if(t.dataset.multi){ toggleMulti(t.dataset.multi); return; }
+    if(t.dataset.pick){ pickMcq(t.dataset.pick); return; }
+    if(t.dataset.judge !== undefined){ pickJudge(t.dataset.judge === 'true'); return; }
+
+    var act = t.dataset.act;
+    if(act === 'reveal') reveal();
+    else if(act === 'submit-multi') submitMulti();
+    else if(act === 'submit-ans') submitAnswer();
+    else if(act === 'override') overrideCorrect();
+    else if(act === 'redo') redo();
+    else if(act === 'fav') toggleFav();
+    else if(act === 'prev') go(-1);
+    else if(act === 'next') go(1);
+    else if(act === 'reset') resetAll();
+    else if(act === 'back-ch'){
+      store.ch = 'all'; store.type = 'all'; store.mode = 'seq';
+      store.order = buildOrder(); store.pos = 0;
+      save(); renderAll();
+    }
+    else if(act === 'print-book') window.print();
+    else if(act === 'open-know'){
+      var cur = currentQ();
+      store.view = 'know';
+      save(); renderAll();
+      var idx = cur ? cur.ch.no - 1 : -1;
+      var el = knowList.children[idx];
+      if(el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  });
+
+  document.addEventListener('input', function(e){
+    if(e.target.matches('[data-ans]')){
+      var q = currentQ();
+      if(!q) return;
+      store.draft[q.id] = e.target.value;
+      save();
+      var c = card.querySelector('[data-count="' + q.id + '"]');
+      if(c) c.textContent = e.target.value.length + ' 字';
+    }
+    if(e.target.id === 'knowSearch') renderKnowledge();
+    if(e.target.id === 'bookSearch') renderBook();
+    if(e.target.id === 'courseSearch') renderCourse();
+  });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    var q = currentQ();
+    if(!q) return;
+    var k = e.key;
+    if(k === 'ArrowLeft'){ e.preventDefault(); go(-1); return; }
+    if(k === 'ArrowRight'){ e.preventDefault(); go(1); return; }
+    if(k === 'r' || k === 'R'){ e.preventDefault(); reveal(); return; }
+    if(q.type === 'mcq'){
+      var L = null;
+      if(/^[a-dA-D]$/.test(k)) L = k.toUpperCase();
+      else if(/^[1-4]$/.test(k)) L = k;
+      if(L){
+        var o = q.opts[parseInt(L, 10) - 1] || q.opts.filter(function(x){ return x[0] === L; })[0];
+        if(o){ e.preventDefault(); pickMcq(o[0]); }
+      } else if(k === 'Enter'){ e.preventDefault(); go(1); }
+    } else if(q.type === 'multi'){
+      if(/^[a-dA-D]$/.test(k)){
+        var ml = k.toUpperCase();
+        if(q.opts.some(function(o){ return o[0] === ml; })){ e.preventDefault(); toggleMulti(ml); }
+      } else if(/^[1-4]$/.test(k)){
+        var mo = q.opts[parseInt(k, 10) - 1];
+        if(mo){ e.preventDefault(); toggleMulti(mo[0]); }
+      } else if(k === 'Enter'){
+        e.preventDefault();
+        if(store.res[q.id]) go(1); else submitMulti();
+      }
+    } else if(q.type === 'judge'){
+      if(k === '1'){ e.preventDefault(); pickJudge(true); }
+      else if(k === '2'){ e.preventDefault(); pickJudge(false); }
+      else if(k === 'Enter'){ e.preventDefault(); go(1); }
+    } else if(k === 'Enter'){ e.preventDefault(); go(1); }
+  });
+
+  var orderOk = Array.isArray(store.order) && store.order.length && store.order.every(function(id){ return !!BY_ID[id]; });
+  if(!orderOk){ store.order = buildOrder(); store.pos = 0; }
+  if(store.pos >= store.order.length) store.pos = 0;
+  renderAll();
+})();
+</script>
+</body>
+</html>
